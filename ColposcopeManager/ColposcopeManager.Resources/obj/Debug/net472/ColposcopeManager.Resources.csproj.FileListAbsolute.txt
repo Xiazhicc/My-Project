@@ -1,0 +1,12 @@
+E:\工作项目\阴道镜项目\ColposcopeManager\ColposcopeManager.Resources\bin\Debug\net472\ColposcopeManager.Resources.dll
+E:\工作项目\阴道镜项目\ColposcopeManager\ColposcopeManager.Resources\bin\Debug\net472\ColposcopeManager.Resources.pdb
+E:\工作项目\阴道镜项目\ColposcopeManager\ColposcopeManager.Resources\obj\Debug\net472\ColposcopeManager.Resources.csproj.AssemblyReference.cache
+E:\工作项目\阴道镜项目\ColposcopeManager\ColposcopeManager.Resources\obj\Debug\net472\Img.baml
+E:\工作项目\阴道镜项目\ColposcopeManager\ColposcopeManager.Resources\obj\Debug\net472\ColposcopeManager.Resources_MarkupCompile.cache
+E:\工作项目\阴道镜项目\ColposcopeManager\ColposcopeManager.Resources\obj\Debug\net472\ColposcopeManager.Resources.g.resources
+E:\工作项目\阴道镜项目\ColposcopeManager\ColposcopeManager.Resources\obj\Debug\net472\ColposcopeManager.Resources.GeneratedMSBuildEditorConfig.editorconfig
+E:\工作项目\阴道镜项目\ColposcopeManager\ColposcopeManager.Resources\obj\Debug\net472\ColposcopeManager.Resources.AssemblyInfoInputs.cache
+E:\工作项目\阴道镜项目\ColposcopeManager\ColposcopeManager.Resources\obj\Debug\net472\ColposcopeManager.Resources.AssemblyInfo.cs
+E:\工作项目\阴道镜项目\ColposcopeManager\ColposcopeManager.Resources\obj\Debug\net472\ColposcopeManager.Resources.csproj.CoreCompileInputs.cache
+E:\工作项目\阴道镜项目\ColposcopeManager\ColposcopeManager.Resources\obj\Debug\net472\ColposcopeManager.Resources.dll
+E:\工作项目\阴道镜项目\ColposcopeManager\ColposcopeManager.Resources\obj\Debug\net472\ColposcopeManager.Resources.pdb

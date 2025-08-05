@@ -1,0 +1,140 @@
+﻿<UserControl x:Class="ColposcopeManager.Views.IndexView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ColposcopeManager.Views"
+             xmlns:ctrl="clr-namespace:ColposcopeManager.Core.CustomerControl;assembly=ColposcopeManager.Core"
+             xmlns:fk="clr-namespace:ColposcopeManager.Core.Utils;assembly=ColposcopeManager.Core"
+             xmlns:prism="http://prismlibrary.com/" 
+             mc:Ignorable="d" 
+             d:DesignHeight="1080" d:DesignWidth="1920">
+    <UserControl.Resources>
+        <fk:CommandProxy x:Key="CloseCommand" Command="{Binding CloseCommand}"/>
+        <fk:CommandProxy x:Key="OpenViewCommand" Command="{Binding OpenViewCommand}" />
+        <fk:CommandProxy x:Key="OpenItemContentCommand" Command="{Binding OpenItemContentCommand}" />
+        <fk:CommandProxy x:Key="MenuItemCommand" Command="{Binding MenuItemCommand}" />
+        <Style x:Key="MenuItem_Style" TargetType="{x:Type ctrl:ColorButton}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="IsMouseOverBackground" Value="#4d8bec"/>
+            <Setter Property="FontSize" Value="{StaticResource FontSize2}"/>
+            <Setter Property="Padding" Value="61 8 0 8"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Foreground" Value="#ffffff"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ctrl:ColorButton}">
+                        <Border x:Name="border" CornerRadius="{TemplateBinding CornerRadius}" Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true">
+                            <TextBlock Text="{TemplateBinding Content}" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="{Binding IsMouseOverBackground, RelativeSource={RelativeSource AncestorType={x:Type ctrl:ColorButton}}}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="{Binding IsMouseOverBackground, RelativeSource={RelativeSource AncestorType={x:Type ctrl:ColorButton}}}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ModernAccordionExpanderStyle" TargetType="{x:Type ctrl:IconExpander}" BasedOn="{StaticResource {x:Type ctrl:IconExpander}}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="IsSelectedBackground" Value="#1d61c5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="{StaticResource FontSize1}"/>
+            <Setter Property="Foreground" Value="#ffffff"/>
+            <Setter Property="IconWidth" Value="26"/>
+            <Setter Property="IconHeight" Value="26"/>
+            <Setter Property="IconMargin" Value="20 10 10 10"/>
+        </Style>
+        <Style x:Key="IconButtonItem_Style" TargetType="{x:Type ctrl:IconButton}" BasedOn="{StaticResource {x:Type ctrl:IconButton}}">
+            <Setter Property="IconWidth" Value="32"/>
+            <Setter Property="IconHeight" Value="32"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="IsMouseOverBackground" Value="#fefefe"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="Padding" Value="60 0 0 0"/>
+            <Setter Property="Height" Value="80"/>
+            <Setter Property="Foreground" Value="#f1f1f1"/>
+        </Style>
+    </UserControl.Resources>
+    <Viewbox>
+        <Grid Width="1920" Height="1080" Background="#f1f3f4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid Background="{StaticResource LeftBgColor}" Grid.Column="0" Width="240">
+                <Grid.Effect>
+                    <DropShadowEffect Color="#40000000" Direction="0" ShadowDepth="1" Opacity="0.5" BlurRadius="5"/>
+                </Grid.Effect>
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Stretch">
+                    <StackPanel Orientation="Horizontal" Margin="10 5" Height="70">
+                        <Image Source="{StaticResource logo}" Width="50" Height="50"/>
+                        <TextBlock Foreground="White" Text="阴道镜" VerticalAlignment="Center" Margin="10 0 0 0" FontSize="26"/>
+                    </StackPanel>
+                    <!--<ItemsControl ItemsSource="{Binding Menus}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <ctrl:IconButton Style="{StaticResource IconButtonItem_Style}" Content="{Binding MenuName}" Command="{StaticResource MenuItemCommand}" CommandParameter="{Binding MenuView}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>-->
+                    <ItemsControl ItemsSource="{Binding Menus}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <ctrl:IconExpander Style="{StaticResource ModernAccordionExpanderStyle}" Header="{Binding MenuName}" IconUrl="{StaticResource icon-doctor1}" IsExpanded="True"
+                                                   IconSelectedUrl="{StaticResource icon-doctor1}">
+                                    <ctrl:IconExpander.Content>
+                                        <ItemsControl ItemsSource="{Binding Items}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <ctrl:ColorButton Style="{StaticResource MenuItem_Style}" Content="{Binding MenuName}" 
+                                                                      Command="{StaticResource MenuItemCommand}" CommandParameter="{Binding }">
+                                                        <ctrl:ColorButton.IsSelected>
+                                                            <MultiBinding Converter="{StaticResource Object2ToBooleanConverter}">
+                                                                <Binding Path="DataContext.CurrentMenu" RelativeSource="{RelativeSource AncestorType={x:Type UserControl}}"/>
+                                                                <Binding Path="MenuName"/>
+                                                            </MultiBinding>
+                                                        </ctrl:ColorButton.IsSelected>
+                                                    </ctrl:ColorButton>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ctrl:IconExpander.Content>
+                                </ctrl:IconExpander>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Grid>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <DockPanel Background="White" Height="70">
+                    <TextBlock Text="{Binding CurrentMenu}" FontSize="{StaticResource FontSize1}" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="20 0 0 0"/>
+                    <ctrl:SvgButton Style="{StaticResource Close_Btn}" Command="{StaticResource CloseCommand}" Margin="0 0 15 0" VerticalAlignment="Center"/>
+                </DockPanel>
+                <Grid Margin="10 5" Grid.Row="1" Background="#f1f3f4">
+                    <ContentControl prism:RegionManager.RegionName="DetailContext" />
+                </Grid>
+            </Grid>
+        </Grid>
+    </Viewbox>
+</UserControl>

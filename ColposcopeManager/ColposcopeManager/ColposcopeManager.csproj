@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+	<TargetFramework>net472</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ColposcopeManager.Core\ColposcopeManager.Core.csproj" />
+    <ProjectReference Include="..\ColposcopeManager.DBService\ColposcopeManager.DBService.csproj" />
+    <ProjectReference Include="..\ColposcopeManager.Resources\ColposcopeManager.Resources.csproj" />
+  </ItemGroup>
+
+</Project>
