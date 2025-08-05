@@ -1,0 +1,15 @@
+﻿################################################################################
+# 此 .gitignore 文件已由 Microsoft(R) Visual Studio 自动创建。
+################################################################################
+
+/ColposcopeManager/bin/Debug/net472
+/ColposcopeManager/obj
+/ColposcopeManager.Core/bin/Debug/net472
+/ColposcopeManager.Core/obj
+/ColposcopeManager.DBService/bin/Debug/net472
+/ColposcopeManager.DBService/obj
+/ColposcopeManager.Resources/bin/Debug/net472
+/ColposcopeManager.Resources/obj
+/DBBaseLibrary/bin/Debug/net472
+/DBBaseLibrary/obj
+/.vs

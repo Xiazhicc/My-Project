@@ -1,0 +1,19 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <!--主题文件中间件，通过修改主题文件中间件修改主题-->
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/Button/StartAndEndButton.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/Button/SvgTextButton.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/Button/ColorButton.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/Button/LeftImgRightTextButton.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/DataGrid/CustomerDataGrid.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/Button/IconButton.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/Button/VerticalButton.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/Button/SvgButton.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/RedioButton/ColorRedioButton.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/Expanders/IconExpander.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/ComboBoxs/SearchableComboBox.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/CustomerCanvas/ColorControl.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/CustomerCanvas/PictureEditor/DrawingCanvasViewer.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

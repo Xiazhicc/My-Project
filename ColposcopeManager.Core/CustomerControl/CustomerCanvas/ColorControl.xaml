@@ -1,0 +1,36 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:ColposcopeManager.Core.CustomerControl">
+    <Style TargetType="{x:Type local:ColorControl}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:ColorControl}">
+                    <Canvas x:Name="PART_Canvas">
+                        <Canvas.Background>
+                            <ImageBrush ImageSource="{Binding Bitmap, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </Canvas.Background>
+                        <Thumb x:Name="PART_Thumb"
+                               Canvas.Left="0"
+                               Canvas.Top="0"
+                               Width="10"
+                               Height="10"
+                               Background="Transparent"
+                               BorderBrush="Black"
+                               BorderThickness="2"
+                               Cursor="ScrollAll">
+                            <Thumb.Template>
+                                <ControlTemplate TargetType="Thumb">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="10"
+                                            SnapsToDevicePixels="True" />
+                                </ControlTemplate>
+                            </Thumb.Template>
+                        </Thumb>
+                    </Canvas>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

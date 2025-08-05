@@ -1,0 +1,42 @@
+﻿<UserControl x:Class="ColposcopeManager.Views.Cases.TodayInspectIndexView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ColposcopeManager.Views.Cases"
+             xmlns:ctrl="clr-namespace:ColposcopeManager.Core.CustomerControl;assembly=ColposcopeManager.Core"
+             xmlns:fk="clr-namespace:ColposcopeManager.Core.Utils;assembly=ColposcopeManager.Core"
+             xmlns:prism="http://prismlibrary.com/" 
+             mc:Ignorable="d" 
+             d:DesignHeight="1000" d:DesignWidth="1640">
+    <UserControl.Resources>
+        <fk:CommandProxy x:Key="SelectedTabCommand" Command="{Binding SelectedTabCommand}" />
+        <Style x:Key="TabHeardItem_Style" TargetType="{x:Type ctrl:ColorButton}" BasedOn="{StaticResource MenuItem_Style1}">
+            <Setter Property="Margin" Value="5 0 0 0"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="BorderThickness" Value="0 0 0 1"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource LeftBgColor}"/>
+                    <Setter Property="Foreground" Value="{StaticResource LeftBgColor}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Viewbox Stretch="Fill">
+        <Grid Width="1640" Height="1000">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal" Background="White" Margin="0 0 0 5">
+                <ctrl:ColorButton Style="{StaticResource TabHeardItem_Style}" Content="初诊病例" IsSelected="{Binding CurrentTab.Value,Converter={StaticResource ObjectToBooleanConverter},ConverterParameter=TodayCaseView}" Command="{StaticResource SelectedTabCommand}" CommandParameter="TodayCaseView"/>
+                <ctrl:ColorButton Style="{StaticResource TabHeardItem_Style}" Content="复诊病例" IsSelected="{Binding CurrentTab.Value,Converter={StaticResource ObjectToBooleanConverter},ConverterParameter=FollowUpCaseView}" Command="{StaticResource SelectedTabCommand}" CommandParameter="FollowUpCaseView"/>
+            </StackPanel>
+            <Grid Grid.Row="1">
+                <ContentControl prism:RegionManager.RegionName="TodayInspectIndexContext"/>
+            </Grid>
+        </Grid>
+    </Viewbox>
+</UserControl>
