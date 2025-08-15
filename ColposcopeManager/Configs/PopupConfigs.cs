@@ -12,7 +12,6 @@ namespace ColposcopeManager.Configs
         /// 证件类型
         /// </summary>
         public static List<string> IDTypes = new List<string> { "居民身份证", "居民户口簿", "护照", "军官证/士兵证", "驾驶证", "港澳居民来往内地通行证", "台湾居民来往大陆通行证", "出生医学证明", "港澳居民居住证", "外国人永久居留身份证", "其他法定有效证件", "无证件儿童自编码" };
-
         /// <summary>
         /// 血型
         /// "O-" => "万能供血者(可输给所有血型)",
@@ -54,6 +53,7 @@ namespace ColposcopeManager.Configs
         /// </summary>
         public static List<string> DateSearchTypes = new List<string> { "当天", "本月", "本年" };
 
+        public static List<string> TerminologyTypes = new List<string> { "检查项目", "本月", "本年" };
         //public static int GetAge(DateTime? Birthday)
         //{
         //    int age = (int)(DateTime.Now.Year - Birthday?.Year);

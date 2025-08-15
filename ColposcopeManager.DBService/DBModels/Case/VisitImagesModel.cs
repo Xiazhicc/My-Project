@@ -1,4 +1,5 @@
 ﻿using DBBaseLibrary.MappingUtils;
+using Prism.Mvvm;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 namespace ColposcopeManager.DBService.DBModels.Case
 {
     [Table("user_info_visitimages")]
-    public class VisitImagesModel
+    public class VisitImagesModel : BindableBase
     {
         public int Id { get; set; }
         /// <summary>

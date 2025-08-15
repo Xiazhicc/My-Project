@@ -95,6 +95,7 @@ namespace ColposcopeManager.ViewModels.Cases
             {
                 CaseModel.Value.LastModifierId = _userSession.CurrentUser.UserName;
                 _caseService.UpdateCase(CaseModel.Value);
+                Core.Dialogs.Dialog.Info("保存成功", $"病例{CaseModel.Value.VisitNumber}修改成功");
             }
             else
             {
@@ -102,8 +103,8 @@ namespace ColposcopeManager.ViewModels.Cases
                 CaseModel.Value.CaseNumber = CaseModel.Value.VisitNumber;
                 CaseModel.Value.Age = AgeCalculator.GetAge(CurrentPatient.Value.Birthday).ToString();
                 CaseModel.Value.PatientNumber = CurrentPatient.Value.PatientNumber;
-                CaseModel.Value.DoctorId = _userSession.CurrentUser.UserName;
                 _caseService.AddPatientCase(CaseModel.Value);
+                Core.Dialogs.Dialog.Info("保存成功", $"病例{CaseModel.Value.VisitNumber}添加成功");
             }
             var result = new DialogResult(ButtonResult.OK);
             OnRequestClose(result);
@@ -129,6 +130,8 @@ namespace ColposcopeManager.ViewModels.Cases
                     CurrentPatient.Value = parameter._patientModel;
                     CaseModel.Value.Age = AgeCalculator.GetAge(CurrentPatient.Value.Birthday).ToString();
                     Visitdate = DateTime.Parse(CaseModel.Value.VisitDate);
+                    if (!string.IsNullOrWhiteSpace(CaseModel.Value.LastModificationTime))
+                        LmpDate = DateTime.Parse(CaseModel.Value.LastModificationTime);
                 }
             }
             else

@@ -7,4 +7,5 @@
     <BitmapImage x:Key="icon-doctor1" UriSource="Images/医生_2.png"/>
     <BitmapImage x:Key="icon-doctor2" UriSource="Images/医生.png"/>
     <BitmapImage x:Key="icon-defavatar" UriSource="Images/defavatar.png"/>
+    <BitmapImage x:Key="icon-tick" UriSource="Images/对号.png"/>
 </ResourceDictionary>

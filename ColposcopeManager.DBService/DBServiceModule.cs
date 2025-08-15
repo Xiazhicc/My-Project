@@ -1,5 +1,6 @@
 
 using ColposcopeManager.DBService.DBDals.Case;
+using ColposcopeManager.DBService.DBDals.Dictionarys;
 using ColposcopeManager.DBService.DBDals.Patients;
 using ColposcopeManager.DBService.DBDals.Systems;
 using ColposcopeManager.DBService.DBDals.User;
@@ -23,6 +24,7 @@ namespace ColposcopeManager.DBService
             containerRegistry.RegisterSingleton<IUserService, UserService>();
             containerRegistry.RegisterSingleton<IPatientService, PatientService>();
             containerRegistry.RegisterSingleton<ICaseService, CaseService>();
+            containerRegistry.RegisterSingleton<IDictionaryService, DictionaryService>();
         }
     }
 }

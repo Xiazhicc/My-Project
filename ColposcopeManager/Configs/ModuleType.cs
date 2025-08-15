@@ -11,4 +11,8 @@ namespace ColposcopeManager.Configs
         IndexView,
         CaseReportView,
     }
+    public enum DataType
+    {
+        JCXM=1,
+    }
 }

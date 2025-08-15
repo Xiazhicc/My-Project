@@ -76,5 +76,21 @@ namespace ColposcopeManager.Configs
         /// 病例报告
         /// </summary>
         public const string CaseReportView = "CaseReportView";
+        /// <summary>
+        /// 编辑检查报告视图
+        /// </summary>
+        public const string EditVisitReportDialogView = "EditVisitReportDialogView";
+        /// <summary>
+        /// 编辑检查报告视图
+        /// </summary>
+        public const string SettingIndexView = "SettingIndexView";
+        /// <summary>
+        /// 术语视图
+        /// </summary>
+        public const string TerminologyIndexView = "TerminologyIndexView";
+        /// <summary>
+        /// 编辑术语视图
+        /// </summary>
+        public const string EditTerminologyDialogView = "EditTerminologyDialogView";
     }
 }

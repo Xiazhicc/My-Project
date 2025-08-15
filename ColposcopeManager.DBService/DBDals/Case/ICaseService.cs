@@ -1,4 +1,6 @@
-﻿using ColposcopeManager.DBService.DBModels.Case;
+﻿using ColposcopeManager.Core.Services;
+using ColposcopeManager.DBService.DBModels.Case;
+using ColposcopeManager.DBService.DBModels.Dictionarys;
 using ColposcopeManager.DBService.DBModels.Patients;
 using DBBaseLibrary.DBAdapter;
 using DBBaseLibrary.MappingUtils;
@@ -21,26 +23,34 @@ namespace ColposcopeManager.DBService.DBDals.Case
         /// <summary>
         /// 根据过滤项获取对应的总数
         /// </summary>
-        int GetCaseListTotal(string startTime, string endTime, int visitType, string patientName = null, string doctorName = null);
+        int GetCaseListTotal(string startTime, string endTime, int visitType, string patientName = null, string doctorName = null, string inspection = null);
         /// <summary>
         /// 分页获取对应数据
         /// </summary>
-        List<CaseViewModel> GetCaseList(int pageNumber, int pageSize, string startTime, string endTime, int visitType, string patientName = null, string doctorName = null);
+        List<CaseViewModel> GetCaseList(int pageNumber, int pageSize, string startTime, string endTime, int visitType, string patientName = null, string doctorName = null, string inspection = null);
         PatientModel GetPatient(string patientId);
         CaseViewModel GetCaseModel(string caseId);
         CaseViewModel GetPatientCaseModel(string patientId);
         /// <summary>
         /// 获取检查拍摄的图片集
         /// </summary>
-        List<VisitImagesModel> GetVisitImages(string visitId);
+        List<VisitImagesViewModel> GetVisitImages(string visitId);
         bool DeleteVisitImage(VisitImagesModel model);
+        VisitResultModel AddVisitResult(VisitResultModel model);
+        VisitResultModel UpdateVisitResult(VisitResultModel model);
+        VisitResultModel GetVisitResult(string visitId);
     }
     public class CaseService : ICaseService
     {
         private readonly string dbType = DBConnectUtil.DBType;
         private readonly string connectionString = DBConnectUtil.DBConnectionString;
         private string tableName = "user_info_cases";
+        private readonly IUserSessionService _userSession;
 
+        public CaseService(IUserSessionService userSession)
+        {
+            _userSession = userSession;
+        }
         public bool IsExit(string keyName, string keyValue)
         {
             string sql = $"select * from {tableName} ";
@@ -56,6 +66,7 @@ namespace ColposcopeManager.DBService.DBDals.Case
         }
         public CaseModel AddPatientCase(CaseModel model)
         {
+            model.DoctorId = _userSession.CurrentUser.UserName;
             model.CreationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             int x = DBUtil.InsertObj(dbType, connectionString, model);
             if (x > 0)
@@ -69,6 +80,7 @@ namespace ColposcopeManager.DBService.DBDals.Case
         }
         public CaseModel UpdateCase(CaseModel model)
         {
+            model.LastModifierId = _userSession.CurrentUser.UserName;
             model.LastModificationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             string whereSql = $" where VisitNumber=\"{model.VisitNumber}\"";
             int x = DBUtil.UpdateObj(dbType, connectionString, model, whereSql);
@@ -76,6 +88,7 @@ namespace ColposcopeManager.DBService.DBDals.Case
         }
         public bool DeleteCase(CaseModel model)
         {
+            model.LastModifierId = _userSession.CurrentUser.UserName;
             model.LastModificationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             string updateSql = @"State=@State,LastModifierId=@LastModifierId,LastModificationTime=@LastModificationTime";
             string sql = $"update {tableName} set {updateSql} where VisitNumber=\"{model.VisitNumber}\"";
@@ -89,7 +102,7 @@ namespace ColposcopeManager.DBService.DBDals.Case
             else
                 return false;
         }
-        public int GetCaseListTotal(string startTime, string endTime, int visitType, string patientName = null, string doctorName = null)
+        public int GetCaseListTotal(string startTime, string endTime, int visitType, string patientName = null, string doctorName = null, string inspection = null)
         {
             int total = 0;
             try
@@ -112,7 +125,10 @@ namespace ColposcopeManager.DBService.DBDals.Case
                     whereSql += $"and p.Name like \"%{patientName}%\"";
                 if (!string.IsNullOrWhiteSpace(doctorName))
                     whereSql += $"and u.Name like \"%{doctorName}%\"";
-                string sql = $"select count(*) from user_info_cases a inner join user_info_patients p on a.PatientNumber=p.PatientNumber inner join user_info_accounts u on a.DoctorId=u.UserName where a.State=1 {whereSql}";
+                if (!string.IsNullOrWhiteSpace(inspection))
+                    whereSql += $"and vr.InspectionItems like \"%{inspection}%\"";
+                string sql = $@"select count(*) from user_info_cases a inner join user_info_patients p on a.PatientNumber=p.PatientNumber inner join user_info_accounts u on a.DoctorId=u.UserName 
+left join user_info_visitresult vr on a.VisitNumber=vr.VisitNumber where a.State=1 {whereSql}";
                 DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, null);
                 if (null != ds && null != ds.Tables && ds.Tables.Count > 0 && ds.Tables[0] != null && ds.Tables[0].Rows.Count > 0)
                 {
@@ -124,7 +140,7 @@ namespace ColposcopeManager.DBService.DBDals.Case
             }
             return total;
         }
-        public List<CaseViewModel> GetCaseList(int pageNumber, int pageSize, string startTime, string endTime, int visitType, string patientName = null, string doctorName = null)
+        public List<CaseViewModel> GetCaseList(int pageNumber, int pageSize, string startTime, string endTime, int visitType, string patientName = null, string doctorName = null, string inspection = null)
         {
             int startNumber = (pageNumber - 1) * pageSize;
             int endNumber = pageNumber * pageSize;
@@ -146,8 +162,11 @@ namespace ColposcopeManager.DBService.DBDals.Case
                 whereSql += $"and p.Name like \"%{patientName}%\"";
             if (!string.IsNullOrWhiteSpace(doctorName))
                 whereSql += $"and u.Name like \"%{doctorName}%\"";
-            string sql = $@"select a.*,p.Name PatientName,u.Name DoctorName from user_info_cases a inner join user_info_patients p on a.PatientNumber=p.PatientNumber 
-inner join user_info_accounts u on a.DoctorId=u.UserName where a.State=1 {whereSql} order by a.CreationTime desc limit {pageSize} offset {startNumber}";
+            if (!string.IsNullOrWhiteSpace(inspection))
+                whereSql += $"and vr.InspectionItems like \"%{inspection}%\"";
+            string sql = $@"select a.*,p.Name PatientName,u.Name DoctorName,vr.InspectionItems,vr.Diagnosis from user_info_cases a inner join user_info_patients p on a.PatientNumber=p.PatientNumber 
+inner join user_info_accounts u on a.DoctorId=u.UserName 
+left join user_info_visitresult vr on a.VisitNumber=vr.VisitNumber where a.State=1 {whereSql} order by a.CreationTime desc limit {pageSize} offset {startNumber}";
             DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, null);
             List<CaseViewModel> list = BuildDataSet.BuildGetList2(typeof(CaseViewModel), ds).Cast<CaseViewModel>().ToList();
             return list;
@@ -176,11 +195,11 @@ inner join user_info_accounts u on a.DoctorId=u.UserName where a.State=1 {whereS
             else
                 return new CaseViewModel();
         }
-        public List<VisitImagesModel> GetVisitImages(string visitId)
+        public List<VisitImagesViewModel> GetVisitImages(string visitId)
         {
             string sql = $"select * from user_info_visitimages ";
             DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, new List<string>() { $"State=1", $"VisitNumber=\"{visitId}\"" });
-            List<VisitImagesModel> list = BuildDataSet.BuildGetList2(typeof(VisitImagesModel), ds).Cast<VisitImagesModel>().ToList();
+            List<VisitImagesViewModel> list = BuildDataSet.BuildGetList2(typeof(VisitImagesViewModel), ds).Cast<VisitImagesViewModel>().ToList();
             return list;
         }
         public bool DeleteVisitImage(VisitImagesModel model)
@@ -198,6 +217,39 @@ inner join user_info_accounts u on a.DoctorId=u.UserName where a.State=1 {whereS
             else
                 return false;
         }
+
+        #region 检查结果
+        public VisitResultModel AddVisitResult(VisitResultModel model)
+        {
+            model.CreatorId = _userSession.CurrentUser.UserName;
+            model.CreationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
+            int x = DBUtil.InsertObj(dbType, connectionString, model);
+            if (x > 0)
+            {
+                return model;
+            }
+            else
+            {
+                return null;
+            }
+        }
+        public VisitResultModel UpdateVisitResult(VisitResultModel model)
+        {
+            model.LastModifierId = _userSession.CurrentUser.UserName;
+            model.LastModificationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
+            string whereSql = $" where Id=\"{model.Id}\"";
+            int x = DBUtil.UpdateObj(dbType, connectionString, model, whereSql);
+            return model;
+        }
+        public VisitResultModel GetVisitResult(string visitId)
+        {
+            string sql = $"select * from user_info_visitresult";
+            DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, new List<string>() { $"State=1", $"VisitNumber=\"{visitId}\"" });
+            VisitResultModel caseModel = (VisitResultModel)BuildDataSet.BuildGetObject2(typeof(VisitResultModel), ds);
+            return caseModel;
+        }
+        #endregion
+
         //public bool UpdateTestResult(CaseModel model)
         //{
         //    string updateSql = @"TestQuestionType1_Time=@TestQuestionType1_Time,TestQuestionType2_Time=@TestQuestionType2_Time,

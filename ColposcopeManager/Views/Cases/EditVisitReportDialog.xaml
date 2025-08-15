@@ -12,11 +12,158 @@
              xmlns:prism="http://prismlibrary.com/"
              mc:Ignorable="d" >
     <UserControl.Resources>
-        
+        <fk:CommandProxy x:Key="ConfirmCommand" Command="{Binding ConfirmCommand}"/>
+        <fk:CommandProxy x:Key="CloseDialogCommand" Command="{Binding CancelCommand}"/>
+        <fk:CommandProxy x:Key="SelectImageCommand" Command="{Binding SelectImageCommand}"/>
+        <fk:CommandProxy x:Key="ShowVisitImgListCommand" Command="{Binding ShowVisitImgListCommand}"/>
+        <Style TargetType="{x:Type hc:TextBox}" BasedOn="{StaticResource TextBoxExtend}">
+            <Setter Property="Margin" Value="10 0"/>
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
+        </Style>
+        <Style x:Key="HCTextBox" TargetType="{x:Type hc:TextBox}" BasedOn="{StaticResource TextBoxExtend}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
+            <Setter Property="hc:TitleElement.TitleWidth" Value="60"/>
+            <Setter Property="Margin" Value="10 8"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+        </Style>
+        <Style x:Key="HCTextBox2" TargetType="{x:Type hc:TextBox}" BasedOn="{StaticResource TextBoxExtend}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
+            <Setter Property="hc:TitleElement.TitleWidth" Value="60"/>
+            <Setter Property="hc:InfoElement.Placeholder" Value="300字以内"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="10 0"/>
+            <Setter Property="MinHeight" Value="70"/>
+            <Setter Property="MaxLength" Value="300"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+        </Style>
+        <Style x:Key="HCCheckComboBox" TargetType="{x:Type hc:CheckComboBox}" BasedOn="{StaticResource CheckComboBoxExtend}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
+            <Setter Property="hc:TitleElement.TitleWidth" Value="60"/>
+            <Setter Property="Margin" Value="10 8"/>
+        </Style>
+        <Style x:Key="FormItemHorizontal" BasedOn="{StaticResource GroupBoxOriginal}" TargetType="{x:Type GroupBox}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left" />
+            <Setter Property="Margin" Value="10 0"/>
+        </Style>
     </UserControl.Resources>
-    <Grid Width="800">
-        <hc:UniformSpacingPanel Margin="0,8,0,0" Orientation="Vertical" VerticalSpacing="8">
-            <hc:TextBox hc:TitleElement.Title="临床诊断" Text="{Binding Record.Diagnosis}" hc:TitleElement.TitlePlacement="Left"/>
-        </hc:UniformSpacingPanel>
-    </Grid>
+
+    <Border Background="White" CornerRadius="15" Width="1000" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Border.Effect>
+            <DropShadowEffect Color="#40000000" Direction="320" ShadowDepth="5" Opacity="0.5" BlurRadius="35"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <!-- 标题 -->
+            <Border BorderThickness="0 0 0 1" BorderBrush="#757575">
+                <TextBlock Text="{Binding DialogTitle}" FontSize="24" HorizontalAlignment="Left" Margin="30 15 0 15"/>
+            </Border>
+            <!-- 内容 -->
+            <Grid Grid.Row="1" MaxHeight="700">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <hc:ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <DockPanel>
+                        <hc:WaterfallPanel DockPanel.Dock="Top">
+                            <hc:TextBox hc:TitleElement.Title="检查编号" Text="{Binding CaseModel.Value.VisitNumber}" Style="{StaticResource HCTextBox}"/>
+                            <hc:TextBox hc:TitleElement.Title="检查日期" Text="{Binding CaseModel.Value.VisitDate}" Style="{StaticResource HCTextBox}"/>
+                            <hc:TextBox hc:TitleElement.Title="患者姓名" Text="{Binding CaseModel.Value.PatientName}" Style="{StaticResource HCTextBox}"/>
+                            <hc:TextBox hc:TitleElement.Title="患者年龄" Text="{Binding CaseModel.Value.Age}" Style="{StaticResource HCTextBox}"/>
+                            <hc:TextBox hc:TitleElement.Title="检查医生" Text="{Binding CaseModel.Value.DoctorName}" Style="{StaticResource HCTextBox}"/>
+                            <hc:CheckComboBox ItemsSource="{Binding DictionaryList.Value}" hc:TitleElement.Title="检查项目"  DisplayMemberPath="Name"
+                                          Style="{StaticResource HCCheckComboBox}" hc:ListBoxAttach.SelectedItems="{Binding SelectedInspectionItems.Value}"/>
+                        </hc:WaterfallPanel>
+                        <hc:UniformSpacingPanel Margin="0,8,0,0" Orientation="Vertical" VerticalSpacing="10">
+                            <hc:TextBox hc:TitleElement.Title="临床诊断" Text="{Binding CurrentVisitResult.Value.Diagnosis}" Style="{StaticResource HCTextBox2}"/>
+                            <hc:TextBox hc:TitleElement.Title="患者主述" Text="{Binding CurrentVisitResult.Value.PatientNarration}" Style="{StaticResource HCTextBox2}"/>
+                            <GroupBox Header="病理图片" Style="{StaticResource FormItemHorizontal}" hc:TitleElement.TitleWidth="60">
+                                <Border Height="100" Padding="5" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4">
+                                    <hc:ScrollViewer HorizontalScrollBarVisibility="Auto">
+                                        <StackPanel Orientation="Horizontal">
+                                            <ItemsControl d:ItemsSource="{d:SampleData ItemCount=4}" ItemsSource="{Binding SelectVisitImg}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <hc:UniformSpacingPanel Orientation="Horizontal" HorizontalSpacing="5" ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <hc:DashedBorder Padding="5"
+                                                         BorderBrush="{StaticResource PrimaryBrush}"
+                                                         BorderDashArray="3,2"
+                                                         BorderThickness="1"
+                                                         CornerRadius="4">
+                                                            <hc:SimplePanel Width="100">
+                                                                <hc:SimplePanel.Background>
+                                                                    <ImageBrush ImageSource="{Binding ImageUrl,Converter={StaticResource StringToBitmapImageConverter2}}" Stretch="Fill" />
+                                                                </hc:SimplePanel.Background>
+                                                            </hc:SimplePanel>
+                                                        </hc:DashedBorder>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <Button Width="100" Height="Auto" Margin="10,0,0,0" VerticalAlignment="Stretch" hc:IconElement.Geometry="{StaticResource AddGeometry}" 
+                                                    Command="{StaticResource ShowVisitImgListCommand}" Cursor="Hand" Style="{StaticResource ButtonDashedPrimary}" Visibility="{Binding IsShowVisitList.Value,Converter={StaticResource Boolean2VisibilityReConverter}}"/>
+                                        </StackPanel>
+                                    </hc:ScrollViewer>
+                                </Border>
+                            </GroupBox>
+                            <hc:TextBox hc:TitleElement.Title="观察分析" Text="{Binding CurrentVisitResult.Value.ObserveAnalysis}" Style="{StaticResource HCTextBox2}"/>
+                            <hc:TextBox hc:TitleElement.Title="图像诊断" Text="{Binding CurrentVisitResult.Value.ImageDiagnosis}" Style="{StaticResource HCTextBox2}"/>
+                            <hc:TextBox hc:TitleElement.Title="建议" Text="{Binding CurrentVisitResult.Value.Recommend}" Style="{StaticResource HCTextBox2}"/>
+                        </hc:UniformSpacingPanel>
+                    </DockPanel>
+                </hc:ScrollViewer>
+                <GroupBox Grid.Column="1" Header="图片列表" Style="{StaticResource DefaultGroupBox}" Margin="5 0" Visibility="{Binding IsShowVisitList.Value,Converter={StaticResource Boolean2VisibilityConverter}}">
+                    <hc:ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl d:ItemsSource="{d:SampleData ItemCount=5}" ItemsSource="{Binding VisitImgItems}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <hc:UniformSpacingPanel HorizontalSpacing="1" Orientation="Vertical"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid HorizontalAlignment="Center">
+                                        <Button Command="{StaticResource SelectImageCommand}" CommandParameter="{Binding }">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="MaxWidth" Value="140"/>
+                                                    <Setter Property="MaxHeight" Value="140"/>
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="Button">
+                                                                <Border BorderBrush="{TemplateBinding BorderBrush}" Padding="5" BorderThickness="0" CornerRadius="5">
+                                                                    <Grid>
+                                                                        <Image Source="{Binding ImageUrl,Converter={StaticResource StringToBitmapImageConverter2}}"/>
+                                                                        <Image Visibility="{Binding IsSelected,Converter={StaticResource Boolean2VisibilityConverter}}" Source="{StaticResource icon-tick}" Stretch="None" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                                                    </Grid>
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </hc:ScrollViewer>
+                </GroupBox>
+
+            </Grid>
+            <!-- 操作按钮 -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="3" Margin="10 15">
+                <ctrl:ColorButton Style="{StaticResource Cancel_Style}" Content="取消" Command="{StaticResource CloseDialogCommand}"/>
+                <ctrl:ColorButton Style="{StaticResource Confirm_Style}" Content="确定" Command="{StaticResource ConfirmCommand}"/>
+            </StackPanel>
+        </Grid>
+    </Border>
 </UserControl>

@@ -13,6 +13,7 @@ using DryIoc;
 using Prism.Commands;
 using Prism.Events;
 using Prism.Regions;
+using Prism.Services.Dialogs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,8 +33,8 @@ namespace ColposcopeManager.ViewModels.Cases
         public BindObject<PatientModel> CurrentPatient { get; } = new PatientModel();
         public BindObject<CaseViewModel> CurrentCase { get; } = new CaseViewModel();
         public BindObject<BitmapSource> CurrentImage { get; } = new BindObject<BitmapSource>();
-        private List<VisitImagesModel> _visitImgItems;
-        public List<VisitImagesModel> VisitImgItems
+        private List<VisitImagesViewModel> _visitImgItems;
+        public List<VisitImagesViewModel> VisitImgItems
         {
             get => _visitImgItems;
             set => SetProperty(ref _visitImgItems, value);
@@ -52,7 +53,7 @@ namespace ColposcopeManager.ViewModels.Cases
         public DrawingCanvas DrawCanvas { get; private set; }
         #endregion
         #region 定义方法
-        public DelegateCommand CloseCommand => new DelegateCommand(Close);
+        public DelegateCommand CloseCommand => new DelegateCommand(BackView);
         public ICommand SelectDrawToolCommand { get; }
         public ICommand SelectImageCommand { get; }
         public ICommand SelectToolCommand { get; }
@@ -61,11 +62,13 @@ namespace ColposcopeManager.ViewModels.Cases
         #endregion
         private readonly ICaseService _caseService;
         private readonly IRegionManager _regionManager;
+        private readonly IDialogService _dialogService;
         private IRegionNavigationJournal _journal;
-        public CaseReportViewModel(ICaseService caseService, IEventAggregator eventAggregator, IRegionManager regionManager) : base(eventAggregator)
+        public CaseReportViewModel(IDialogService dialogService, ICaseService caseService, IEventAggregator eventAggregator, IRegionManager regionManager) : base(eventAggregator)
         {
             _regionManager = regionManager;
             _caseService = caseService;
+            _dialogService = dialogService;
             SelectDrawToolCommand = new DelegateCommand<ToolBoxItem>(SelectDrawTool);
             SelectImageCommand = new DelegateCommand<VisitImagesModel>(SelectImage);
             DeleteImageCommand = new DelegateCommand<VisitImagesModel>(DeleteImage);
@@ -118,7 +121,7 @@ namespace ColposcopeManager.ViewModels.Cases
             //SelectedDrawTool.Value = ToolBoxItems.First();
             //SelectedDrawTool.Value.IsSelected = true;
         }
-        private void Close()
+        private void BackView()
         {
             _journal.GoBack();
         }
@@ -164,7 +167,18 @@ namespace ColposcopeManager.ViewModels.Cases
         }
         private void SelectTool(string toolType)
         {
-            ToolType.Value = toolType;
+            if (toolType == "检查记录")
+            {
+                var parameter = new EditVisitReportDialogViewModel.Parameter(CurrentCase.Value);
+                _dialogService.ShowDialog(NavigateViewConfig.EditVisitReportDialogView, new DialogParameters() { { "parameter", parameter } }, result =>
+                {
+                    if (result.Result == ButtonResult.OK)
+                    {
+                    }
+                }, NavigateViewConfig.DialogViewModelBase);
+            }
+            else
+                ToolType.Value = toolType;
         }
         public class Parameter
         {

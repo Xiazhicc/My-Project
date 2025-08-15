@@ -2,7 +2,9 @@
 using ColposcopeManager.Core.Model;
 using ColposcopeManager.Core.ViewModels;
 using ColposcopeManager.DBService.DBDals.Case;
+using ColposcopeManager.DBService.DBDals.Dictionarys;
 using ColposcopeManager.DBService.DBModels.Case;
+using ColposcopeManager.DBService.DBModels.Dictionarys;
 using ColposcopeManager.DBService.DBModels.Patients;
 using ColposcopeManager.Event;
 using Google.Protobuf.WellKnownTypes;
@@ -24,9 +26,9 @@ namespace ColposcopeManager.ViewModels.Cases
     public class CaseListViewModel : DockViewModel
     {
         #region 定义属性
-        public BindObject<CaseViewModel> CurrentCase { get; } = new CaseViewModel();
-        public BindObject<PatientModel> CurrentPatient { get; } = new PatientModel();
         public BindObject<SearchTypes> SearchKeyModel { get; } = new SearchTypes();
+        public BindObject<List<DictionaryModel>> DictionaryList { get; } = new List<DictionaryModel>();
+        public BindObject<DictionaryModel> CurrentType { get; } = new DictionaryModel();
         private List<CaseViewModel> _caseList;
         public List<CaseViewModel> CaseList
         {
@@ -50,8 +52,8 @@ namespace ColposcopeManager.ViewModels.Cases
         private int PageSize = 32;
         #endregion
         #region 定义方法
-        public ICommand AddCaseCommand { get; }
-        public ICommand EditCaseCommand => new DelegateCommand(EditCase);
+        public ICommand EditCaseCommand => new DelegateCommand<CaseViewModel>(EditCase);
+        public ICommand DeleteCaseCommand => new DelegateCommand<CaseViewModel>(DeleteCase);
         public ICommand PageUpdatedCommand => new DelegateCommand(PageIndexChange);
         public ICommand SelectedCaseCommand => new DelegateCommand<CaseViewModel>(SelectedCase);
         public ICommand SelectedDateCommand => new DelegateCommand<string>(SelectedDate);
@@ -60,16 +62,18 @@ namespace ColposcopeManager.ViewModels.Cases
         private readonly IDialogService _dialogService;
         private readonly ICaseService _caseService;
         private readonly IRegionManager _regionManager;
-        public CaseListViewModel(ICaseService caseService, IDialogService dialogService, IEventAggregator eventAggregator, IRegionManager regionManager) : base(eventAggregator)
+        private readonly IDictionaryService _dictionaryService;
+        public CaseListViewModel(IDictionaryService dictionaryService, ICaseService caseService, IDialogService dialogService, IEventAggregator eventAggregator, IRegionManager regionManager) : base(eventAggregator)
         {
+            _dictionaryService = dictionaryService;
             _dialogService = dialogService;
             _caseService = caseService;
-            AddCaseCommand = new DelegateCommand(AddCase);
             _regionManager = regionManager;
         }
         public override void OnNavigatedTo(NavigationContext navigationContext)
         {
             base.OnNavigatedTo(navigationContext);
+            DictionaryList.Value = _dictionaryService.GetDictionaryList((int)DataType.JCXM);
             //进入页面时加载数据 
             InitDate();
         }
@@ -94,28 +98,21 @@ namespace ColposcopeManager.ViewModels.Cases
                 Core.Dialogs.Dialog.Error("起始时间不能大于结束时间");
                 return;
             }
+            string type = CurrentType.Value == null ? null : CurrentType.Value.Name;
             PageIndex.Value = 1;
-            var total = _caseService.GetCaseListTotal(_startDate, _endDate, 0, SearchKeyModel.Value.PatientName, SearchKeyModel.Value.DoctorName);
+            var total = _caseService.GetCaseListTotal(_startDate, _endDate, 0, SearchKeyModel.Value.PatientName, SearchKeyModel.Value.DoctorName, type);
             MaxPage.Value = (total / PageSize) + (total % PageSize > 0 ? 1 : 0);
-            CaseList = _caseService.GetCaseList(PageIndex.Value, PageSize, _startDate, _endDate, 0, SearchKeyModel.Value.PatientName, SearchKeyModel.Value.DoctorName);
+            CaseList = _caseService.GetCaseList(PageIndex.Value, PageSize, _startDate, _endDate, 0, SearchKeyModel.Value.PatientName, SearchKeyModel.Value.DoctorName, type);
         }
         private void PageIndexChange()
         {
-            CaseList = _caseService.GetCaseList(PageIndex.Value, PageSize, _startDate, _endDate, 0, SearchKeyModel.Value.PatientName, SearchKeyModel.Value.DoctorName);
+            string type = CurrentType.Value == null ? null : CurrentType.Value.Name;
+            CaseList = _caseService.GetCaseList(PageIndex.Value, PageSize, _startDate, _endDate, 0, SearchKeyModel.Value.PatientName, SearchKeyModel.Value.DoctorName, type);
         }
-        private void AddCase()
+        private void EditCase(CaseViewModel model)
         {
-            _dialogService.ShowDialog(NavigateViewConfig.EditCaseDialogView, null, result =>
-            {
-                if (result.Result == ButtonResult.OK)
-                {
-                    InitDate();
-                }
-            }, NavigateViewConfig.DialogViewModelBase);
-        }
-        private void EditCase()
-        {
-            var parameter = new EditCaseDialogViewModel.Parameter(CurrentPatient.Value, CurrentCase.Value);
+            var patientModel = _caseService.GetPatient(model.PatientNumber);
+            var parameter = new EditCaseDialogViewModel.Parameter(patientModel, model);
             _dialogService.ShowDialog(NavigateViewConfig.EditCaseDialogView, new DialogParameters() { { "parameter", parameter } }, result =>
             {
                 if (result.Result == ButtonResult.OK)
@@ -123,6 +120,23 @@ namespace ColposcopeManager.ViewModels.Cases
                     InitDate();
                 }
             }, NavigateViewConfig.DialogViewModelBase);
+        }
+        private void DeleteCase(CaseViewModel model)
+        {
+            if (model == null)
+            {
+                Core.Dialogs.Dialog.Error("请选择要删除的病例");
+                return;
+            }
+            if (Core.Dialogs.Dialog.Confirm($"确定要删除{model.VisitNumber}?"))
+            {
+                model.State = 0;
+                if (_caseService.DeleteCase(model))
+                {
+                    InitDate();
+                    Core.Dialogs.Dialog.Info($"{model.VisitNumber}病例删除成功", true);
+                }
+            }
         }
         private void SelectedCase(CaseViewModel caseView)
         {

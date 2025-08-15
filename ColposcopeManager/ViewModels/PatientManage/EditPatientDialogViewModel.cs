@@ -4,6 +4,7 @@ using ColposcopeManager.Core.Model;
 using ColposcopeManager.Core.Services;
 using ColposcopeManager.Core.Utils;
 using ColposcopeManager.DBService.DBDals.Patients;
+using ColposcopeManager.DBService.DBModels.Case;
 using ColposcopeManager.DBService.DBModels.Patients;
 using MySqlX.XDevAPI.Common;
 using Prism.Commands;
@@ -81,11 +82,13 @@ namespace ColposcopeManager.ViewModels.PatientManage
                 {
                     CurrentPatient.Value.CreatorId = _userSession.CurrentUser.UserName;
                     _patientService.AddPatient(CurrentPatient.Value);
+                    Core.Dialogs.Dialog.Info("保存成功", $"患者{CurrentPatient.Value.Name}修改成功");
                 }
                 else
                 {
                     CurrentPatient.Value.LastModifierId = _userSession.CurrentUser.UserName;
                     CurrentPatient.Value = _patientService.UpdatePatient(CurrentPatient.Value);
+                    Core.Dialogs.Dialog.Info("保存成功", $"患者{CurrentPatient.Value.Name}修改成功");
                 }
                 var result = new DialogResult(ButtonResult.OK);
                 OnRequestClose(result);

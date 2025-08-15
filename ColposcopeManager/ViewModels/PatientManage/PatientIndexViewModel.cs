@@ -96,7 +96,6 @@ namespace ColposcopeManager.ViewModels.PatientManage
                 if (result.Result == ButtonResult.OK)
                 {
                     InitDate();
-                    Core.Dialogs.Dialog.Info("修改成功");
                 }
             }, NavigateViewConfig.DialogViewModelBase);
         }
@@ -117,7 +116,6 @@ namespace ColposcopeManager.ViewModels.PatientManage
                 if (_patientService.DeletePatient(CurrentPatient.Value))
                 {
                     InitDate();
-                    Core.Dialogs.Dialog.Info("删除成功");
                 }
             }
         }

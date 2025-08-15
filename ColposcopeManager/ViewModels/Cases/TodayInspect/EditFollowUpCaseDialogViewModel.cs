@@ -68,14 +68,15 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
             {
                 CaseModel.Value.LastModifierId = _userSession.CurrentUser.UserName;
                 _caseService.UpdateCase(CaseModel.Value);
+                Core.Dialogs.Dialog.Info("保存成功", $"病例{CaseModel.Value.VisitNumber}修改成功");
             }
             else
             {
                 CaseModel.Value.VisitType = 2;
                 CaseModel.Value.Age = AgeCalculator.GetAge(CurrentPatient.Value.Birthday).ToString();
                 CaseModel.Value.PatientNumber = CurrentPatient.Value.PatientNumber;
-                CaseModel.Value.DoctorId = _userSession.CurrentUser.UserName;
                 _caseService.AddPatientCase(CaseModel.Value);
+                Core.Dialogs.Dialog.Info("保存成功", $"病例{CaseModel.Value.VisitNumber}修改成功");
             }
             var result = new DialogResult(ButtonResult.OK);
             OnRequestClose(result);

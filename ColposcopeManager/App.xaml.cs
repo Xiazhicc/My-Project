@@ -6,10 +6,12 @@ using ColposcopeManager.ViewModels;
 using ColposcopeManager.ViewModels.Cases;
 using ColposcopeManager.ViewModels.Cases.TodayInspect;
 using ColposcopeManager.ViewModels.PatientManage;
+using ColposcopeManager.ViewModels.Settings;
 using ColposcopeManager.Views;
 using ColposcopeManager.Views.Cases;
 using ColposcopeManager.Views.Cases.TodayInspect;
 using ColposcopeManager.Views.PatientManage;
+using ColposcopeManager.Views.Settings;
 using Example;
 using Prism.DryIoc;
 using Prism.Ioc;
@@ -96,11 +98,14 @@ namespace ColposcopeManager
             containerRegistry.RegisterForNavigation<FollowUpCaseView, FollowUpCaseViewModel>(NavigateViewConfig.FollowUpCaseView);
             containerRegistry.RegisterForNavigation<CaseListView, CaseListViewModel>(NavigateViewConfig.CaseListView);
             containerRegistry.RegisterForNavigation<CaseReportView, CaseReportViewModel>(NavigateViewConfig.CaseReportView);
+            containerRegistry.RegisterForNavigation<TerminologyIndexView, TerminologyIndexViewModel>(NavigateViewConfig.TerminologyIndexView);
             //注册半透明对话框窗口
             containerRegistry.RegisterDialogWindow<Core.Dialogs.DialogViewModelBase>(NavigateViewConfig.DialogViewModelBase);
             containerRegistry.RegisterDialog<EditCaseDialog, EditCaseDialogViewModel>(NavigateViewConfig.EditCaseDialogView);
             containerRegistry.RegisterDialog<EditFollowUpCaseDialog, EditFollowUpCaseDialogViewModel>(NavigateViewConfig.EditFollowUpCaseDialogView);
             containerRegistry.RegisterDialog<EditPatientDialog, EditPatientDialogViewModel>(NavigateViewConfig.EditPatientDialogView);
+            containerRegistry.RegisterDialog<EditVisitReportDialog, EditVisitReportDialogViewModel>(NavigateViewConfig.EditVisitReportDialogView);
+            containerRegistry.RegisterDialog<EditTerminologyDialog, EditTerminologyDialogViewModel>(NavigateViewConfig.EditTerminologyDialogView);
             //// 注册
             //containerRegistry.RegisterForNavigation<HomeView>();
             //// 注册对话框服务
