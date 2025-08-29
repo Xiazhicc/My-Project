@@ -1,7 +1,9 @@
 ﻿using ColposcopeManager.Configs;
 using ColposcopeManager.Core.Model;
+using ColposcopeManager.Core.Services;
 using ColposcopeManager.Core.ViewModels;
 using ColposcopeManager.DBService.DBDals.Case;
+using ColposcopeManager.DBService.DBDals.Dictionarys;
 using ColposcopeManager.DBService.DBDals.Patients;
 using ColposcopeManager.DBService.DBModels.Case;
 using ColposcopeManager.DBService.DBModels.Patients;
@@ -44,6 +46,7 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
         #region 定义方法
         public ICommand AddCaseCommand { get; }
         public ICommand EditCaseCommand => new DelegateCommand(EditCase);
+        public ICommand StartVisitCommand => new DelegateCommand(StartVisit);
         public ICommand PageUpdatedCommand => new DelegateCommand(PageIndexChange);
         public ICommand SelectedCaseCommand => new DelegateCommand<CaseViewModel>(SelectedCase);
         public ICommand SelectedCommand => new DelegateCommand(SelectedPatient);
@@ -51,11 +54,15 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
         private readonly IDialogService _dialogService;
         private readonly ICaseService _caseService;
         private readonly IPatientService _patientService;
-        public FollowUpCaseViewModel(IPatientService patientService, ICaseService caseService, IDialogService dialogService, IEventAggregator eventAggregator) : base(eventAggregator)
+        private readonly IDictionaryService _dictionaryService;
+        private readonly IRegionManager _regionManager;
+        public FollowUpCaseViewModel(IRegionManager _regionManager, IDictionaryService dictionaryService, IUserSessionService userSession, IPatientService patientService, ICaseService caseService, IDialogService dialogService, IEventAggregator eventAggregator)
+            : base(eventAggregator, userSession)
         {
             _dialogService = dialogService;
             _caseService = caseService;
             _patientService = patientService;
+            _dictionaryService = dictionaryService;
             AddCaseCommand = new DelegateCommand(AddCase);
         }
         public override void OnNavigatedTo(NavigationContext navigationContext)
@@ -91,6 +98,11 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
         }
         private void AddCase()
         {
+            if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.AddCaseAuthority.ToString()))
+            {
+                Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
+                return;
+            }
             var parameter = new EditFollowUpCaseDialogViewModel.Parameter(CurrentPatient.Value, null, LastCase.Value);
             _dialogService.ShowDialog(NavigateViewConfig.EditFollowUpCaseDialogView, new DialogParameters() { { "parameter", parameter } }, result =>
             {
@@ -102,6 +114,11 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
         }
         private void EditCase()
         {
+            if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.EditCaseAuthority.ToString()))
+            {
+                Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
+                return;
+            }
             var patientModel = _caseService.GetPatient(CurrentCase.Value.PatientNumber);
             var parameter = new EditFollowUpCaseDialogViewModel.Parameter(patientModel, CurrentCase.Value, LastCase.Value);
             _dialogService.ShowDialog(NavigateViewConfig.EditFollowUpCaseDialogView, new DialogParameters() { { "parameter", parameter } }, result =>
@@ -111,6 +128,12 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
                     InitDate();
                 }
             }, NavigateViewConfig.DialogViewModelBase);
+        }
+        private void StartVisit()
+        {
+            //跳转页面 加载模块
+            //var parameter = new CaseReportViewModel.Parameter(caseView);
+            _regionManager.RequestNavigate(NavigateViewConfig.MainContext, NavigateViewConfig.VisitIndexView);
         }
         private void SelectedCase(CaseViewModel caseView)
         {

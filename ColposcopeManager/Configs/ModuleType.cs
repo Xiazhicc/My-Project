@@ -13,6 +13,21 @@ namespace ColposcopeManager.Configs
     }
     public enum DataType
     {
-        JCXM=1,
+        JCXM = 1,
+    }
+    public enum AuthorityType
+    {
+        AddUserAuthority,
+        EditUserAuthority,
+        DeleteUserAuthority,
+        AddPatientAuthority,
+        EditPatientAuthority,
+        DeletePatientAuthority,
+        AddCaseAuthority,
+        EditCaseAuthority,
+        DeleteCaseAuthority,
+        AddTermAuthority,
+        EditTermAuthority,
+        DeleteTermAuthority,
     }
 }

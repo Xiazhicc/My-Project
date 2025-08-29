@@ -1,6 +1,8 @@
 ﻿using ColposcopeManager.Configs;
 using ColposcopeManager.Core.Model;
+using ColposcopeManager.Core.Services;
 using ColposcopeManager.Core.ViewModels;
+using ColposcopeManager.DBService.DBDals.Dictionarys;
 using ColposcopeManager.DBService.DBDals.Patients;
 using ColposcopeManager.DBService.DBModels.Case;
 using ColposcopeManager.DBService.DBModels.Patients;
@@ -43,10 +45,13 @@ namespace ColposcopeManager.ViewModels.PatientManage
         #endregion
         private readonly IDialogService _dialogService;
         private readonly IPatientService _patientService;
-        public PatientIndexViewModel(IPatientService patientService, IDialogService dialogService, IEventAggregator eventAggregator) : base(eventAggregator)
+        private readonly IDictionaryService _dictionaryService;
+        public PatientIndexViewModel(IDictionaryService dictionaryService, IUserSessionService userSession, IPatientService patientService, IDialogService dialogService, IEventAggregator eventAggregator)
+            : base(eventAggregator, userSession)
         {
             _dialogService = dialogService;
             _patientService = patientService;
+            _dictionaryService = dictionaryService;
             AddPatientCommand = new DelegateCommand(AddPatient);
             EditPatientCommand = new DelegateCommand(EditPatient);
             DeletePatientCommand = new DelegateCommand(DeletePatient);
@@ -56,6 +61,7 @@ namespace ColposcopeManager.ViewModels.PatientManage
         {
             base.OnNavigatedTo(navigationContext);
             //进入页面时加载数据 
+            CurrentPatient.Value = null;
             InitDate();
         }
         private void InitDate()
@@ -75,6 +81,11 @@ namespace ColposcopeManager.ViewModels.PatientManage
         }
         private void AddPatient()
         {
+            if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.AddPatientAuthority.ToString()))
+            {
+                Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
+                return;
+            }
             _dialogService.ShowDialog(NavigateViewConfig.EditPatientDialogView, null, result =>
             {
                 if (result.Result == ButtonResult.OK)
@@ -85,6 +96,11 @@ namespace ColposcopeManager.ViewModels.PatientManage
         }
         private void EditPatient()
         {
+            if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.EditPatientAuthority.ToString()))
+            {
+                Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
+                return;
+            }
             if (CurrentPatient.Value == null || string.IsNullOrWhiteSpace(CurrentPatient.Value.PatientNumber))
             {
                 Core.Dialogs.Dialog.Error("请选择要修改的患者");
@@ -105,6 +121,11 @@ namespace ColposcopeManager.ViewModels.PatientManage
         }
         private void DeletePatient()
         {
+            if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.DeletePatientAuthority.ToString()))
+            {
+                Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
+                return;
+            }
             if (CurrentPatient.Value == null || string.IsNullOrWhiteSpace(CurrentPatient.Value.PatientNumber))
             {
                 Core.Dialogs.Dialog.Error("请选择要删除的患者");
@@ -113,9 +134,15 @@ namespace ColposcopeManager.ViewModels.PatientManage
             if (Core.Dialogs.Dialog.Confirm($"确定要删除{CurrentPatient.Value.Name}?"))
             {
                 CurrentPatient.Value.State = 0;
-                if (_patientService.DeletePatient(CurrentPatient.Value))
+                var msg = _patientService.DeletePatient(CurrentPatient.Value);
+                if (msg == "ok")
                 {
                     InitDate();
+                    Core.Dialogs.Dialog.Info("删除成功", $"成功删除{CurrentPatient.Value.Name}");
+                }
+                else
+                {
+                    Core.Dialogs.Dialog.Info("删除失败", $"{CurrentPatient.Value.Name}删除失败");
                 }
             }
         }

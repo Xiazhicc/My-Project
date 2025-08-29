@@ -1,5 +1,6 @@
 ﻿using ColposcopeManager.Configs;
 using ColposcopeManager.Core.Model;
+using ColposcopeManager.Core.Services;
 using ColposcopeManager.Core.ViewModels;
 using ColposcopeManager.DBService.DBDals.Case;
 using ColposcopeManager.DBService.DBDals.Dictionarys;
@@ -63,12 +64,13 @@ namespace ColposcopeManager.ViewModels.Cases
         private readonly ICaseService _caseService;
         private readonly IRegionManager _regionManager;
         private readonly IDictionaryService _dictionaryService;
-        public CaseListViewModel(IDictionaryService dictionaryService, ICaseService caseService, IDialogService dialogService, IEventAggregator eventAggregator, IRegionManager regionManager) : base(eventAggregator)
+        public CaseListViewModel(IDictionaryService dictionaryService, IUserSessionService userSession, ICaseService caseService, IDialogService dialogService, IEventAggregator eventAggregator, IRegionManager regionManager)
+            : base(eventAggregator, userSession)
         {
-            _dictionaryService = dictionaryService;
             _dialogService = dialogService;
             _caseService = caseService;
             _regionManager = regionManager;
+            _dictionaryService = dictionaryService;
         }
         public override void OnNavigatedTo(NavigationContext navigationContext)
         {
@@ -111,6 +113,11 @@ namespace ColposcopeManager.ViewModels.Cases
         }
         private void EditCase(CaseViewModel model)
         {
+            if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.EditCaseAuthority.ToString()))
+            {
+                Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
+                return;
+            }
             var patientModel = _caseService.GetPatient(model.PatientNumber);
             var parameter = new EditCaseDialogViewModel.Parameter(patientModel, model);
             _dialogService.ShowDialog(NavigateViewConfig.EditCaseDialogView, new DialogParameters() { { "parameter", parameter } }, result =>
@@ -123,6 +130,11 @@ namespace ColposcopeManager.ViewModels.Cases
         }
         private void DeleteCase(CaseViewModel model)
         {
+            if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.DeleteCaseAuthority.ToString()))
+            {
+                Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
+                return;
+            }
             if (model == null)
             {
                 Core.Dialogs.Dialog.Error("请选择要删除的病例");
@@ -131,10 +143,15 @@ namespace ColposcopeManager.ViewModels.Cases
             if (Core.Dialogs.Dialog.Confirm($"确定要删除{model.VisitNumber}?"))
             {
                 model.State = 0;
-                if (_caseService.DeleteCase(model))
+                var msg = _caseService.DeleteCase(model);
+                if (msg == "ok")
                 {
                     InitDate();
                     Core.Dialogs.Dialog.Info($"{model.VisitNumber}病例删除成功", true);
+                }
+                else
+                {
+                    Core.Dialogs.Dialog.Error(msg, true);
                 }
             }
         }

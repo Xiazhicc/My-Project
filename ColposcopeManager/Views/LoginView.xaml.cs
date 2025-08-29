@@ -1,6 +1,7 @@
 ﻿using ColposcopeManager.Core.CustomerControl;
 using ColposcopeManager.Core.Events;
 using ColposcopeManager.Core.Model;
+using ColposcopeManager.DBService.DBDals.User;
 using Prism.Events;
 using Prism.Services.Dialogs;
 using System;
@@ -25,10 +26,12 @@ namespace ColposcopeManager.Views
     /// </summary>
     public partial class LoginView : Window
     {
+        private readonly IUserService _userService;
         private readonly IEventAggregator _eventAggregator;
-        public LoginView(IEventAggregator eventAggregator)
+        public LoginView(IUserService userService, IEventAggregator eventAggregator)
         {
             InitializeComponent();
+            _userService = userService;
             _eventAggregator = eventAggregator;
             // 在Window代码中订阅
             _eventAggregator.GetEvent<LoginSuccessEvent>().Subscribe(LoginSuccess);
@@ -37,7 +40,7 @@ namespace ColposcopeManager.Views
 
         private void LoginView_Loaded(object sender, RoutedEventArgs e)
         {
-            UserModel user1 = new UserModel("admin", "123456", 1);
+            var user1 = new UserModel("admin", "123456", 1);
             _eventAggregator.GetEvent<LoginSuccessEvent>().Publish(user1);
         }
 

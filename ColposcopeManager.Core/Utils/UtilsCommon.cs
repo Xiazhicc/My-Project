@@ -53,5 +53,48 @@ namespace ColposcopeManager.Core.Utils
             }
             return bitmapImage;
         }
+        public static byte[] ConvertBitmapImageToBytes(string path)
+        {
+            if (path == null || path.Length == 0)
+                return null;
+            if (!File.Exists(path))
+                return null;
+            BitmapImage bitmapSource = new BitmapImage(); //初始化BitmapImage类的一个新实例
+            try
+            {
+                string strPath = path;//图片所在的位置
+                bitmapSource.BeginInit(); //表示BitmapImage初始化开始
+                bitmapSource.CacheOption = BitmapCacheOption.OnLoad;
+                bitmapSource.UriSource = new Uri(strPath);//获取或设置BitmapImage的Uri源
+                bitmapSource.EndInit();//表示BitmapImage初始化结束
+                using (MemoryStream memory = new MemoryStream())
+                {
+                    BitmapEncoder encoder = new BmpBitmapEncoder();
+                    encoder.Frames.Add(BitmapFrame.Create(bitmapSource));
+                    encoder.Save(memory);
+
+                    return memory.ToArray();//返回字节数组
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
+        public static byte[] ConvertBitmapImageToBytes(BitmapSource bitmapSource)
+        {
+            if (bitmapSource == null)
+            {
+                return null;
+            }
+            using (MemoryStream memory = new MemoryStream())
+            {
+                BitmapEncoder encoder = new BmpBitmapEncoder();
+                encoder.Frames.Add(BitmapFrame.Create(bitmapSource));
+                encoder.Save(memory);
+
+                return memory.ToArray();//返回字节数组
+            }
+        }
     }
 }

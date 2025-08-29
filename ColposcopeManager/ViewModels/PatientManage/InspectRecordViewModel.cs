@@ -1,5 +1,6 @@
 ﻿using ColposcopeManager.Configs;
 using ColposcopeManager.Core.Model;
+using ColposcopeManager.Core.Services;
 using ColposcopeManager.Core.ViewModels;
 using ColposcopeManager.DBService.DBDals.Case;
 using ColposcopeManager.DBService.DBModels.Case;
@@ -40,7 +41,8 @@ namespace ColposcopeManager.ViewModels.PatientManage
         #endregion
         private readonly IDialogService _dialogService;
         private readonly ICaseService _caseService;
-        public InspectRecordViewModel(ICaseService caseService, IDialogService dialogService, IEventAggregator eventAggregator) : base(eventAggregator)
+        public InspectRecordViewModel(IUserSessionService userSession, ICaseService caseService, IDialogService dialogService, IEventAggregator eventAggregator)
+            : base(eventAggregator, userSession)
         {
             _dialogService = dialogService;
             _caseService = caseService;
@@ -55,13 +57,13 @@ namespace ColposcopeManager.ViewModels.PatientManage
         private void InitDate()
         {
             PageIndex.Value = 1;
-            var total = _caseService.GetCaseListTotal(null, null,1);
+            var total = _caseService.GetCaseListTotal(null, null, 1);
             MaxPage.Value = (total / PageSize) + (total % PageSize > 0 ? 1 : 0);
-            CaseList = _caseService.GetCaseList(PageIndex.Value, PageSize, null, null,1);
+            CaseList = _caseService.GetCaseList(PageIndex.Value, PageSize, null, null, 1);
         }
         private void PageIndexChange()
         {
-            CaseList = _caseService.GetCaseList(PageIndex.Value, PageSize, null, null,1);
+            CaseList = _caseService.GetCaseList(PageIndex.Value, PageSize, null, null, 1);
         }
         private void AddCase()
         {

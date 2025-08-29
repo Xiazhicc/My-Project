@@ -9,8 +9,11 @@ namespace ColposcopeManager.Core.Utils
 {
     public static class Validator
     {
-        public static string PasW = @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$";
+        public static string PasW = @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{5,15}$";
+        public static string UserPasW = @"^[a-zA-Z0-9][a-zA-Z0-9_.*]{5,15}$";
         public static string Phone = @"^1[3-9]\d{9}$";
+        public static string Word = @"^[a-zA-Z][a-zA-Z0-9]{4,9}$";
+        public static string NameRegex = @"^[\u4E00-\u9FA5A-Za-z]{0,9}$";
         // 必填验证
         public static bool Required(string input, string errorMsg, out string errorMessage)
         {

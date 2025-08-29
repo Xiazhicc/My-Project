@@ -1,0 +1,203 @@
+﻿<UserControl x:Class="ColposcopeManager.Views.Doctors.DoctorIndexView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ColposcopeManager.Views.Doctors"
+             xmlns:ctrl="clr-namespace:ColposcopeManager.Core.CustomerControl;assembly=ColposcopeManager.Core"
+             xmlns:fk="clr-namespace:ColposcopeManager.Core.Utils;assembly=ColposcopeManager.Core"
+             xmlns:config="clr-namespace:ColposcopeManager.Configs"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:prism="http://prismlibrary.com/" 
+             mc:Ignorable="d" 
+             d:DesignHeight="1000" d:DesignWidth="1640">
+    <UserControl.Resources>
+        <fk:CommandProxy x:Key="AddUserCommand" Command="{Binding AddUserCommand}" />
+        <fk:CommandProxy x:Key="DeleteUserCommand" Command="{Binding DeleteUserCommand}" />
+        <fk:CommandProxy x:Key="RecoverUserCommand" Command="{Binding RecoverUserCommand}" />
+        <fk:CommandProxy x:Key="SelectedUserCommand" Command="{Binding SelectedUserCommand}" />
+        <fk:CommandProxy x:Key="SearchCommand" Command="{Binding SearchCommand}" />
+        <fk:CommandProxy x:Key="PageUpdatedCommand" Command="{Binding PageUpdatedCommand}" />
+        <Style x:Key="TextBlock_Style" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="{StaticResource FontSize3}" />
+            <Setter Property="Margin" Value="0 0 5 0"/>
+        </Style>
+        <Style x:Key="Edit_TextBox" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Width" Value="200"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="10 0 0 0"/>
+            <Setter Property="FontSize" Value="{StaticResource FontSize3}" />
+            <Setter Property="Background" Value="{StaticResource MenuBgColor1}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="MenuItem_Style" TargetType="{x:Type ctrl:ColorButton}" BasedOn="{StaticResource MenuItem_Style1}">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="10"/>
+        </Style>
+        <Style x:Key="SearchBtn_Style" TargetType="{x:Type ctrl:ColorButton}" BasedOn="{StaticResource MenuItem_Style1}">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="10 0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="{StaticResource FontSize4}"/>
+            <Setter Property="Background" Value="{StaticResource LeftBgColor}"/>
+            <Setter Property="IsMouseOverBackground" Value="{StaticResource LeftBgColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="{StaticResource FontSize4}"/>
+        </Style>
+        <Style x:Key="Item_Style" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource RegionBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor1}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Width" Value="320"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Name="RootBorder"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Padding="4,0">
+                                    <Border Width="92"  Height="92" Padding="5" CornerRadius="8">
+                                        <Border.Background>
+                                            <ImageBrush ImageSource="{StaticResource icon-defavatar}" Stretch="UniformToFill" />
+                                        </Border.Background>
+                                    </Border>
+                                </Border>
+                                <hc:UniformSpacingPanel Grid.Column="1"
+                                            Margin="4,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Orientation="Vertical"
+                                            VerticalSpacing="5">
+                                    <DockPanel>
+                                        <TextBlock Margin="0,0,10,0" Text="登录账号:" />
+                                        <TextBlock Text="{Binding UserName}" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <TextBlock Margin="0,0,10,0" Text="姓名:" />
+                                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <TextBlock Margin="0,0,10,0" Text="身份:" />
+                                        <TextBlock Text="{Binding Role,Converter={StaticResource RoleConverter}}" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <TextBlock Margin="0,0,10,0" Text="状态:" />
+                                        <TextBlock Text="{Binding State,Converter={StaticResource StateConverter}}" TextTrimming="CharacterEllipsis"
+                                                   Foreground="{Binding State,Converter={StaticResource ForegroundConverter}}"/>
+                                    </DockPanel>
+                                    <DockPanel>
+                                        <TextBlock Margin="0,0,10,0" Text="创建时间:" />
+                                        <TextBlock Text="{Binding CreationTime}" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                </hc:UniformSpacingPanel>
+
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="RootBorder" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="10" ShadowDepth="1" Color="#DDDDDD" />
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CaseComboBoxStyle" TargetType="{x:Type ctrl:SearchableComboBox}" BasedOn="{StaticResource ComboBoxStyle2}">
+            <Setter Property="Margin" Value="0"/>
+        </Style>
+        <Style x:Key="CaseCustomDatePickerStyle" TargetType="DatePicker" BasedOn="{StaticResource CustomDatePickerStyle}">
+            <Setter Property="Width" Value="Auto"/>
+            <Setter Property="Margin" Value="0"/>
+        </Style>
+    </UserControl.Resources>
+    <Viewbox Stretch="Fill">
+        <Grid Width="1640" Height="1000">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" BorderBrush="{StaticResource BorderColor1}" Background="White" Margin="0 0 5 0">
+                <DockPanel>
+                    <Border Margin="0,5,0,0" BorderThickness="0,1,0,0" DockPanel.Dock="Bottom" BorderBrush="{StaticResource BorderColor1}" Height="50">
+                        <hc:Pagination HorizontalAlignment="Center" VerticalAlignment="Center" 
+                                       AutoHiding="False" IsJumpEnabled="True" MaxPageCount="{Binding MaxPage.Value}" MaxPageInterval="3"
+                                       PageIndex="{Binding PageIndex.Value, Mode=TwoWay}">
+                            <hc:Pagination.Resources>
+                                <Style BasedOn="{StaticResource NumericUpDownPlus}" TargetType="hc:NumericUpDown">
+                                    <Setter Property="MinWidth" Value="60" />
+                                </Style>
+                            </hc:Pagination.Resources>
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="PageUpdated">
+                                    <prism:InvokeCommandAction Command="{StaticResource PageUpdatedCommand}"/>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </hc:Pagination>
+                    </Border>
+                    <Border Margin="0,0,0,5" Padding="8" BorderThickness="0,0,0,1" DockPanel.Dock="Top" BorderBrush="{StaticResource BorderColor1}">
+                        <DockPanel LastChildFill="False">
+                            <WrapPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                                <ctrl:ColorButton Content="添加用户" Style="{StaticResource MenuItem_Style}" Command="{StaticResource AddUserCommand}"/>
+                                <ctrl:ColorButton Content="停用" Style="{StaticResource MenuItem_Style}" Foreground="Red" BorderThickness="0" Background="#f2e7e7" IsMouseOverBackground="#f2e7e7"
+                                                  Command="{StaticResource DeleteUserCommand}">
+                                    <ctrl:ColorButton.IsEnabled>
+                                        <MultiBinding Converter="{StaticResource StateToBooleanConverter}">
+                                            <Binding Path="CurrentUser.Value"/>
+                                            <Binding Path="CurrentUser.Value.State"/>
+                                        </MultiBinding>
+                                    </ctrl:ColorButton.IsEnabled>
+                                </ctrl:ColorButton>
+                                <ctrl:ColorButton Content="恢复" Style="{StaticResource MenuItem_Style}" Foreground="Red" BorderThickness="0" Background="#f2e7e7" IsMouseOverBackground="#f2e7e7"
+                                                  Command="{StaticResource RecoverUserCommand}">
+                                    <ctrl:ColorButton.IsEnabled>
+                                        <MultiBinding Converter="{StaticResource StateToReBooleanConverter}">
+                                            <Binding Path="CurrentUser.Value"/>
+                                            <Binding Path="CurrentUser.Value.State"/>
+                                        </MultiBinding>
+                                    </ctrl:ColorButton.IsEnabled>
+                                </ctrl:ColorButton>
+                            </WrapPanel>
+                            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Right">
+                                <StackPanel Orientation="Horizontal" Margin="0 0 20 0" HorizontalAlignment="Right">
+                                    <TextBlock Style="{StaticResource TextBlock_Style}" Text="医生:"/>
+                                    <TextBox Style="{StaticResource Edit_TextBox}" Text="{Binding SearchKeyModel.Value.DoctorName,Mode=TwoWay}" IsReadOnly="False"/>
+                                </StackPanel>
+                                <ctrl:ColorButton Content="搜索" Style="{StaticResource SearchBtn_Style}" Command="{StaticResource SearchCommand}"/>
+                            </WrapPanel>
+                        </DockPanel>
+                    </Border>
+                    <hc:ScrollViewer x:Name="MainScrollViewer">
+                        <ItemsControl Margin="5" d:ItemsSource="{d:SampleData ItemCount=32}" ItemsSource="{Binding UserList}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <hc:UniformSpacingPanel ChildWrapping="Wrap" Orientation="Horizontal" Spacing="5"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource Item_Style}" Command="{StaticResource SelectedUserCommand}" CommandParameter="{Binding }"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </hc:ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Viewbox>
+</UserControl>

@@ -153,6 +153,7 @@
                 <GroupBox Header="功能列表" Style="{StaticResource DefaultGroupBox}" Margin="5 0">
                     <StackPanel>
                         <ctrl:ColorButton Content="检查记录" Style="{StaticResource MenuItem_Style}" Command="{StaticResource SelectToolCommand}" CommandParameter="检查记录"/>
+                        <ctrl:ColorButton Content="打印报告" Style="{StaticResource MenuItem_Style}" Command="{StaticResource SelectToolCommand}" CommandParameter="打印报告"/>
                         <ctrl:ColorButton Content="图像标注" Style="{StaticResource MenuItem_Style}" Command="{StaticResource SelectToolCommand}" CommandParameter="图像标注"/>
                         <ctrl:ColorButton Content="图像处理" Style="{StaticResource MenuItem_Style}" Command="{StaticResource SelectToolCommand}" CommandParameter="图像处理"/>
                     </StackPanel>

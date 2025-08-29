@@ -19,7 +19,6 @@
         <fk:CommandProxy x:Key="SearchCommand" Command="{Binding SearchCommand}"/>
         <fk:CommandProxy x:Key="SelectedCaseCommand" Command="{Binding SelectedCaseCommand}"/>
         <fk:CommandProxy x:Key="SelectedDateCommand" Command="{Binding SelectedDateCommand}"/>
-        <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource ScrollBarBaseStyle}"/>
         <Style BasedOn="{StaticResource DatePickerExtend}" TargetType="hc:DatePicker" >
             <Setter Property="BorderBrush" Value="{StaticResource BorderColor1}"/>
             <Setter Property="Background" Value="{StaticResource MenuBgColor1}"/>

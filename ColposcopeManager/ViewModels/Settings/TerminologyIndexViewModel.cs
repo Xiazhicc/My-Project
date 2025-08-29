@@ -1,5 +1,6 @@
 ﻿using ColposcopeManager.Configs;
 using ColposcopeManager.Core.Model;
+using ColposcopeManager.Core.Services;
 using ColposcopeManager.Core.ViewModels;
 using ColposcopeManager.DBService.DBDals.Dictionarys;
 using ColposcopeManager.DBService.DBModels.Dictionarys;
@@ -36,7 +37,8 @@ namespace ColposcopeManager.ViewModels.Settings
         #endregion
         private readonly IDictionaryService _dictionaryService;
         private readonly IDialogService _dialogService;
-        public TerminologyIndexViewModel(IDictionaryService dictionaryService, IDialogService dialogService, IEventAggregator eventAggregator) : base(eventAggregator)
+        public TerminologyIndexViewModel(IDictionaryService dictionaryService, IUserSessionService userSession, IDialogService dialogService, IEventAggregator eventAggregator)
+            : base(eventAggregator, userSession)
         {
             _dialogService = dialogService;
             _dictionaryService = dictionaryService;
@@ -68,6 +70,11 @@ namespace ColposcopeManager.ViewModels.Settings
         }
         private void AddModel()
         {
+            if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.AddTermAuthority.ToString()))
+            {
+                Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
+                return;
+            }
             _dialogService.ShowDialog(NavigateViewConfig.EditTerminologyDialogView, null, result =>
             {
                 if (result.Result == ButtonResult.OK)
@@ -78,6 +85,11 @@ namespace ColposcopeManager.ViewModels.Settings
         }
         private void EditModel(DictionaryViewModel model)
         {
+            if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.EditTermAuthority.ToString()))
+            {
+                Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
+                return;
+            }
             var parameter = new EditTerminologyDialogViewModel.Parameter(model);
             _dialogService.ShowDialog(NavigateViewConfig.EditTerminologyDialogView, new DialogParameters() { { "parameter", parameter } }, result =>
             {
@@ -89,6 +101,11 @@ namespace ColposcopeManager.ViewModels.Settings
         }
         private void DeleteModel(DictionaryViewModel model)
         {
+            if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.DeleteTermAuthority.ToString()))
+            {
+                Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
+                return;
+            }
             if (model == null)
             {
                 Core.Dialogs.Dialog.Error("请选择要删除的术语");

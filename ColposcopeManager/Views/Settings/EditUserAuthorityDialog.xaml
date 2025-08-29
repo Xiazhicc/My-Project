@@ -1,0 +1,60 @@
+﻿<UserControl x:Class="ColposcopeManager.Views.Settings.EditUserAuthorityDialog"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ColposcopeManager.Views.Settings"
+             xmlns:ctrl="clr-namespace:ColposcopeManager.Core.CustomerControl;assembly=ColposcopeManager.Core"
+             xmlns:fk="clr-namespace:ColposcopeManager.Core.Utils;assembly=ColposcopeManager.Core"
+             xmlns:config="clr-namespace:ColposcopeManager.Configs"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             mc:Ignorable="d" Background="#55000000">
+    <UserControl.Resources>
+        <fk:CommandProxy x:Key="ConfirmCommand" Command="{Binding ConfirmCommand}"/>
+        <fk:CommandProxy x:Key="CloseDialogCommand" Command="{Binding CancelCommand}"/>
+        <Style x:Key="CheckBoxItem" TargetType="CheckBox" BasedOn="{StaticResource CheckBoxBaseStyle}">
+            <Setter Property="FontSize" Value="20"/>
+        </Style>
+    </UserControl.Resources>
+    <Border Background="White" 
+                CornerRadius="15"
+                Width="650"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <!-- 标题 -->
+            <Border BorderThickness="0 0 0 1" BorderBrush="#757575">
+                <TextBlock Text="{Binding DialogTitle}" FontSize="24" HorizontalAlignment="Left" Margin="30 15 0 15"/>
+            </Border>
+            <!-- 内容 -->
+            <hc:UniformSpacingPanel Orientation="Vertical" Margin="0 25 0 30" Grid.Row="1" HorizontalAlignment="Center" Spacing="20">
+                <hc:UniformSpacingPanel Orientation="Horizontal" ChildWrapping="Wrap" Spacing="20">
+                    <CheckBox Content="添加患者" Style="{StaticResource CheckBoxItem}" IsChecked="{Binding CurrentModel.Value.AddPatientAuthority}"/>
+                    <CheckBox Content="修改患者" Style="{StaticResource CheckBoxItem}" IsChecked="{Binding CurrentModel.Value.EditPatientAuthority}"/>
+                    <CheckBox Content="删除患者" Style="{StaticResource CheckBoxItem}" IsChecked="{Binding CurrentModel.Value.DeletePatientAuthority}"/>
+                </hc:UniformSpacingPanel>
+                <hc:UniformSpacingPanel Orientation="Horizontal" ChildWrapping="Wrap" Spacing="20">
+                    <CheckBox Content="添加病例" Style="{StaticResource CheckBoxItem}" IsChecked="{Binding CurrentModel.Value.AddCaseAuthority}"/>
+                    <CheckBox Content="修改病例" Style="{StaticResource CheckBoxItem}" IsChecked="{Binding CurrentModel.Value.EditCaseAuthority}"/>
+                    <CheckBox Content="删除病例" Style="{StaticResource CheckBoxItem}" IsChecked="{Binding CurrentModel.Value.DeleteCaseAuthority}"/>
+                </hc:UniformSpacingPanel>
+                <hc:UniformSpacingPanel Orientation="Horizontal" ChildWrapping="Wrap" Spacing="20">
+                    <CheckBox Content="添加术语" Style="{StaticResource CheckBoxItem}" IsChecked="{Binding CurrentModel.Value.AddTermAuthority}"/>
+                    <CheckBox Content="修改术语" Style="{StaticResource CheckBoxItem}" IsChecked="{Binding CurrentModel.Value.EditTermAuthority}"/>
+                    <CheckBox Content="删除术语" Style="{StaticResource CheckBoxItem}" IsChecked="{Binding CurrentModel.Value.DeleteTermAuthority}"/>
+                </hc:UniformSpacingPanel>
+            </hc:UniformSpacingPanel>
+            <!-- 操作按钮 -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="2" Margin="10 15">
+                <ctrl:ColorButton Style="{StaticResource Cancel_Style}" Content="取消" Command="{StaticResource CloseDialogCommand}"/>
+                <ctrl:ColorButton Style="{StaticResource Confirm_Style}" Content="确定" Command="{StaticResource ConfirmCommand}" Visibility="{Binding isEdit,Converter={StaticResource Boolean2VisibilityReConverter}}"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

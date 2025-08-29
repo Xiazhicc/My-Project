@@ -41,11 +41,19 @@ namespace ColposcopeManager.Configs
         /// </summary>
         public const string PatientIndexView = "PatientIndexView";
         /// <summary>
-        /// 编辑患者
+        /// 编辑患者视图
         /// </summary>
         public const string EditPatientDialogView = "EditPatientDialog";
         /// <summary>
-        /// 今日检查
+        /// 医生列表视图
+        /// </summary>
+        public const string DoctorIndexView = "DoctorIndexView";
+        /// <summary>
+        /// 编辑医生视图
+        /// </summary>
+        public const string EditDoctorDialogView = "EditDoctorDialog";
+        /// <summary>
+        /// 今日检查视图
         /// </summary>
         public const string TodayInspectIndexView = "TodayInspectIndexView";
         /// <summary>
@@ -65,15 +73,19 @@ namespace ColposcopeManager.Configs
         /// </summary>
         public const string FollowUpCaseView = "FollowUpCaseView";
         /// <summary>
-        /// 编辑复诊病例
+        /// 编辑复诊病例视图
         /// </summary>
         public const string EditFollowUpCaseDialogView = "EditFollowUpCaseDialog";
+        /// <summary>
+        /// 检查观察视图
+        /// </summary>
+        public const string VisitIndexView = "VisitIndexView";
         /// <summary>
         /// 病例管理-列表视图
         /// </summary>
         public const string CaseListView = "CaseListView";
         /// <summary>
-        /// 病例报告
+        /// 病例报告视图
         /// </summary>
         public const string CaseReportView = "CaseReportView";
         /// <summary>
@@ -85,12 +97,20 @@ namespace ColposcopeManager.Configs
         /// </summary>
         public const string SettingIndexView = "SettingIndexView";
         /// <summary>
-        /// 术语视图
+        /// 术语视图视图
         /// </summary>
         public const string TerminologyIndexView = "TerminologyIndexView";
         /// <summary>
         /// 编辑术语视图
         /// </summary>
         public const string EditTerminologyDialogView = "EditTerminologyDialogView";
+        /// <summary>
+        /// 用户权限视图
+        /// </summary>
+        public const string UserAuthorityIndexView = "UserAuthorityIndexView";
+        /// <summary>
+        /// 编辑用户权限视图
+        /// </summary>
+        public const string EditUserAuthorityDialogView = "EditUserAuthorityDialogView";
     }
 }

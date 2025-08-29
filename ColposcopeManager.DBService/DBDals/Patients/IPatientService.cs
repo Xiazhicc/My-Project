@@ -1,4 +1,5 @@
-﻿using ColposcopeManager.DBService.DBModels.Patients;
+﻿using ColposcopeManager.Core.Services;
+using ColposcopeManager.DBService.DBModels.Patients;
 using DBBaseLibrary.DBAdapter;
 using DBBaseLibrary.MappingUtils;
 using Google.Protobuf.WellKnownTypes;
@@ -14,9 +15,9 @@ namespace ColposcopeManager.DBService.DBDals.Patients
 {
     public interface IPatientService
     {
-        PatientModel AddPatient(PatientModel userModel);
-        PatientModel UpdatePatient(PatientModel userModel);
-        bool DeletePatient(PatientModel model);
+        string AddPatient(PatientModel userModel);
+        string UpdatePatient(PatientModel userModel);
+        string DeletePatient(PatientModel model);
         List<PatientModel> GetPatientAll();
         /// <summary>
         /// 根据过滤项获取对应的总数
@@ -32,30 +33,44 @@ namespace ColposcopeManager.DBService.DBDals.Patients
         private readonly string dbType = DBConnectUtil.DBType;
         private readonly string connectionString = DBConnectUtil.DBConnectionString;
         private string tableName = "user_info_patients";
-
-        public PatientModel AddPatient(PatientModel patientModel)
+        private readonly IUserSessionService _userSession;
+        public PatientService(IUserSessionService userSession)
         {
+            _userSession = userSession;
+        }
+        public string AddPatient(PatientModel patientModel)
+        {
+            patientModel.CreatorId = _userSession.CurrentUser.UserName;
             patientModel.PatientNumber = Guid.NewGuid().ToString();
             patientModel.CreationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             int x = DBUtil.InsertObj(dbType, connectionString, patientModel);
             if (x > 0)
             {
-                return patientModel;
+                return "ok";
             }
             else
             {
-                return null;
+                return "失败";
             }
         }
-        public PatientModel UpdatePatient(PatientModel patientModel)
+        public string UpdatePatient(PatientModel patientModel)
         {
+            patientModel.LastModifierId = _userSession.CurrentUser.UserName;
             patientModel.LastModificationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             string whereSql = $" where PhoneNumber=\"{patientModel.PhoneNumber}\"";
             int x = DBUtil.UpdateObj(dbType, connectionString, patientModel, whereSql);
-            return patientModel;
+            if (x > 0)
+            {
+                return "ok";
+            }
+            else
+            {
+                return "失败";
+            }
         }
-        public bool DeletePatient(PatientModel model)
+        public string DeletePatient(PatientModel model)
         {
+            model.LastModifierId = _userSession.CurrentUser.UserName;
             model.LastModificationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             string updateSql = @"State=@State";
             string sql = $"update {tableName} set {updateSql} where PhoneNumber=\"{model.PhoneNumber}\"";
@@ -65,15 +80,19 @@ namespace ColposcopeManager.DBService.DBDals.Patients
             keyValues.Add("@LastModificationTime", model.LastModificationTime);
             int x = DBUtil.UpdateObj(dbType, connectionString, sql, keyValues);
             if (x > 0)
-                return true;
+            {
+                return "ok";
+            }
             else
-                return false;
+            {
+                return "失败";
+            }
         }
         public List<PatientModel> GetPatientAll()
         {
             string sql = $"select * from {tableName} ";
             DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, new List<string>() { $"State=1" });
-            List<PatientModel> list = BuildDataSet.BuildGetList(typeof(PatientModel), ds).Cast<PatientModel>().ToList();
+            List<PatientModel> list = BuildDataSet.BuildGetList2(typeof(PatientModel), ds).Cast<PatientModel>().ToList();
             return list;
         }
         public int GetPatientListTotal(string patientName, string doctorName)

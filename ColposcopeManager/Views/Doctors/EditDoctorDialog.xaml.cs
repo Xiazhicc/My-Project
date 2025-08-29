@@ -13,14 +13,14 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace ColposcopeManager.Views.Settings
+namespace ColposcopeManager.Views.Doctors
 {
     /// <summary>
-    /// SettingIndexView.xaml 的交互逻辑
+    /// EditDoctorDialog.xaml 的交互逻辑
     /// </summary>
-    public partial class SettingIndexView : UserControl
+    public partial class EditDoctorDialog : UserControl
     {
-        public SettingIndexView()
+        public EditDoctorDialog()
         {
             InitializeComponent();
         }

@@ -10,6 +10,12 @@
     </ResourceDictionary.MergedDictionaries>
     <!--#region 转换器-->
     <converter:AgeConverter x:Key="AgeConverter"/>
+    <converter:RoleConverter x:Key="RoleConverter"/>
+    <converter:StateConverter x:Key="StateConverter"/>
+    <converter:StateToBooleanConverter x:Key="StateToBooleanConverter"/>
+    <converter:StateToReBooleanConverter x:Key="StateToReBooleanConverter"/>
+    <converter:ForegroundConverter x:Key="ForegroundConverter"/>
+    <converter:AuthorityConverter x:Key="AuthorityConverter"/>
     <converter:ObjectToBooleanConverter x:Key="ObjectToBooleanConverter" />
     <converter:Object2ToBooleanConverter x:Key="Object2ToBooleanConverter" />
     <converter:VisitTypeConverter x:Key="VisitTypeConverter" />
@@ -28,6 +34,7 @@
     </LinearGradientBrush>
     <SolidColorBrush x:Key="LeftBgColor" Color="#286acd"/>
     <SolidColorBrush x:Key="BorderColor1" Color="#a7a7a7"/>
+    <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource ScrollBarBaseStyle}"/>
     <Style x:Key="Close_Btn" TargetType="{x:Type ctrl:SvgButton}" BasedOn="{StaticResource {x:Type ctrl:SvgButton}}">
         <Setter Property="PathWidth" Value="25"/>
         <Setter Property="PathHeight" Value="25"/>
@@ -182,7 +189,7 @@
                 <ControlTemplate>
                     <Border x:Name="Back" Background="Transparent" BorderThickness="0" BorderBrush="Transparent">
                         <Path Name="PathFill" Fill="#92c6d6" Width="15" Height="15" HorizontalAlignment="Right" Margin="8" StrokeThickness="0" Data="{StaticResource CalendarGeometry}" RenderTransformOrigin="0.5,0.5" Stretch="Fill">
-                            
+
                         </Path>
                     </Border>
                     <ControlTemplate.Triggers>

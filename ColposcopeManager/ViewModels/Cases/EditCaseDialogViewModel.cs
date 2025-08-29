@@ -4,6 +4,7 @@ using ColposcopeManager.Core.Model;
 using ColposcopeManager.Core.Services;
 using ColposcopeManager.Core.Utils;
 using ColposcopeManager.DBService.DBDals.Case;
+using ColposcopeManager.DBService.DBDals.Dictionarys;
 using ColposcopeManager.DBService.DBDals.Patients;
 using ColposcopeManager.DBService.DBModels.Case;
 using ColposcopeManager.DBService.DBModels.Patients;
@@ -56,16 +57,23 @@ namespace ColposcopeManager.ViewModels.Cases
         private readonly IPatientService _patientService;
         private readonly IDialogService _dialogService;
         private readonly IUserSessionService _userSession;
-        public EditCaseDialogViewModel(ICaseService caseService, IPatientService patientService, IDialogService dialogService, IUserSessionService userSession)
+        private readonly IDictionaryService _dictionaryService;
+        public EditCaseDialogViewModel(IDictionaryService dictionaryService, ICaseService caseService, IPatientService patientService, IDialogService dialogService, IUserSessionService userSession)
         {
             _dialogService = dialogService;
             _patientService = patientService;
             _caseService = caseService;
             _userSession = userSession;
+            _dictionaryService = dictionaryService;
             AddPatientCommand = new DelegateCommand(OpenPatientView);
         }
         private void OpenPatientView()
         {
+            if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.AddPatientAuthority.ToString()))
+            {
+                Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
+                return;
+            }
             _dialogService.ShowDialog(NavigateViewConfig.EditPatientDialogView, null, result =>
             {
                 if (result.Result == ButtonResult.OK)
@@ -94,8 +102,11 @@ namespace ColposcopeManager.ViewModels.Cases
             if (isEdit)
             {
                 CaseModel.Value.LastModifierId = _userSession.CurrentUser.UserName;
-                _caseService.UpdateCase(CaseModel.Value);
-                Core.Dialogs.Dialog.Info("保存成功", $"病例{CaseModel.Value.VisitNumber}修改成功");
+                var msg = _caseService.UpdateCase(CaseModel.Value);
+                if (msg == "ok")
+                    Core.Dialogs.Dialog.Info("保存成功", $"病例{CaseModel.Value.VisitNumber}修改成功");
+                else
+                    Core.Dialogs.Dialog.Info("保存失败", $"病例{CaseModel.Value.VisitNumber}修改失败");
             }
             else
             {
@@ -103,8 +114,11 @@ namespace ColposcopeManager.ViewModels.Cases
                 CaseModel.Value.CaseNumber = CaseModel.Value.VisitNumber;
                 CaseModel.Value.Age = AgeCalculator.GetAge(CurrentPatient.Value.Birthday).ToString();
                 CaseModel.Value.PatientNumber = CurrentPatient.Value.PatientNumber;
-                _caseService.AddPatientCase(CaseModel.Value);
-                Core.Dialogs.Dialog.Info("保存成功", $"病例{CaseModel.Value.VisitNumber}添加成功");
+                var msg = _caseService.AddPatientCase(CaseModel.Value);
+                if (msg == "ok")
+                    Core.Dialogs.Dialog.Info("保存成功", $"病例{CaseModel.Value.VisitNumber}添加失败");
+                else
+                    Core.Dialogs.Dialog.Info("保存失败", $"病例{CaseModel.Value.VisitNumber}添加失败");
             }
             var result = new DialogResult(ButtonResult.OK);
             OnRequestClose(result);

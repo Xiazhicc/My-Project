@@ -1,4 +1,5 @@
-﻿using ColposcopeManager.Core.ViewModels;
+﻿using ColposcopeManager.Core.Services;
+using ColposcopeManager.Core.ViewModels;
 using Prism.Events;
 using System;
 using System.Collections.Generic;
@@ -10,8 +11,8 @@ namespace ColposcopeManager.ViewModels.PatientManage
 {
     public class InspectPatientViewModel : DockViewModel
     {
-        public InspectPatientViewModel(IEventAggregator eventAggregator)
-            : base(eventAggregator)
+        public InspectPatientViewModel(IUserSessionService userSession, IEventAggregator eventAggregator)
+            : base(eventAggregator, userSession)
         {
         }
     }

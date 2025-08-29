@@ -2,6 +2,7 @@
 using ColposcopeManager.DBService.DBModels.Case;
 using ColposcopeManager.DBService.DBModels.Dictionarys;
 using ColposcopeManager.DBService.DBModels.Patients;
+using ColposcopeManager.DBService.DBModels.User;
 using DBBaseLibrary.DBAdapter;
 using DBBaseLibrary.MappingUtils;
 using System;
@@ -17,9 +18,9 @@ namespace ColposcopeManager.DBService.DBDals.Case
     public interface ICaseService
     {
         bool IsExit(string keyName, string keyValue);
-        CaseModel AddPatientCase(CaseModel model);
-        CaseModel UpdateCase(CaseModel model);
-        bool DeleteCase(CaseModel model);
+        string AddPatientCase(CaseModel model);
+        string UpdateCase(CaseModel model);
+        string DeleteCase(CaseModel model);
         /// <summary>
         /// 根据过滤项获取对应的总数
         /// </summary>
@@ -56,37 +57,44 @@ namespace ColposcopeManager.DBService.DBDals.Case
             string sql = $"select * from {tableName} ";
             List<string> queryList = new List<string> { $"{keyName}=\"{keyValue}\"" };
             DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, queryList);
-            List<CaseModel> list = BuildDataSet.BuildGetList(typeof(CaseModel), ds).Cast<CaseModel>().ToList();
-            if (list != null && list.Count > 0)
+            var list = (CaseModel)BuildDataSet.BuildGetObject2(typeof(CaseModel), ds);
+            if (list != null && list.Id > 0)
             {
                 return true;
             }
             else
                 return false;
         }
-        public CaseModel AddPatientCase(CaseModel model)
+        public string AddPatientCase(CaseModel model)
         {
             model.DoctorId = _userSession.CurrentUser.UserName;
             model.CreationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             int x = DBUtil.InsertObj(dbType, connectionString, model);
             if (x > 0)
             {
-                return model;
+                return "ok";
             }
             else
             {
-                return null;
+                return "失败";
             }
         }
-        public CaseModel UpdateCase(CaseModel model)
+        public string UpdateCase(CaseModel model)
         {
             model.LastModifierId = _userSession.CurrentUser.UserName;
             model.LastModificationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
             string whereSql = $" where VisitNumber=\"{model.VisitNumber}\"";
             int x = DBUtil.UpdateObj(dbType, connectionString, model, whereSql);
-            return model;
+            if (x > 0)
+            {
+                return "ok";
+            }
+            else
+            {
+                return "失败";
+            }
         }
-        public bool DeleteCase(CaseModel model)
+        public string DeleteCase(CaseModel model)
         {
             model.LastModifierId = _userSession.CurrentUser.UserName;
             model.LastModificationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
@@ -98,9 +106,13 @@ namespace ColposcopeManager.DBService.DBDals.Case
             keyValues.Add("@LastModificationTime", model.LastModificationTime);
             int x = DBUtil.UpdateObj(dbType, connectionString, sql, keyValues);
             if (x > 0)
-                return true;
+            {
+                return "ok";
+            }
             else
-                return false;
+            {
+                return "失败";
+            }
         }
         public int GetCaseListTotal(string startTime, string endTime, int visitType, string patientName = null, string doctorName = null, string inspection = null)
         {

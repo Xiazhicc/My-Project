@@ -1,7 +1,9 @@
 ﻿using ColposcopeManager.Configs;
 using ColposcopeManager.Core.Model;
+using ColposcopeManager.Core.Services;
 using ColposcopeManager.Core.ViewModels;
 using ColposcopeManager.DBService.DBDals.Case;
+using ColposcopeManager.DBService.DBDals.Dictionarys;
 using ColposcopeManager.DBService.DBModels.Case;
 using ColposcopeManager.DBService.DBModels.Patients;
 using ColposcopeManager.ViewModels.PatientManage;
@@ -37,15 +39,21 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
         #region 定义方法
         public ICommand AddCaseCommand { get; }
         public ICommand EditCaseCommand => new DelegateCommand(EditCase);
+        public ICommand StartVisitCommand => new DelegateCommand(StartVisit);
         public ICommand PageUpdatedCommand => new DelegateCommand(PageIndexChange);
         public ICommand SelectedCaseCommand => new DelegateCommand<CaseViewModel>(SelectedCase);
         #endregion
         private readonly IDialogService _dialogService;
         private readonly ICaseService _caseService;
-        public TodayCaseViewModel(ICaseService caseService, IDialogService dialogService, IEventAggregator eventAggregator) : base(eventAggregator)
+        private readonly IDictionaryService _dictionaryService;
+        private readonly IRegionManager _regionManager;
+        public TodayCaseViewModel(IRegionManager regionManager, IDictionaryService dictionaryService, IUserSessionService userSession, ICaseService caseService, IDialogService dialogService, IEventAggregator eventAggregator)
+            : base(eventAggregator, userSession)
         {
+            _regionManager = regionManager;
             _dialogService = dialogService;
             _caseService = caseService;
+            _dictionaryService = dictionaryService;
             AddCaseCommand = new DelegateCommand(AddCase);
         }
         public override void OnNavigatedTo(NavigationContext navigationContext)
@@ -72,6 +80,11 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
         }
         private void AddCase()
         {
+            if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.AddCaseAuthority.ToString()))
+            {
+                Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
+                return;
+            }
             _dialogService.ShowDialog(NavigateViewConfig.EditCaseDialogView, null, result =>
             {
                 if (result.Result == ButtonResult.OK)
@@ -82,6 +95,11 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
         }
         private void EditCase()
         {
+            if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.EditCaseAuthority.ToString()))
+            {
+                Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
+                return;
+            }
             var parameter = new EditCaseDialogViewModel.Parameter(CurrentPatient.Value, CurrentCase.Value);
             _dialogService.ShowDialog(NavigateViewConfig.EditCaseDialogView, new DialogParameters() { { "parameter", parameter } }, result =>
             {
@@ -90,6 +108,11 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
                     InitDate();
                 }
             }, NavigateViewConfig.DialogViewModelBase);
+        }
+        private void StartVisit()
+        {
+            //跳转页面 加载模块
+            _regionManager.RequestNavigate(NavigateViewConfig.MainContext, NavigateViewConfig.VisitIndexView);
         }
         private void SelectedCase(CaseViewModel caseView)
         {

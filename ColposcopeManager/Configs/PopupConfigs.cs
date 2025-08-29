@@ -54,6 +54,7 @@ namespace ColposcopeManager.Configs
         public static List<string> DateSearchTypes = new List<string> { "当天", "本月", "本年" };
 
         public static List<string> TerminologyTypes = new List<string> { "检查项目", "本月", "本年" };
+        public static List<string> RoleTypes = new List<string> { "管理员", "医生" };
         //public static int GetAge(DateTime? Birthday)
         //{
         //    int age = (int)(DateTime.Now.Year - Birthday?.Year);

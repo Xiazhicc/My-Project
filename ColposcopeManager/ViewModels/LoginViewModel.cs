@@ -49,18 +49,19 @@ namespace ColposcopeManager.ViewModels
                 Core.Dialogs.Dialog.Error("用户名,密码不能为空");
                 return;
             }
-            DBService.DBModels.User.UserModel userModel = new DBService.DBModels.User.UserModel();
+            DBService.DBModels.User.AccountModel userModel = new DBService.DBModels.User.AccountModel();
             userModel.UserName = UserName;
             userModel.Password = MD5Util.Md5_Lower32(Password);
             var user = await _userService.Login(userModel);
             if (user != null)
             {
-                UserModel user1 = new UserModel(user.UserName, user.Password, user.Role);
+                var user1 = new UserModel(user.UserName, user.Password, user.Role);
                 _eventAggregator.GetEvent<LoginSuccessEvent>().Publish(user1);
+                Core.Dialogs.Dialog.Info(null, "登录成功", false);
             }
             else
             {
-                Core.Dialogs.Dialog.Error("用户名或密码错误");
+                Core.Dialogs.Dialog.Error("登录失败：用户名或密码错误", true);
             }
         }
     }

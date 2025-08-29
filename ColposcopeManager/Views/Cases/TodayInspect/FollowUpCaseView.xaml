@@ -15,6 +15,7 @@
     <UserControl.Resources>
         <fk:CommandProxy x:Key="AddCaseCommand" Command="{Binding AddCaseCommand}" />
         <fk:CommandProxy x:Key="EditCaseCommand" Command="{Binding EditCaseCommand}" />
+        <fk:CommandProxy x:Key="StartVisitCommand" Command="{Binding StartVisitCommand}" />
         <fk:CommandProxy x:Key="PageUpdatedCommand" Command="{Binding PageUpdatedCommand}" />
         <fk:CommandProxy x:Key="SelectedCommand" Command="{Binding SelectedCommand}"/>
         <fk:CommandProxy x:Key="OpenPatientInfoCommand" Command="{Binding OpenPatientInfoCommand}"/>
@@ -237,7 +238,8 @@
                     <WrapPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 20 0 0">
                         <ctrl:ColorButton Content="修改病例" Style="{StaticResource MenuItem_Style}" Command="{StaticResource EditCaseCommand}" 
                                           IsEnabled="{Binding CurrentCase.Value,Converter={StaticResource Object2BooleanConverter}}"/>
-                        <ctrl:ColorButton Content="观察检查" Style="{StaticResource MenuItem_Style}"/>
+                        <ctrl:ColorButton Content="观察检查" Style="{StaticResource MenuItem_Style}" Command="{StaticResource StartVisitCommand}"
+                                          IsEnabled="{Binding CurrentCase.Value,Converter={StaticResource Object2BooleanConverter}}"/>
                     </WrapPanel>
                 </Border>
             </StackPanel>

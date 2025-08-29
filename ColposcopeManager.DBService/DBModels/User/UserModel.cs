@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 namespace ColposcopeManager.DBService.DBModels.User
 {
     [Table("user_info_accounts")]
-    public class UserModel
+    public class AccountModel
     {
-        public int? Id { get; set; }
+        public int Id { get; set; }
         /// <summary>
         /// 用户账号
         /// </summary>
@@ -55,8 +55,5 @@ namespace ColposcopeManager.DBService.DBModels.User
         /// 账号状态：1-正常；2-已删除
         /// </summary>
         public int? State { get; set; }
-
-        [Column("Gender")]
-        public string Gender { get; set; }
     }
 }

@@ -1,4 +1,5 @@
-﻿using Prism.Commands;
+﻿using ColposcopeManager.Core.Services;
+using Prism.Commands;
 using Prism.Events;
 using Prism.Mvvm;
 using Prism.Regions;
@@ -49,6 +50,7 @@ namespace ColposcopeManager.Core.ViewModels
         #endregion
 
         protected IEventAggregator _eventAggregator = null;
+        protected readonly IUserSessionService _userSession;
         /// <summary>
         /// 订阅事件集合
         /// </summary>
@@ -56,13 +58,17 @@ namespace ColposcopeManager.Core.ViewModels
         /// <summary>
         /// 授权信息
         /// </summary>
-        public DockViewModel(IEventAggregator eventAggregator)
+        public DockViewModel(IEventAggregator eventAggregator, IUserSessionService userSession)
         {
             Id = Guid.NewGuid();
             SubscriptionTokens = new List<SubscriptionToken>();
             if (_eventAggregator == null)
             {
                 _eventAggregator = eventAggregator;
+            }
+            if (_userSession == null)
+            {
+                _userSession = userSession;
             }
         }
 

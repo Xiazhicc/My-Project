@@ -1,5 +1,6 @@
 ﻿using ColposcopeManager.Configs;
 using ColposcopeManager.Core.Model;
+using ColposcopeManager.Core.Services;
 using ColposcopeManager.Core.ViewModels;
 using ColposcopeManager.DBService.DBDals.Case;
 using ColposcopeManager.DBService.DBModels.Case;
@@ -28,7 +29,8 @@ namespace ColposcopeManager.ViewModels.Cases
         #endregion
         private readonly IDialogService _dialogService;
         private readonly IRegionManager _regionManager;
-        public TodayInspectIndexViewModel(IRegionManager regionManager, IDialogService dialogService, IEventAggregator eventAggregator) : base(eventAggregator)
+        public TodayInspectIndexViewModel(IUserSessionService userSession, IRegionManager regionManager, IDialogService dialogService, IEventAggregator eventAggregator)
+            : base(eventAggregator, userSession)
         {
             _dialogService = dialogService;
             _regionManager = regionManager;

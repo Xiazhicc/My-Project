@@ -5,13 +5,17 @@ using ColposcopeManager.DBService.DBDals.User;
 using ColposcopeManager.ViewModels;
 using ColposcopeManager.ViewModels.Cases;
 using ColposcopeManager.ViewModels.Cases.TodayInspect;
+using ColposcopeManager.ViewModels.Doctors;
 using ColposcopeManager.ViewModels.PatientManage;
 using ColposcopeManager.ViewModels.Settings;
+using ColposcopeManager.ViewModels.Visits;
 using ColposcopeManager.Views;
 using ColposcopeManager.Views.Cases;
 using ColposcopeManager.Views.Cases.TodayInspect;
+using ColposcopeManager.Views.Doctors;
 using ColposcopeManager.Views.PatientManage;
 using ColposcopeManager.Views.Settings;
+using ColposcopeManager.Views.Visits;
 using Example;
 using Prism.DryIoc;
 using Prism.Ioc;
@@ -92,6 +96,7 @@ namespace ColposcopeManager
             containerRegistry.RegisterForNavigation<LoginView, LoginViewModel>(NavigateViewConfig.LoginView);
             containerRegistry.RegisterForNavigation<IndexView, IndexViewModel>(NavigateViewConfig.IndexView);
             containerRegistry.RegisterForNavigation<PatientIndexView, PatientIndexViewModel>(NavigateViewConfig.PatientIndexView);
+            containerRegistry.RegisterForNavigation<DoctorIndexView, DoctorIndexViewModel>(NavigateViewConfig.DoctorIndexView);
             containerRegistry.RegisterForNavigation<InspectRecordView, InspectRecordViewModel>(NavigateViewConfig.InspectRecordView);
             containerRegistry.RegisterForNavigation<TodayInspectIndexView, TodayInspectIndexViewModel>(NavigateViewConfig.TodayInspectIndexView);
             containerRegistry.RegisterForNavigation<TodayCaseView, TodayCaseViewModel>(NavigateViewConfig.TodayCaseView);
@@ -99,13 +104,17 @@ namespace ColposcopeManager
             containerRegistry.RegisterForNavigation<CaseListView, CaseListViewModel>(NavigateViewConfig.CaseListView);
             containerRegistry.RegisterForNavigation<CaseReportView, CaseReportViewModel>(NavigateViewConfig.CaseReportView);
             containerRegistry.RegisterForNavigation<TerminologyIndexView, TerminologyIndexViewModel>(NavigateViewConfig.TerminologyIndexView);
+            containerRegistry.RegisterForNavigation<UserAuthorityIndexView, UserAuthorityIndexViewModel>(NavigateViewConfig.UserAuthorityIndexView);
+            containerRegistry.RegisterForNavigation<VisitIndexView, VisitIndexViewModel>(NavigateViewConfig.VisitIndexView);
             //注册半透明对话框窗口
             containerRegistry.RegisterDialogWindow<Core.Dialogs.DialogViewModelBase>(NavigateViewConfig.DialogViewModelBase);
             containerRegistry.RegisterDialog<EditCaseDialog, EditCaseDialogViewModel>(NavigateViewConfig.EditCaseDialogView);
             containerRegistry.RegisterDialog<EditFollowUpCaseDialog, EditFollowUpCaseDialogViewModel>(NavigateViewConfig.EditFollowUpCaseDialogView);
             containerRegistry.RegisterDialog<EditPatientDialog, EditPatientDialogViewModel>(NavigateViewConfig.EditPatientDialogView);
+            containerRegistry.RegisterDialog<EditDoctorDialog, EditDoctorDialogViewModel>(NavigateViewConfig.EditDoctorDialogView);
             containerRegistry.RegisterDialog<EditVisitReportDialog, EditVisitReportDialogViewModel>(NavigateViewConfig.EditVisitReportDialogView);
             containerRegistry.RegisterDialog<EditTerminologyDialog, EditTerminologyDialogViewModel>(NavigateViewConfig.EditTerminologyDialogView);
+            containerRegistry.RegisterDialog<EditUserAuthorityDialog, EditUserAuthorityDialogViewModel>(NavigateViewConfig.EditUserAuthorityDialogView);
             //// 注册
             //containerRegistry.RegisterForNavigation<HomeView>();
             //// 注册对话框服务

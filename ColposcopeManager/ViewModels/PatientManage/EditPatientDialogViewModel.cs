@@ -42,7 +42,7 @@ namespace ColposcopeManager.ViewModels.PatientManage
         }
         public bool ValidatePatient(PatientModel patient, out string errorMessage)
         {
-            if (!Validator.Required(patient.Name, "患者名称", out errorMessage))
+            if (!Validator.Required(patient.Name, "患者名称", out errorMessage) || !Validator.RegexMatch(patient.Name, Validator.NameRegex, "姓名只能包含汉字,英文,长度在1-10之间", out errorMessage))
             {
                 return false;
             }
@@ -80,15 +80,19 @@ namespace ColposcopeManager.ViewModels.PatientManage
                 }
                 if (string.IsNullOrWhiteSpace(CurrentPatient.Value.PatientNumber))
                 {
-                    CurrentPatient.Value.CreatorId = _userSession.CurrentUser.UserName;
-                    _patientService.AddPatient(CurrentPatient.Value);
-                    Core.Dialogs.Dialog.Info("保存成功", $"患者{CurrentPatient.Value.Name}修改成功");
+                    var msg = _patientService.AddPatient(CurrentPatient.Value);
+                    if (msg == "ok")
+                        Core.Dialogs.Dialog.Info("保存成功", $"患者{CurrentPatient.Value.Name}添加成功");
+                    else
+                        Core.Dialogs.Dialog.Info("保存失败", $"患者{CurrentPatient.Value.Name}添加失败");
                 }
                 else
                 {
-                    CurrentPatient.Value.LastModifierId = _userSession.CurrentUser.UserName;
-                    CurrentPatient.Value = _patientService.UpdatePatient(CurrentPatient.Value);
-                    Core.Dialogs.Dialog.Info("保存成功", $"患者{CurrentPatient.Value.Name}修改成功");
+                    var msg = _patientService.UpdatePatient(CurrentPatient.Value);
+                    if (msg == "ok")
+                        Core.Dialogs.Dialog.Info("保存成功", $"患者{CurrentPatient.Value.Name}修改成功");
+                    else
+                        Core.Dialogs.Dialog.Info("保存失败", $"患者{CurrentPatient.Value.Name}修改失败");
                 }
                 var result = new DialogResult(ButtonResult.OK);
                 OnRequestClose(result);

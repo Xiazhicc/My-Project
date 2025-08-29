@@ -145,18 +145,21 @@
                             </i:Interaction.Triggers>
                         </hc:Pagination>
                     </Border>
-                    <Border Margin="0,0,0,5" Padding="8" BorderThickness="0,0,0,1" DockPanel.Dock="Top" BorderBrush="{StaticResource BorderColor1}" Height="50">
-                        <WrapPanel Orientation="Horizontal">
-                            <StackPanel Orientation="Horizontal" Margin="0 0 20 0" HorizontalAlignment="Right">
-                                <TextBlock Style="{StaticResource TextBlock_Style}" Text="患者姓名:"/>
-                                <TextBox Style="{StaticResource Edit_TextBox}" Text="{Binding SearchKeyModel.Value.PatientName,Mode=TwoWay}" IsReadOnly="False"/>
-                            </StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0 0 20 0" HorizontalAlignment="Right">
-                                <TextBlock Style="{StaticResource TextBlock_Style}" Text="医生:"/>
-                                <TextBox Style="{StaticResource Edit_TextBox}" Text="{Binding SearchKeyModel.Value.DoctorName,Mode=TwoWay}" IsReadOnly="False"/>
-                            </StackPanel>
-                            <ctrl:ColorButton Content="搜索" Style="{StaticResource SearchBtn_Style}" Command="{StaticResource SearchCommand}"/>
-                        </WrapPanel>
+                    <Border Margin="0,0,0,5" Padding="8" BorderThickness="0,0,0,1" DockPanel.Dock="Top" BorderBrush="{StaticResource BorderColor1}">
+                        <DockPanel>
+                            <ctrl:ColorButton Content="新增患者" Style="{StaticResource MenuItem_Style}" Command="{StaticResource AddPatientCommand}" Margin="10 5"/>
+                            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Margin="0 0 20 0" HorizontalAlignment="Right">
+                                    <TextBlock Style="{StaticResource TextBlock_Style}" Text="患者姓名:"/>
+                                    <TextBox Style="{StaticResource Edit_TextBox}" Text="{Binding SearchKeyModel.Value.PatientName,Mode=TwoWay}" IsReadOnly="False"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0 0 20 0" HorizontalAlignment="Right">
+                                    <TextBlock Style="{StaticResource TextBlock_Style}" Text="医生:"/>
+                                    <TextBox Style="{StaticResource Edit_TextBox}" Text="{Binding SearchKeyModel.Value.DoctorName,Mode=TwoWay}" IsReadOnly="False"/>
+                                </StackPanel>
+                                <ctrl:ColorButton Content="搜索" Style="{StaticResource SearchBtn_Style}" Command="{StaticResource SearchCommand}"/>
+                            </WrapPanel>
+                        </DockPanel>
                     </Border>
                     <hc:ScrollViewer x:Name="MainScrollViewer">
                         <ItemsControl Margin="5" d:ItemsSource="{d:SampleData ItemCount=32}" ItemsSource="{Binding PatientList}">
@@ -174,7 +177,7 @@
                     </hc:ScrollViewer>
                 </DockPanel>
             </Border>
-            <StackPanel Grid.Column="1" Background="White">
+            <StackPanel Grid.Column="1" Background="White" Width="346">
                 <UniformGrid Grid.Column="1" Columns="1" Margin="10" HorizontalAlignment="Center">
                     <StackPanel Orientation="Horizontal" Margin="0 30 0 0" HorizontalAlignment="Right">
                         <TextBlock Style="{StaticResource TextBlock_Style}" Text="姓名:"/>
@@ -211,9 +214,8 @@
                 </UniformGrid>
                 <Border BorderThickness="0 1 0 0" BorderBrush="{StaticResource BorderColor1}" Margin="0 50">
                     <WrapPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 20 0 0">
-                        <ctrl:ColorButton Content="新增患者" Style="{StaticResource MenuItem_Style}" Command="{StaticResource AddPatientCommand}"/>
-                        <ctrl:ColorButton Content="编辑患者" Style="{StaticResource MenuItem_Style}" Command="{StaticResource EditPatientCommand}"/>
-                        <ctrl:ColorButton Content="删除患者" Style="{StaticResource MenuItem_Style}" Command="{StaticResource DeletePatientCommand}" Foreground="Red" BorderThickness="0" Background="#f2e7e7" IsMouseOverBackground="#f2e7e7"/>
+                        <ctrl:ColorButton Content="编辑患者" Style="{StaticResource MenuItem_Style}" Command="{StaticResource EditPatientCommand}" IsEnabled="{Binding CurrentPatient.Value,Converter={StaticResource Object2BooleanConverter}}"/>
+                        <ctrl:ColorButton Content="删除患者" Style="{StaticResource MenuItem_Style}" Command="{StaticResource DeletePatientCommand}" IsEnabled="{Binding CurrentPatient.Value,Converter={StaticResource Object2BooleanConverter}}" Foreground="Red" BorderThickness="0" Background="#f2e7e7" IsMouseOverBackground="#f2e7e7"/>
                     </WrapPanel>
                 </Border>
             </StackPanel>

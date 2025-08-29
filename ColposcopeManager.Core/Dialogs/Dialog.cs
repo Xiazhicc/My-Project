@@ -22,6 +22,16 @@ namespace ColposcopeManager.Core.Dialogs
             }
             new AlertDialog("error", message).ShowDialog();
         }
+        public static void Error(string message, string message2, bool isShow = true)
+        {
+            NLogger.Instance.Error(message2);
+            if (isShow)
+                new AlertDialog("info", message).ShowDialog();
+            //Application.Current.Dispatcher.Invoke(() =>
+            //{
+            //    new AlertDialog("info", message).ShowDialog();
+            //});
+        }
         public static void Info(string message, bool isLog = false)
         {
             if (isLog)
@@ -34,10 +44,11 @@ namespace ColposcopeManager.Core.Dialogs
             //    new AlertDialog("info", message).ShowDialog();
             //});
         }
-        public static void Info(string message, string message2)
+        public static void Info(string message, string message2, bool isShow = true)
         {
             NLogger.Instance.Info(message2);
-            new AlertDialog("info", message).ShowDialog();
+            if (isShow)
+                new AlertDialog("info", message).ShowDialog();
             //Application.Current.Dispatcher.Invoke(() =>
             //{
             //    new AlertDialog("info", message).ShowDialog();
