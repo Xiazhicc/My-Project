@@ -1,4 +1,5 @@
-﻿using System;
+﻿using HandyControl.Controls;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,6 +24,21 @@ namespace ColposcopeManager.Views.Visits
         public VisitIndexView()
         {
             InitializeComponent();
+        }
+
+        private void ScrollViewer_ScrollChanged(object sender, ScrollChangedEventArgs e)
+        {
+            if (sender is HandyControl.Controls.ScrollViewer sv)
+            {
+                Orientation orientation = ScrollViewerAttach.GetOrientation(sv);
+                if (orientation == Orientation.Horizontal)
+                {
+                    if (e.ExtentWidthChange != 0)
+                    {
+                        sv.ScrollToHorizontalOffset(sv.ScrollableWidth);
+                    }
+                }
+            }
         }
     }
 }

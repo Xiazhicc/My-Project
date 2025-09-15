@@ -40,7 +40,7 @@ namespace ColposcopeManager.Views
 
         private void LoginView_Loaded(object sender, RoutedEventArgs e)
         {
-            var user1 = new UserModel("admin", "123456", 1);
+            var user1 = new UserModel("admin", "123456", 1,0);
             _eventAggregator.GetEvent<LoginSuccessEvent>().Publish(user1);
         }
 

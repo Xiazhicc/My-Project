@@ -11,7 +11,10 @@ namespace ColposcopeManager.DBService.DBModels.Case
     [Table("user_info_visitimages")]
     public class VisitImagesModel : BindableBase
     {
+        [Column("Id")]
         public int Id { get; set; }
+        [Column("Name")]
+        public string Name { get; set; }
         /// <summary>
         /// 检查编码
         /// </summary>
@@ -46,5 +49,7 @@ namespace ColposcopeManager.DBService.DBModels.Case
         /// 账号状态：1-正常；2-已删除
         /// </summary>
         public int? State { get; set; }
+        [Column("FileType")]
+        public string FileType { get; set; }
     }
 }

@@ -55,7 +55,7 @@ namespace ColposcopeManager.ViewModels
             var user = await _userService.Login(userModel);
             if (user != null)
             {
-                var user1 = new UserModel(user.UserName, user.Password, user.Role);
+                var user1 = new UserModel(user.UserName, user.Password, user.Role,user.Id);
                 _eventAggregator.GetEvent<LoginSuccessEvent>().Publish(user1);
                 Core.Dialogs.Dialog.Info(null, "登录成功", false);
             }

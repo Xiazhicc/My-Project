@@ -1,0 +1,241 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>FlashCap.Core</name>
+    </assembly>
+    <members>
+        <member name="T:FlashCap.Utilities.Fraction">
+            <summary>
+            Fraction number structure.
+            </summary>
+        </member>
+        <member name="F:FlashCap.Utilities.Fraction.Numerator">
+            <summary>
+            The numerator.
+            </summary>
+        </member>
+        <member name="F:FlashCap.Utilities.Fraction.Denominator">
+            <summary>
+            The denominator.
+            </summary>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.#ctor(System.Int32,System.Int32)">
+            <summary>
+            Constructor.
+            </summary>
+            <param name="numerator">The numerator</param>
+            <param name="denominator">The denominator</param>
+            <exception cref="T:System.DivideByZeroException">Denominator is zero and real number is not zero.</exception>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.Create(System.Int32,System.Int32)">
+            <summary>
+            Construction method.
+            </summary>
+            <param name="numerator">The numerator</param>
+            <param name="denominator">The denominator</param>
+            <exception cref="T:System.DivideByZeroException">Denominator is zero and real number is not zero.</exception>
+            <returns>Fraction</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.Create(System.Int32)">
+            <summary>
+            Construction method.
+            </summary>
+            <param name="value">The numerator (and the denominator is 1)</param>
+            <returns>Fraction</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.Reduce">
+            <summary>
+            Reduce this fraction.
+            </summary>
+            <returns>Reduced fraction</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.Reciprocal">
+            <summary>
+            Get reciprocal fraction.
+            </summary>
+            <returns>Reciprocal fraction</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.Add(FlashCap.Utilities.Fraction,System.Boolean)">
+            <summary>
+            Add fraction number.
+            </summary>
+            <param name="rhs">Fraction</param>
+            <param name="reduce">Perform reducing fraction when calculated</param>
+            <returns>Calculated fraction</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.Mult(FlashCap.Utilities.Fraction,System.Boolean)">
+            <summary>
+            Multiple fraction number.
+            </summary>
+            <param name="rhs">Fraction</param>
+            <param name="reduce">Perform reducing fraction when calculated</param>
+            <returns>Calculated fraction</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.Mod(FlashCap.Utilities.Fraction,System.Boolean)">
+            <summary>
+            Modulo fraction number.
+            </summary>
+            <param name="rhs">Fraction</param>
+            <param name="reduce">Perform reducing fraction when calculated</param>
+            <returns>Calculated fraction</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.GetHashCode">
+            <summary>
+            Get hash code.
+            </summary>
+            <returns>Hash code</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.Equals(FlashCap.Utilities.Fraction)">
+            <summary>
+            Compare equality.
+            </summary>
+            <param name="rhs">Fraction number</param>
+            <returns>True if equals</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.Equals(System.Object)">
+            <summary>
+            Compare equality.
+            </summary>
+            <param name="obj">Fraction number</param>
+            <returns>True if equals</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.System#IEquatable{FlashCap#Utilities#Fraction}#Equals(FlashCap.Utilities.Fraction)">
+            <summary>
+            Compare equality.
+            </summary>
+            <param name="rhs">Fraction number</param>
+            <returns>True if equals</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.CompareTo(FlashCap.Utilities.Fraction)">
+            <summary>
+            Get compared index.
+            </summary>
+            <param name="rhs">Fraction number</param>
+            <returns>Compared relative index</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.System#IComparable{FlashCap#Utilities#Fraction}#CompareTo(FlashCap.Utilities.Fraction)">
+            <summary>
+            Get compared index.
+            </summary>
+            <param name="rhs">Fraction number</param>
+            <returns>Compared relative index</returns>
+        </member>
+        <member name="P:FlashCap.Utilities.Fraction.PrettyPrint">
+            <summary>
+            Pretty printer.
+            </summary>
+            <returns>String</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.ToString">
+            <summary>
+            Get string value.
+            </summary>
+            <returns>String</returns>
+        </member>
+        <member name="F:FlashCap.Utilities.Fraction.Zero">
+            <summary>
+            Zero instance of fraction.
+            </summary>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.op_Addition(FlashCap.Utilities.Fraction,FlashCap.Utilities.Fraction)">
+            <summary>
+            Add fraction number.
+            </summary>
+            <param name="lhs">Fraction number</param>
+            <param name="rhs">Fraction number</param>
+            <returns>Fraction</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.op_Subtraction(FlashCap.Utilities.Fraction,FlashCap.Utilities.Fraction)">
+            <summary>
+            Subtract fraction number.
+            </summary>
+            <param name="lhs">Fraction number</param>
+            <param name="rhs">Fraction number</param>
+            <returns>Fraction</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.op_Multiply(FlashCap.Utilities.Fraction,FlashCap.Utilities.Fraction)">
+            <summary>
+            Multiple fraction number.
+            </summary>
+            <param name="lhs">Fraction number</param>
+            <param name="rhs">Fraction number</param>
+            <returns>Fraction</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.op_Division(FlashCap.Utilities.Fraction,FlashCap.Utilities.Fraction)">
+            <summary>
+            Divide fraction number.
+            </summary>
+            <param name="lhs">Fraction number</param>
+            <param name="rhs">Fraction number</param>
+            <returns>Fraction</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.op_Modulus(FlashCap.Utilities.Fraction,FlashCap.Utilities.Fraction)">
+            <summary>
+            Modulo fraction number.
+            </summary>
+            <param name="lhs">Fraction number</param>
+            <param name="rhs">Fraction number</param>
+            <returns>Fraction</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.op_Equality(FlashCap.Utilities.Fraction,FlashCap.Utilities.Fraction)">
+            <summary>
+            Compare equality.
+            </summary>
+            <param name="lhs">Fraction number</param>
+            <param name="rhs">Fraction number</param>
+            <returns>True if equals</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.op_Inequality(FlashCap.Utilities.Fraction,FlashCap.Utilities.Fraction)">
+            <summary>
+            Compare equality.
+            </summary>
+            <param name="lhs">Fraction number</param>
+            <param name="rhs">Fraction number</param>
+            <returns>True if not equals</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.op_LessThan(FlashCap.Utilities.Fraction,FlashCap.Utilities.Fraction)">
+            <summary>
+            Compare equality.
+            </summary>
+            <param name="lhs">Fraction number</param>
+            <param name="rhs">Fraction number</param>
+            <returns>True lesser than rhs</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.op_LessThanOrEqual(FlashCap.Utilities.Fraction,FlashCap.Utilities.Fraction)">
+            <summary>
+            Compare equality.
+            </summary>
+            <param name="lhs">Fraction number</param>
+            <param name="rhs">Fraction number</param>
+            <returns>True lesser than or equal rhs</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.op_GreaterThan(FlashCap.Utilities.Fraction,FlashCap.Utilities.Fraction)">
+            <summary>
+            Compare equality.
+            </summary>
+            <param name="lhs">Fraction number</param>
+            <param name="rhs">Fraction number</param>
+            <returns>True greater than rhs</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.op_GreaterThanOrEqual(FlashCap.Utilities.Fraction,FlashCap.Utilities.Fraction)">
+            <summary>
+            Compare equality.
+            </summary>
+            <param name="lhs">Fraction number</param>
+            <param name="rhs">Fraction number</param>
+            <returns>True greater than or equal rhs</returns>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.op_Implicit(System.Int32)~FlashCap.Utilities.Fraction">
+            <summary>
+            Implicitly conversion from integer.
+            </summary>
+            <param name="numerator">Numerator value</param>
+        </member>
+        <member name="M:FlashCap.Utilities.Fraction.op_Implicit(FlashCap.Utilities.Fraction)~System.Double">
+            <summary>
+            Implicitly conversion to floating point value.
+            </summary>
+            <param name="lhs">Fraction</param>
+        </member>
+    </members>
+</doc>

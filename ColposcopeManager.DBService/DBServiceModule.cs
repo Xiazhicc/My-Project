@@ -25,6 +25,7 @@ namespace ColposcopeManager.DBService
             containerRegistry.RegisterSingleton<IPatientService, PatientService>();
             containerRegistry.RegisterSingleton<ICaseService, CaseService>();
             containerRegistry.RegisterSingleton<IDictionaryService, DictionaryService>();
+            containerRegistry.RegisterSingleton<IVisitImagesService, VisitImagesService>();
         }
     }
 }

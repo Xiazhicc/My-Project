@@ -109,7 +109,7 @@ namespace ColposcopeManager.Core.Configs
         /// <summary>
         /// 保存图片到本地路径
         /// </summary>
-        public static string ImageSavePath { get; set; }
+        public static string ImageSavePath { get; set; } = "C:\\Test";
         /// <summary>
         /// 是否保存原始图片
         /// </summary>
@@ -118,7 +118,8 @@ namespace ColposcopeManager.Core.Configs
         /// 未操作时x分钟后退出
         /// </summary>
         public static int LogionOutMinute { get; set; }
-
+        public static string PortName { get; set; } = "COM1";
+        public static int BaudRate { get; set; } = 38400;
 
         #region 数据库
         /// <summary>
@@ -164,7 +165,7 @@ namespace ColposcopeManager.Core.Configs
         /// <summary>
         /// 分辨率
         /// </summary>
-        public static string Camera_Resolution { get; set; }
+        public static string Camera_Resolution { get; set; }= "1920x1080";
         /// <summary>
         /// 自动曝光
         /// </summary>
