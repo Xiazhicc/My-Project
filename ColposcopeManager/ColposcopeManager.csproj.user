@@ -2,7 +2,49 @@
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup />
   <ItemGroup>
+    <Compile Update="UC\UC_VisitReport1.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="UC\UC_VisitReport2.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="UC\UC_VisitReport3.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="UC\UC_VisitReportIndex.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Views\Cases\EditVisitReportDialog.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Cases\EditVisitReportView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Cases\VisitReportInfoView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Doctors\DoctorIndexView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Doctors\EditDoctorDialog.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Settings\EditTerminologyDialog.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Settings\SystemSettngView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Settings\TerminologyIndexView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Settings\EditUserAuthorityDialog.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Settings\UserAuthorityIndexView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\Visits\VisitIndexView.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>

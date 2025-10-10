@@ -20,6 +20,8 @@
     <converter:Object2ToBooleanConverter x:Key="Object2ToBooleanConverter" />
     <converter:VisitTypeConverter x:Key="VisitTypeConverter" />
     <converter:StringToBitmapImageConverter2 x:Key="StringToBitmapImageConverter2"/>
+    <converter:ObjectToVisibilityConverter x:Key="ObjectToVisibilityConverter" />
+    <converter:ObjectArrToVisibilityConverter x:Key="ObjectArrToVisibilityConverter" />
     <!--#endregion-->
     <!-- 默认字体大小 -->
     <system:Double x:Key="FontSize1">20</system:Double>

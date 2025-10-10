@@ -19,6 +19,7 @@
         <fk:CommandProxy x:Key="SelectDrawToolCommand" Command="{Binding SelectDrawToolCommand}" />
         <fk:CommandProxy x:Key="SelectImageCommand" Command="{Binding SelectImageCommand}" />
         <fk:CommandProxy x:Key="EditImageCommand" Command="{Binding EditImageCommand}" />
+        <fk:CommandProxy x:Key="SaveImageCommand" Command="{Binding SaveImageCommand}" />
         <fk:CommandProxy x:Key="DeleteImageCommand" Command="{Binding DeleteImageCommand}" />
         <Style x:Key="TextBlock_Style" TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center"/>
@@ -200,6 +201,7 @@
                         <ctrl:ColorButton Content="镜像" Style="{StaticResource MenuItem_Style}" Command="{StaticResource EditImageCommand}" CommandParameter="3"
                                       IsEnabled="{Binding ToolType.Value,Converter={StaticResource ObjectToBooleanConverter},ConverterParameter=图像处理}"/>
                         <ToggleButton Content="放大镜" Checked="MagnifierCheckedChanged" Unchecked="MagnifierCheckedChanged" Margin="10 8" FontSize="{StaticResource FontSize3}" Height="35"/>
+                        <ctrl:ColorButton Content="保存" Style="{StaticResource MenuItem_Style}" Command="{StaticResource SaveImageCommand}" CommandParameter="3"/>
                     </hc:UniformSpacingPanel>
                 </GroupBox>
                 <ctrl:DrawingCanvasViewer x:Name="DrawViewer"

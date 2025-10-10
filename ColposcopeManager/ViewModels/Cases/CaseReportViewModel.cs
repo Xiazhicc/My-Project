@@ -62,6 +62,7 @@ namespace ColposcopeManager.ViewModels.Cases
         public ICommand SelectToolCommand { get; }
         public ICommand EditImageCommand { get; }
         public ICommand DeleteImageCommand { get; }
+        public ICommand SaveImageCommand { get; }
         #endregion
         private readonly ICaseService _caseService;
         private readonly IRegionManager _regionManager;
@@ -78,33 +79,7 @@ namespace ColposcopeManager.ViewModels.Cases
             DeleteImageCommand = new DelegateCommand<VisitImagesModel>(DeleteImage);
             EditImageCommand = new DelegateCommand<string>(EditImage);
             SelectToolCommand = new DelegateCommand<string>(SelectTool);
-        }
-        public override void OnNavigatedTo(NavigationContext navigationContext)
-        {
-            base.OnNavigatedTo(navigationContext);
-            _journal = navigationContext.NavigationService.Journal;
-            if (navigationContext.Parameters.TryGetValue("parameter", out Parameter parameter))
-            {
-                CurrentCase.Value = parameter._caseModel;
-                VisitImgItems = _caseService.GetVisitImages(parameter._caseModel.VisitNumber);
-                CurrentPatient.Value = _caseService.GetPatient(parameter._caseModel.PatientNumber);
-                if (VisitImgItems != null && VisitImgItems.Count > 0)
-                {
-                    VisitImgItems.ForEach(c => { c.ImageUrl = UtilsCommon.BasePath + c.ImageUrl; });
-                }
-            }
-            //进入页面时加载数据 
-            InitData();
-        }
-        public override void Loaded(UserControl content)
-        {
-            if (content is CaseReportView view)
-            {
-                DrawCanvas = view.DrawCanvas;
-            }
-        }
-        public void InitData()
-        {
+            SaveImageCommand = new DelegateCommand(SaveImage);
             ToolBoxItems = new List<ToolBoxItem>
             {
                  new ToolBoxItem("指针", "", typeof(PointerDrawTool)),
@@ -122,12 +97,49 @@ namespace ColposcopeManager.ViewModels.Cases
                  new ToolBoxItem("文本", "", typeof(TextDrawTool)),
                  new ToolBoxItem("橡皮擦", "", typeof(EraseDrawTool)),
             };
+        }
+        public override void OnNavigatedTo(NavigationContext navigationContext)
+        {
+            base.OnNavigatedTo(navigationContext);
+            _journal = navigationContext.NavigationService.Journal;
+            if (navigationContext.Parameters.TryGetValue("parameter", out Parameter parameter))
+            {
+                CurrentCase.Value = parameter._caseModel;
+                VisitImgItems = _caseService.GetVisitImages(parameter._caseModel.VisitNumber);
+                CurrentPatient.Value = _caseService.GetPatient(parameter._caseModel.PatientNumber);
+                if (VisitImgItems != null && VisitImgItems.Count > 0)
+                {
+                    VisitImgItems.ForEach(c => { c.ImageUrl = UtilsCommon.BasePath + c.ImageUrl; });
+                    CurrentImage.Value = UtilsCommon.ToBitmapImage(VisitImgItems.First().ImageUrl);
+                }
+                //进入页面时加载数据 
+                InitData();
+            }
+        }
+        public override void Loaded(UserControl content)
+        {
+            if (content is CaseReportView view)
+            {
+                DrawCanvas = view.DrawCanvas;
+            }
+        }
+        public void InitData()
+        {
+            if (DrawCanvas != null)
+            {
+                DrawCanvas.Clear();
+            }
+            ToolType.Value = null;
             //SelectedDrawTool.Value = ToolBoxItems.First();
             //SelectedDrawTool.Value.IsSelected = true;
         }
         private void BackView()
         {
             _journal.GoBack();
+        }
+        private void SaveImage()
+        {
+
         }
         private void SelectDrawTool(ToolBoxItem drawTool)
         {
@@ -173,76 +185,77 @@ namespace ColposcopeManager.ViewModels.Cases
         {
             if (toolType == "检查记录")
             {
-                var parameter = new EditVisitReportDialogViewModel.Parameter(CurrentCase.Value);
-                _dialogService.ShowDialog(NavigateViewConfig.EditVisitReportDialogView, new DialogParameters() { { "parameter", parameter } }, result =>
-                {
-                    if (result.Result == ButtonResult.OK)
-                    {
-                    }
-                }, NavigateViewConfig.DialogViewModelBase);
+                var parameter = new EditVisitReportViewModel.Parameter(CurrentCase.Value.VisitNumber);
+                _regionManager.RequestNavigate(NavigateViewConfig.MainContext, NavigateViewConfig.EditVisitReportView, new NavigationParameters() { { "parameter", parameter } });
+                //_dialogService.ShowDialog(NavigateViewConfig.EditVisitReportDialogView, new DialogParameters() { { "parameter", parameter } }, result =>
+                //{
+                //    if (result.Result == ButtonResult.OK)
+                //    {
+                //    }
+                //}, NavigateViewConfig.DialogViewModelBase);
             }
             else if (toolType == "打印报告")
             {
-                var visitResultModel = _caseService.GetVisitResult(CurrentCase.Value.VisitNumber);
-                if (visitResultModel == null)
-                {
-                    Core.Dialogs.Dialog.Info("请先填写检查报告");
-                    return;
-                }
-                var printDiagnose = new PrintDiagnoseModel()
-                {
-                    Patient_Code = CurrentCase.Value.CaseNumber,
-                    Patient_Name = CurrentCase.Value.PatientName,
-                    Patient_Age = CurrentCase.Value.Age,
-                    Doctor = CurrentCase.Value.DoctorName,
-                    Department = "妇产科",
-                    InspectionDate = DateTime.Parse(CurrentCase.Value.VisitDate),
-                };
-                if (visitResultModel != null && VisitImgItems != null && VisitImgItems.Count > 0 && !string.IsNullOrWhiteSpace(visitResultModel.ImageIds))
-                {
-                    printDiagnose.Diagnosis = visitResultModel.Diagnosis;
-                    printDiagnose.PI_Analysis = visitResultModel.ObserveAnalysis;
-                    printDiagnose.PI_Diagnosis = visitResultModel.ImageDiagnosis;
-                    printDiagnose.PI_Suggestion = visitResultModel.Recommend;
-                    var imgs = visitResultModel.ImageIds.Split(',');
-                    for (int i = 0; i < imgs.Length; i++)
-                    {
-                        var item = imgs[i];
-                        if (i == 0)
-                        {
-                            printDiagnose.Image1 = UtilsCommon.ConvertBitmapImageToBytes(VisitImgItems.Find(c => c.Id.ToString() == item).ImageUrl);
-                            printDiagnose.Image1_Name = item;
-                        }
-                        if (i == 1)
-                        {
-                            printDiagnose.Image2 = UtilsCommon.ConvertBitmapImageToBytes(VisitImgItems.Find(c => c.Id.ToString() == item).ImageUrl);
-                            printDiagnose.Image2_Name = item;
-                        }
-                        if (i == 2)
-                        {
-                            printDiagnose.Image3 = UtilsCommon.ConvertBitmapImageToBytes(VisitImgItems.Find(c => c.Id.ToString() == item).ImageUrl);
-                            printDiagnose.Image3_Name = item;
-                        }
-                        if (i == 3)
-                        {
-                            printDiagnose.Image4 = UtilsCommon.ConvertBitmapImageToBytes(VisitImgItems.Find(c => c.Id.ToString() == item).ImageUrl);
-                            printDiagnose.Image4_Name = item;
-                        }
-                    }
-                }
-                try
-                {
-                    PrinterHelper.Print_DiagnoseReport(printDiagnose);
-                    if (!AppConfig.Print_IsShowPreview)
-                    {
-                        Core.Dialogs.Dialog.Info("打印中，请稍后。");
-                    }
-                    NLogger.Instance.Info($"打印操作结束");
-                }
-                catch (Exception ex)
-                {
-                    Core.Dialogs.Dialog.Error("打印失败。", $"打印失败:{ex}");
-                }
+                //var visitResultModel = _caseService.GetVisitResult(CurrentCase.Value.VisitNumber);
+                //if (visitResultModel == null)
+                //{
+                //    Core.Dialogs.Dialog.Info("请先填写检查报告");
+                //    return;
+                //}
+                //var printDiagnose = new PrintDiagnoseModel()
+                //{
+                //    Patient_Code = CurrentCase.Value.CaseNumber,
+                //    Patient_Name = CurrentCase.Value.PatientName,
+                //    Patient_Age = CurrentCase.Value.Age,
+                //    Doctor = CurrentCase.Value.DoctorName,
+                //    Department = "妇产科",
+                //    InspectionDate = DateTime.Parse(CurrentCase.Value.VisitDate),
+                //};
+                //if (visitResultModel != null && VisitImgItems != null && VisitImgItems.Count > 0 && !string.IsNullOrWhiteSpace(visitResultModel.ImageIds))
+                //{
+                //    printDiagnose.Diagnosis = visitResultModel.Diagnosis;
+                //    printDiagnose.PI_Analysis = visitResultModel.ObserveAnalysis;
+                //    printDiagnose.PI_Diagnosis = visitResultModel.ImageDiagnosis;
+                //    printDiagnose.PI_Suggestion = visitResultModel.Recommend;
+                //    var imgs = visitResultModel.ImageIds.Split(',');
+                //    for (int i = 0; i < imgs.Length; i++)
+                //    {
+                //        var item = imgs[i];
+                //        if (i == 0)
+                //        {
+                //            printDiagnose.Image1 = UtilsCommon.ConvertBitmapImageToBytes(VisitImgItems.Find(c => c.Id.ToString() == item).ImageUrl);
+                //            printDiagnose.Image1_Name = item;
+                //        }
+                //        if (i == 1)
+                //        {
+                //            printDiagnose.Image2 = UtilsCommon.ConvertBitmapImageToBytes(VisitImgItems.Find(c => c.Id.ToString() == item).ImageUrl);
+                //            printDiagnose.Image2_Name = item;
+                //        }
+                //        if (i == 2)
+                //        {
+                //            printDiagnose.Image3 = UtilsCommon.ConvertBitmapImageToBytes(VisitImgItems.Find(c => c.Id.ToString() == item).ImageUrl);
+                //            printDiagnose.Image3_Name = item;
+                //        }
+                //        if (i == 3)
+                //        {
+                //            printDiagnose.Image4 = UtilsCommon.ConvertBitmapImageToBytes(VisitImgItems.Find(c => c.Id.ToString() == item).ImageUrl);
+                //            printDiagnose.Image4_Name = item;
+                //        }
+                //    }
+                //}
+                //try
+                //{
+                //    PrinterHelper.Print_DiagnoseReport(printDiagnose);
+                //    if (!AppConfig.Print_IsShowPreview)
+                //    {
+                //        Core.Dialogs.Dialog.Info("打印中，请稍后。");
+                //    }
+                //    NLogger.Instance.Info($"打印操作结束");
+                //}
+                //catch (Exception ex)
+                //{
+                //    Core.Dialogs.Dialog.Error("打印失败。", $"打印失败:{ex}");
+                //}
             }
             else
                 ToolType.Value = toolType;

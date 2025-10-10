@@ -92,6 +92,11 @@ namespace ColposcopeManager.Configs
         /// 编辑检查报告视图
         /// </summary>
         public const string EditVisitReportDialogView = "EditVisitReportDialogView";
+        public const string EditVisitReportView = "EditVisitReportView";
+        /// <summary>
+        /// 检查报告详情视图
+        /// </summary>
+        public const string VisitReportInfoView = "VisitReportInfoView";
         /// <summary>
         /// 编辑检查报告视图
         /// </summary>
@@ -112,5 +117,9 @@ namespace ColposcopeManager.Configs
         /// 编辑用户权限视图
         /// </summary>
         public const string EditUserAuthorityDialogView = "EditUserAuthorityDialogView";
+        /// <summary>
+        /// 系统设置视图
+        /// </summary>
+        public const string SystemSettngView = "SystemSettngView";
     }
 }

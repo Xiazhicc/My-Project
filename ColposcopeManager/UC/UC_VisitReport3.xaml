@@ -1,0 +1,174 @@
+﻿<UserControl x:Class="ColposcopeManager.UC.UC_VisitReport3"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ColposcopeManager.UC"
+             xmlns:ctrl="clr-namespace:ColposcopeManager.Core.CustomerControl;assembly=ColposcopeManager.Core"
+             xmlns:fk="clr-namespace:ColposcopeManager.Core.Utils;assembly=ColposcopeManager.Core"
+             xmlns:config="clr-namespace:ColposcopeManager.Configs"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             mc:Ignorable="d" >
+    <UserControl.Resources>
+        <fk:CommandProxy x:Key="SelectImageCommand" Command="{Binding SelectImageCommand}"/>
+        <fk:CommandProxy x:Key="SelectDrawToolCommand" Command="{Binding SelectDrawToolCommand}"/>
+        <fk:CommandProxy x:Key="RegisterControlCommand" Command="{Binding RegisterControlCommand}"/>
+        <Style x:Key="HCCButton" TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonCustom}">
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="10 0"/>
+        </Style>
+        <Style x:Key="HCCComboBox" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource ComboBoxExtend}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
+            <Setter Property="hc:TitleElement.TitleWidth" Value="42"/>
+            <Setter Property="Margin" Value="0 5"/>
+        </Style>
+        <Style x:Key="HCCComboBox2" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource ComboBoxExtend}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
+            <Setter Property="hc:TitleElement.TitleWidth" Value="30"/>
+            <Setter Property="Margin" Value="5 5 0 5"/>
+            <Setter Property="Width" Value="80"/>
+        </Style>
+        <Style x:Key="HCTextBox2" TargetType="{x:Type hc:TextBox}" BasedOn="{StaticResource TextBoxExtend}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
+            <Setter Property="hc:TitleElement.TitleWidth" Value="60"/>
+            <Setter Property="hc:TitleElement.Foreground" Value="#1749a0"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="0 5 10 0"/>
+            <Setter Property="Height" Value="25"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+        </Style>
+    </UserControl.Resources>
+    <hc:UniformSpacingPanel Orientation="Vertical">
+        <Border BorderBrush="#a8a8a8" BorderThickness="0,0,0,1">
+            <UniformGrid Columns="2">
+                <Border BorderBrush="#a8a8a8" BorderThickness="0">
+                    <StackPanel Orientation="Vertical">
+                        <UniformGrid Columns="2" Margin="0 5">
+                            <ctrl:DrawingCanvasViewer x:Name="DrawView1" BackgroundImage="{Binding VisitRCIImg1}" ClipToBounds="False" Zoom="1" IsZoom="False">
+                                <ctrl:DrawingCanvas x:Name="DrawCanvas1" Background="Transparent" Brush="{Binding Brush.Value}" Cursor="Arrow" 
+                                            DrawingToolType="{Binding SelectedDrawTool.Value.Type}" 
+                                            FontText="{Binding SelectedDrawTool.Value.Text}" 
+                                            StrokeThickness="{Binding StrokeThickness.Value}">
+                                    <ctrl:DrawingCanvas.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="控件1" Command="{StaticResource RegisterControlCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                        </ContextMenu>
+                                    </ctrl:DrawingCanvas.ContextMenu>
+                                </ctrl:DrawingCanvas>
+                            </ctrl:DrawingCanvasViewer>
+                            <ctrl:DrawingCanvasViewer x:Name="DrawView2" BackgroundImage="{Binding VisitRCIImg2}" ClipToBounds="False" Zoom="1" IsZoom="False">
+                                <ctrl:DrawingCanvas x:Name="DrawCanvas2" Background="Transparent" Brush="{Binding Brush.Value}" Cursor="Arrow"
+                                            DrawingToolType="{Binding SelectedDrawTool.Value.Type}"
+                                            FontText="{Binding SelectedDrawTool.Value.Text}"
+                                            StrokeThickness="{Binding StrokeThickness.Value}">
+                                    <ctrl:DrawingCanvas.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="控件2" Command="{StaticResource RegisterControlCommand}" CommandParameter="{Binding PlacementTarget, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                        </ContextMenu>
+                                    </ctrl:DrawingCanvas.ContextMenu>
+                                </ctrl:DrawingCanvas>
+                            </ctrl:DrawingCanvasViewer>
+                        </UniformGrid>
+                        <UniformGrid Columns="2">
+                            <ItemsControl d:ItemsSource="{d:SampleData ItemCount=5}" ItemsSource="{Binding ToolBoxItems1}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <hc:UniformSpacingPanel Spacing="3" Orientation="Vertical"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding FontText}" Style="{StaticResource HCCButton}" Command="{StaticResource SelectDrawToolCommand}" CommandParameter="{Binding }"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <ItemsControl d:ItemsSource="{d:SampleData ItemCount=5}" ItemsSource="{Binding ToolBoxItems2}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <hc:UniformSpacingPanel Spacing="3" Orientation="Vertical"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding FontText}" Style="{StaticResource HCCButton}" Command="{StaticResource SelectDrawToolCommand}" CommandParameter="{Binding }"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <!--<hc:UniformSpacingPanel Orientation="Vertical" VerticalSpacing="3">
+                            <ItemsControl d:ItemsSource="{d:SampleData ItemCount=5}" ItemsSource="{Binding ToolBoxItems2}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <hc:UniformSpacingPanel HorizontalSpacing="1" Orientation="Vertical"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding FontText}" Style="{StaticResource HCCButton}" Command="{StaticResource SelectDrawToolCommand}" CommandParameter="{Binding }"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            -->
+                            <!--<Button Content="V =非典型血管" Style="{StaticResource HCCButton}"/>
+                                        <Button Content="E =糜烂区" Style="{StaticResource HCCButton}"/>
+                                        <Button Content="I =浸润性癌" Style="{StaticResource HCCButton}"/>
+                                        <Button Content="G0=腺口" Style="{StaticResource HCCButton}"/>
+                                        <Button Content="AT=异常转化区" Style="{StaticResource HCCButton}"/>
+                                        <Button Content="M =镶嵌" Style="{StaticResource HCCButton}"/>
+                                        <Button Content="X =活检部位（点）" Style="{StaticResource HCCButton}"/>-->
+                            <!--
+                        </hc:UniformSpacingPanel>-->
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="#a8a8a8" BorderThickness="1 0 0 0">
+                    <DockPanel Margin="10,3,10,3">
+                        <DockPanel LastChildFill="False" DockPanel.Dock="Top">
+                            <TextBlock Text="RCI评估：" Foreground="#1749a0" Margin="0,0,0,0" FontSize="16"/>
+                            <hc:TextBox hc:TitleElement.Title="总得分:" hc:TitleElement.TitleWidth="45" Text="{Binding RCIScore.Value}" Style="{StaticResource HCTextBox2}" Margin="0" DockPanel.Dock="Right" Width="100"/>
+                        </DockPanel>
+                        <UniformGrid Rows="4">
+                            <DockPanel VerticalAlignment="Center">
+                                <ComboBox hc:TitleElement.Title="得分" DockPanel.Dock="Right" Style="{StaticResource HCCComboBox2}" ItemsSource="{Binding Source={x:Static config:PopupConfigs.ScoreTypes}}" SelectedItem="{Binding RCI_BJF, Mode=TwoWay}"/>
+                                <ComboBox hc:TitleElement.Title="边界" Style="{StaticResource HCCComboBox}" ItemsSource="{Binding Source={x:Static config:PopupConfigs.BJTypes}}" SelectedItem="{Binding CurrentVisitResult.Value.RCI_BJ, Mode=TwoWay}"/>
+                            </DockPanel>
+                            <DockPanel VerticalAlignment="Center">
+                                <ComboBox hc:TitleElement.Title="得分" DockPanel.Dock="Right" Style="{StaticResource HCCComboBox2}" ItemsSource="{Binding Source={x:Static config:PopupConfigs.ScoreTypes}}" SelectedItem="{Binding RCI_YSF, Mode=TwoWay}"/>
+                                <ComboBox hc:TitleElement.Title="颜色" Style="{StaticResource HCCComboBox}" ItemsSource="{Binding Source={x:Static config:PopupConfigs.YSTypes}}" SelectedItem="{Binding CurrentVisitResult.Value.RCI_YS, Mode=TwoWay}"/>
+                            </DockPanel>
+                            <DockPanel VerticalAlignment="Center">
+                                <ComboBox hc:TitleElement.Title="得分" DockPanel.Dock="Right" Style="{StaticResource HCCComboBox2}" ItemsSource="{Binding Source={x:Static config:PopupConfigs.ScoreTypes}}" SelectedItem="{Binding RCI_XGF, Mode=TwoWay}"/>
+                                <ComboBox hc:TitleElement.Title="血管" Style="{StaticResource HCCComboBox}" ItemsSource="{Binding Source={x:Static config:PopupConfigs.XGTypes}}" SelectedItem="{Binding CurrentVisitResult.Value.RCI_XG, Mode=TwoWay}"/>
+                            </DockPanel>
+                            <DockPanel VerticalAlignment="Center">
+                                <ComboBox hc:TitleElement.Title="得分" DockPanel.Dock="Right" Style="{StaticResource HCCComboBox2}" ItemsSource="{Binding Source={x:Static config:PopupConfigs.ScoreTypes}}" SelectedItem="{Binding RCI_DFYF, Mode=TwoWay}"/>
+                                <ComboBox hc:TitleElement.Title="碘反应" Style="{StaticResource HCCComboBox}" ItemsSource="{Binding Source={x:Static config:PopupConfigs.DFYTypes}}" SelectedItem="{Binding CurrentVisitResult.Value.RCI_DFY, Mode=TwoWay}"/>
+                            </DockPanel>
+                        </UniformGrid>
+                        <!--<UniformGrid Columns="4">
+                        </UniformGrid>-->
+                    </DockPanel>
+                </Border>
+            </UniformGrid>
+        </Border>
+        <Border BorderBrush="#a8a8a8" BorderThickness="0,0,0,1" Height="300">
+            <ItemsControl d:ItemsSource="{d:SampleData ItemCount=4}" ItemsSource="{Binding SelectVisitImg}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Margin="5,3,5,3" Rows="2" Columns="2"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#4c86eb" BorderThickness="1" CornerRadius="8">
+                            <Border.Background>
+                                <ImageBrush ImageSource="{Binding ImageUrl,Converter={StaticResource StringToBitmapImageConverter2}}" Stretch="Fill" />
+                            </Border.Background>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+    </hc:UniformSpacingPanel>
+</UserControl>

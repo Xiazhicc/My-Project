@@ -1,6 +1,7 @@
 ﻿using ColposcopeManager.Configs;
 using ColposcopeManager.Core.Logger;
 using ColposcopeManager.Core.Services;
+using ColposcopeManager.Core.Utils;
 using ColposcopeManager.DBService.DBDals.User;
 using ColposcopeManager.ViewModels;
 using ColposcopeManager.ViewModels.Cases;
@@ -60,6 +61,7 @@ namespace ColposcopeManager
                     // 登录成功，显示主窗口
                     base.OnInitialized();
                     NLogger.Instance.Info("登录成功");
+                    AppConfigHelper.InitAppConfig();
                 }
                 //if (loginView.ShowDialog() is true)
                 //{
@@ -103,9 +105,12 @@ namespace ColposcopeManager
             containerRegistry.RegisterForNavigation<FollowUpCaseView, FollowUpCaseViewModel>(NavigateViewConfig.FollowUpCaseView);
             containerRegistry.RegisterForNavigation<CaseListView, CaseListViewModel>(NavigateViewConfig.CaseListView);
             containerRegistry.RegisterForNavigation<CaseReportView, CaseReportViewModel>(NavigateViewConfig.CaseReportView);
+            containerRegistry.RegisterForNavigation<EditVisitReportView, EditVisitReportViewModel>(NavigateViewConfig.EditVisitReportView);
+            containerRegistry.RegisterForNavigation<VisitReportInfoView, VisitReportInfoViewModel>(NavigateViewConfig.VisitReportInfoView);
             containerRegistry.RegisterForNavigation<TerminologyIndexView, TerminologyIndexViewModel>(NavigateViewConfig.TerminologyIndexView);
             containerRegistry.RegisterForNavigation<UserAuthorityIndexView, UserAuthorityIndexViewModel>(NavigateViewConfig.UserAuthorityIndexView);
             containerRegistry.RegisterForNavigation<VisitIndexView, VisitIndexViewModel>(NavigateViewConfig.VisitIndexView);
+            containerRegistry.RegisterForNavigation<SystemSettngView, SystemSettngViewModel>(NavigateViewConfig.SystemSettngView);
             //注册半透明对话框窗口
             containerRegistry.RegisterDialogWindow<Core.Dialogs.DialogViewModelBase>(NavigateViewConfig.DialogViewModelBase);
             containerRegistry.RegisterDialog<EditCaseDialog, EditCaseDialogViewModel>(NavigateViewConfig.EditCaseDialogView);

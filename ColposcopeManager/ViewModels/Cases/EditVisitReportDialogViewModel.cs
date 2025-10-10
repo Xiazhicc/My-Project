@@ -176,8 +176,15 @@ namespace ColposcopeManager.ViewModels.Cases
             {
                 if (SelectVisitImg == null)
                     SelectVisitImg = new List<VisitImagesViewModel>();
-                model.IsSelected = !model.IsSelected;
-                SelectVisitImg = VisitImgItems.FindAll(c => c.IsSelected).ToList();
+                if (model.IsSelected || SelectVisitImg.Count < 4)
+                {
+                    model.IsSelected = !model.IsSelected;
+                    SelectVisitImg = VisitImgItems.FindAll(c => c.IsSelected).ToList();
+                }
+                else
+                {
+                    Core.Dialogs.Dialog.Error("报告图像最多可选择四张"); return;
+                }
             }
         }
         private void ShowVisitImgList()

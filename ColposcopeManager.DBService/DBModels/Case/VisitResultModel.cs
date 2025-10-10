@@ -22,6 +22,11 @@ namespace ColposcopeManager.DBService.DBModels.Case
         [Column("InspectionItems")]
         public string InspectionItems { get; set; }
         /// <summary>
+        /// 检查位置
+        /// </summary>
+        [Column("InspectionBodyPart")]
+        public string InspectionBodyPart { get; set; }
+        /// <summary>
         /// 诊断结果
         /// </summary>
         [Column("Diagnosis")]
@@ -36,6 +41,61 @@ namespace ColposcopeManager.DBService.DBModels.Case
         /// </summary>
         [Column("ImageIds")]
         public string ImageIds { get; set; }
+        /// <summary>
+        /// RCI图片路径
+        /// </summary>
+        [Column("RCI_ImageUrl")]
+        public string RCI_ImageUrl { get; set; }
+        /// <summary>
+        /// 边界
+        /// </summary>
+        [Column("RCI_BJ")]
+        public string RCI_BJ { get; set; }
+        /// <summary>
+        /// 边界得分
+        /// </summary>
+        [Column("RCI_BJF")]
+        public int? RCI_BJF { get; set; }
+        /// <summary>
+        /// 颜色
+        /// </summary>
+        [Column("RCI_YS")]
+        public string RCI_YS { get; set; }
+        /// <summary>
+        /// 颜色得分
+        /// </summary>
+        [Column("RCI_YSF")]
+        public int? RCI_YSF { get; set; }
+        /// <summary>
+        /// 血管
+        /// </summary>
+        [Column("RCI_XG")]
+        public string RCI_XG { get; set; }
+        /// <summary>
+        /// 血管得分
+        /// </summary>
+        [Column("RCI_XGF")]
+        public int? RCI_XGF { get; set; }
+        /// <summary>
+        /// 碘反应
+        /// </summary>
+        [Column("RCI_DFY")]
+        public string RCI_DFY { get; set; }
+        /// <summary>
+        /// 碘反应得分
+        /// </summary>
+        [Column("RCI_DFYF")]
+        public int? RCI_DFYF { get; set; }
+        /// <summary>
+        /// RCI总分
+        /// </summary>
+        [Column("RCI_TotalScore")]
+        public int? RCI_TotalScore { get; set; }
+        /// <summary>
+        /// 报告模板
+        /// </summary>
+        [Column("ReportType")]
+        public string ReportType { get; set; }
         /// <summary>
         /// 观察分析
         /// </summary>

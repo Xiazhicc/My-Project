@@ -1,0 +1,153 @@
+﻿<UserControl x:Class="ColposcopeManager.UC.UC_VisitReportIndex"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ColposcopeManager.UC"
+             xmlns:ctrl="clr-namespace:ColposcopeManager.Core.CustomerControl;assembly=ColposcopeManager.Core"
+             xmlns:fk="clr-namespace:ColposcopeManager.Core.Utils;assembly=ColposcopeManager.Core"
+             xmlns:config="clr-namespace:ColposcopeManager.Configs"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:prism="http://prismlibrary.com/"
+             xmlns:UC="clr-namespace:ColposcopeManager.UC"
+             mc:Ignorable="d" >
+    <UserControl.Resources>
+        <Style x:Key="HCTextBox" TargetType="{x:Type hc:TextBox}" BasedOn="{StaticResource TextBoxExtend}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
+            <Setter Property="hc:TitleElement.TitleWidth" Value="60"/>
+            <Setter Property="Margin" Value="10 8"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+        </Style>
+        <Style x:Key="HCTextBox2" TargetType="{x:Type hc:TextBox}" BasedOn="{StaticResource TextBoxExtend}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
+            <Setter Property="hc:TitleElement.TitleWidth" Value="60"/>
+            <Setter Property="hc:TitleElement.Foreground" Value="#1749a0"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="10 0"/>
+            <Setter Property="Height" Value="25"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+        </Style>
+        <Style x:Key="HCTextBlock1" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0 3"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+        <Style x:Key="HCTextBlock2" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style x:Key="HCCComboBox" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource ComboBoxExtend}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
+            <Setter Property="hc:TitleElement.TitleWidth" Value="42"/>
+            <Setter Property="Margin" Value="0 5"/>
+        </Style>
+        <Style x:Key="HCCButton" TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonCustom}">
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="10 0"/>
+        </Style>
+        <Style x:Key="HCCheckComboBox" TargetType="{x:Type hc:CheckComboBox}" BasedOn="{StaticResource CheckComboBoxExtend}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
+            <Setter Property="hc:TitleElement.TitleWidth" Value="60"/>
+            <Setter Property="Margin" Value="10 0"/>
+        </Style>
+    </UserControl.Resources>
+    <hc:UniformSpacingPanel Orientation="Vertical">
+        <Border BorderBrush="#a8a8a8" BorderThickness="0,0,0,0" Margin="0 5">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Border Width="50" Height="50" CornerRadius="8">
+                    <Border.Background>
+                        <ImageBrush ImageSource="{StaticResource hospital}" Stretch="UniformToFill" />
+                    </Border.Background>
+                </Border>
+                <StackPanel VerticalAlignment="Center" Margin="10 0 0 0">
+                    <TextBlock Text="某某某医院" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Foreground="#19499d"/>
+                    <TextBlock Text="电子阴道镜检查报告单" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Foreground="#19499d"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border BorderBrush="#a8a8a8" BorderThickness="0,0,0,1">
+            <Grid Margin="10,3,10,3">
+                <TextBlock HorizontalAlignment="Left">
+                <Run Text="检查编号:" FontWeight="Bold"/>
+                <Run Text="{Binding CaseModel.Value.VisitNumber}"/>
+                </TextBlock>
+                <TextBlock HorizontalAlignment="Right">
+                <Run Text="检查日期:" FontWeight="Bold"/>
+                <Run Text="{Binding CaseModel.Value.VisitDate}"/>
+                </TextBlock>
+            </Grid>
+        </Border>
+        <Border BorderBrush="#a8a8a8" BorderThickness="0,0,0,1">
+            <UniformGrid Margin="10,3,10,3" Rows="3" Columns="3">
+                <TextBlock Style="{StaticResource HCTextBlock1}">
+                <Run Text="姓       名:" FontWeight="Bold"/>
+                <Run Text="{Binding CaseModel.Value.PatientName}"/>
+                </TextBlock>
+                <TextBlock Style="{StaticResource HCTextBlock1}">
+                <Run Text="性       别:" FontWeight="Bold"/>
+                <Run Text="女"/>
+                </TextBlock>
+                <TextBlock Style="{StaticResource HCTextBlock1}">
+                <Run Text="年       龄:" FontWeight="Bold"/>
+                <Run Text="{Binding CaseModel.Value.Age}"/>
+                </TextBlock>
+                <TextBlock Style="{StaticResource HCTextBlock1}">
+                <Run Text="初  复  诊:" FontWeight="Bold"/>
+                <Run Text="{Binding CaseModel.Value.VisitType,Converter={StaticResource VisitTypeConverter}}"/>
+                </TextBlock>
+                <TextBlock Style="{StaticResource HCTextBlock1}">
+                <Run Text="检查部位:" FontWeight="Bold"/>
+                <Run Text="{Binding CurrentVisitResult.Value.InspectionBodyPart}"/>
+                </TextBlock>
+                <TextBlock Style="{StaticResource HCTextBlock1}">
+                <Run Text="检查医师:" FontWeight="Bold"/>
+                <Run Text="{Binding CaseModel.Value.DoctorName}"/>
+                </TextBlock>
+                <TextBlock Style="{StaticResource HCTextBlock1}">
+                <Run Text="末次月经:" FontWeight="Bold"/>
+                <Run Text="{Binding CaseModel.Value.LastMenstrualPeriod}"/>
+                </TextBlock>
+                <TextBlock Style="{StaticResource HCTextBlock1}">
+                <Run Text="婚       否:" FontWeight="Bold"/>
+                <Run Text="{Binding CaseModel.Value.MaritalStatus}"/>
+                </TextBlock>
+            </UniformGrid>
+        </Border>
+        <Border BorderBrush="#a8a8a8" BorderThickness="0,0,0,1">
+            <hc:UniformSpacingPanel Orientation="Vertical" VerticalSpacing="10" Margin="10 8">
+                <TextBlock Style="{StaticResource HCTextBlock2}">
+                <Run Text="患者主诉：" FontWeight="Bold" Foreground="#1749a0"/>
+                <Run Text="{Binding CurrentVisitResult.Value.PatientNarration}"/>
+                </TextBlock>
+                <TextBlock Style="{StaticResource HCTextBlock2}">
+                <Run Text="拟诊结果：" FontWeight="Bold" Foreground="#1749a0"/>
+                <Run Text="{Binding CurrentVisitResult.Value.Diagnosis}"/>
+                </TextBlock>
+            </hc:UniformSpacingPanel>
+        </Border>
+        <UC:UC_VisitReport1 x:Name="VisitReport1" Visibility="{Binding CurrentReportType,Converter={StaticResource ObjectToVisibilityConverter},ConverterParameter=单幅}"/>
+        <UC:UC_VisitReport2 x:Name="VisitReport2" Visibility="{Binding CurrentReportType,Converter={StaticResource ObjectToVisibilityConverter},ConverterParameter=双幅}"/>
+        <UC:UC_VisitReport3 x:Name="VisitReport3" Visibility="{Binding CurrentReportType,Converter={StaticResource ObjectToVisibilityConverter},ConverterParameter=四幅}"/>
+        <Border BorderBrush="#a8a8a8" BorderThickness="0,0,0,1">
+            <StackPanel Margin="10,3,10,3">
+                <TextBlock Text="阴道镜所见" Foreground="#1749a0" Margin="0,0,0,0" FontSize="16"/>
+                <TextBox Height="140" Padding="5" Text="{Binding ObserveAnalysis.Value}" VerticalContentAlignment="Top" TextWrapping="Wrap" TextAlignment="Left" VerticalAlignment="Top"/>
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="6" BorderBrush="#a8a8a8" BorderThickness="0,0,0,0" VerticalAlignment="Center">
+            <StackPanel Margin="10,3,10,3">
+                <TextBlock Text="诊断意见" Foreground="#1749a0" Margin="0,0,0,0" FontSize="16"/>
+                <TextBox Height="80" Padding="5" Text="{Binding Recommend.Value}" VerticalContentAlignment="Top" TextWrapping="Wrap" TextAlignment="Left" VerticalAlignment="Top"/>
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="7" BorderBrush="#a8a8a8" BorderThickness="0 1 0 0" Padding="0 3 0 0">
+            <hc:UniformSpacingPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock Margin="0 0 5 0">
+                <Run Text="诊断医生:" FontWeight="Bold"/>
+                <Run Text="{Binding CaseModel.Value.DoctorName}"/>
+                </TextBlock>
+            </hc:UniformSpacingPanel>
+        </Border>
+    </hc:UniformSpacingPanel>
+</UserControl>

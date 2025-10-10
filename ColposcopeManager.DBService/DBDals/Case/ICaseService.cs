@@ -138,7 +138,7 @@ namespace ColposcopeManager.DBService.DBDals.Case
                 if (!string.IsNullOrWhiteSpace(doctorName))
                     whereSql += $"and u.Name like \"%{doctorName}%\"";
                 if (!string.IsNullOrWhiteSpace(inspection))
-                    whereSql += $"and vr.InspectionItems like \"%{inspection}%\"";
+                    whereSql += $"and vr.InspectionBodyPart like \"%{inspection}%\"";
                 string sql = $@"select count(*) from user_info_cases a inner join user_info_patients p on a.PatientNumber=p.PatientNumber inner join user_info_accounts u on a.DoctorId=u.UserName 
 left join user_info_visitresult vr on a.VisitNumber=vr.VisitNumber where a.State=1 {whereSql}";
                 DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, null);
@@ -175,8 +175,8 @@ left join user_info_visitresult vr on a.VisitNumber=vr.VisitNumber where a.State
             if (!string.IsNullOrWhiteSpace(doctorName))
                 whereSql += $"and u.Name like \"%{doctorName}%\"";
             if (!string.IsNullOrWhiteSpace(inspection))
-                whereSql += $"and vr.InspectionItems like \"%{inspection}%\"";
-            string sql = $@"select a.*,p.Name PatientName,u.Name DoctorName,vr.InspectionItems,vr.Diagnosis from user_info_cases a inner join user_info_patients p on a.PatientNumber=p.PatientNumber 
+                whereSql += $"and vr.InspectionBodyPart like \"%{inspection}%\"";
+            string sql = $@"select a.*,p.Name PatientName,u.Name DoctorName,vr.InspectionBodyPart,vr.Diagnosis from user_info_cases a inner join user_info_patients p on a.PatientNumber=p.PatientNumber 
 inner join user_info_accounts u on a.DoctorId=u.UserName 
 left join user_info_visitresult vr on a.VisitNumber=vr.VisitNumber where a.State=1 {whereSql} order by a.CreationTime desc limit {pageSize} offset {startNumber}";
             DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, null);
@@ -192,8 +192,8 @@ left join user_info_visitresult vr on a.VisitNumber=vr.VisitNumber where a.State
         }
         public CaseViewModel GetCaseModel(string visitId)
         {
-            string sql = $"select * from user_info_cases";
-            DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, new List<string>() { $"State=1", $"VisitNumber=\"{visitId}\"" });
+            string sql = $"select a.*,p.Name PatientName,u.Name DoctorName from user_info_cases a inner join user_info_patients p on a.PatientNumber=p.PatientNumber inner join user_info_accounts u on a.DoctorId=u.UserName";
+            DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, new List<string>() { $"a.State=1", $"a.VisitNumber=\"{visitId}\"" });
             CaseViewModel caseModel = (CaseViewModel)BuildDataSet.BuildGetObject2(typeof(CaseViewModel), ds);
             return caseModel;
         }

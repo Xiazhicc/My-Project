@@ -199,8 +199,8 @@ namespace ColposcopeManager.Core.CustomerControl.PictureEditor.DrawTools
             else
             {
                 text = drawingCanvas.FontText;
-                textPoint.X = startPoint.X + pen.Thickness;
-                textPoint.Y = startPoint.Y + pen.Thickness;
+                textPoint.X = startPoint.X - pen.Thickness;
+                textPoint.Y = startPoint.Y - pen.Thickness;
             }
             if (string.IsNullOrWhiteSpace(text))
                 drawingCanvas.DeleteVisual(this);

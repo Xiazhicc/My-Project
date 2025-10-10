@@ -70,6 +70,10 @@ namespace ColposcopeManager.Core.CustomerControl
         /// </summary>
         public double Zoom { get => (double)GetValue(ZoomProperty); set => SetValue(ZoomProperty, value); }
 
+        public static readonly DependencyProperty IsZoomProperty = DependencyProperty.Register("IsZoom", typeof(bool), typeof(DrawingCanvasViewer), new PropertyMetadata(true));
+
+        public bool IsZoom { get => (bool)GetValue(IsZoomProperty); set => SetValue(IsZoomProperty, value); }
+
         #endregion
 
         #region 构造器
@@ -123,7 +127,7 @@ namespace ColposcopeManager.Core.CustomerControl
             if (BackgroundImage == null || scrollViewer == null)
                 return;
 
-            if (double.IsNaN(Zoom)) 
+            if (double.IsNaN(Zoom))
                 EnsureZoom();
 
             EnsureInnerSize();
@@ -222,7 +226,8 @@ namespace ColposcopeManager.Core.CustomerControl
 
         protected override void OnPreviewMouseWheel(MouseWheelEventArgs e)
         {
-            Zoom *= 1 + (e.Delta > 0 ? scale : -scale);
+            if (IsZoom)
+                Zoom *= 1 + (e.Delta > 0 ? scale : -scale);
             e.Handled = true;
         }
         protected override Size ArrangeOverride(Size arrangeBounds)

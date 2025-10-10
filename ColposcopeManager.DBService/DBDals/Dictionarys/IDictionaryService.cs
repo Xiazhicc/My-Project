@@ -19,6 +19,14 @@ namespace ColposcopeManager.DBService.DBDals.Dictionarys
     public interface IDictionaryService
     {
         /// <summary>
+        /// 查询检查术语字典项
+        /// </summary>
+        List<VisitDictionaryViewModel> GetVisitDictionary(int type = -1);
+        /// <summary>
+        /// 添加检查术语字典项
+        /// </summary>
+        VisitDictionaryModel AddVisitDictionary(VisitDictionaryModel model);
+        /// <summary>
         /// 添加字典项
         /// </summary>
         DictionaryModel AddDictionary(DictionaryModel model);
@@ -52,7 +60,32 @@ namespace ColposcopeManager.DBService.DBDals.Dictionarys
         {
             _userSession = userSession;
         }
-
+        #region 术语字典
+        public List<VisitDictionaryViewModel> GetVisitDictionary(int parentId = -1)
+        {
+            var whereSql = new List<string>() { $"State=1" };
+            if (parentId != -1)
+                whereSql.Add($"ParentId={parentId}");
+            string sql = $"select * from user_info_visitdictionary ";
+            DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, whereSql);
+            List<VisitDictionaryViewModel> list = BuildDataSet.BuildGetList2(typeof(VisitDictionaryViewModel), ds).Cast<VisitDictionaryViewModel>().ToList();
+            return list;
+        }
+        public VisitDictionaryModel AddVisitDictionary(VisitDictionaryModel model)
+        {
+            model.CreatorId = _userSession.CurrentUser.UserName;
+            model.CreationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
+            int x = DBUtil.InsertObj(dbType, connectionString, model);
+            if (x > 0)
+            {
+                return model;
+            }
+            else
+            {
+                return null;
+            }
+        }
+        #endregion
         public DictionaryModel AddDictionary(DictionaryModel model)
         {
             model.CreatorId = _userSession.CurrentUser.UserName;

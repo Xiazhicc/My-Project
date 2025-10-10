@@ -155,7 +155,7 @@
                                 <TextBlock Style="{StaticResource TextBlock_Style}" Text="-" Margin="5 0"/>
                                 <DatePicker Style="{StaticResource CaseCustomDatePickerStyle}" SelectedDate="{Binding EndDate,StringFormat='yyyy/MM/dd'}"/>
                             </StackPanel>
-                            <ctrl:SearchableComboBox Tag="检查项目：" Style="{StaticResource CaseComboBoxStyle}" ItemsSource="{Binding DictionaryList.Value}" DisplayMemberPath="Name"
+                            <ctrl:SearchableComboBox Tag="检查部位：" Style="{StaticResource CaseComboBoxStyle}" ItemsSource="{Binding Source={x:Static config:PopupConfigs.BodyPartTypes}}"
                                                       SelectedItem="{Binding CurrentType.Value,Mode=TwoWay}"/>
                             <ctrl:ColorButton Content="搜索" Style="{StaticResource SearchBtn_Style}" Command="{StaticResource SearchCommand}"/>
                         </WrapPanel>
@@ -188,7 +188,7 @@
                             <DataGridTextColumn Header="姓名" Binding="{Binding PatientName}" Width="*"/>
                             <DataGridTextColumn Header="年龄" Binding="{Binding Age}" Width="0.5*"/>
                             <DataGridTextColumn Header="类型" Binding="{Binding VisitType,Converter={StaticResource VisitTypeConverter}}" Width="0.5*"/>
-                            <DataGridTextColumn Header="检查项目" Binding="{Binding InspectionItems}" Width="1.5*"/>
+                            <DataGridTextColumn Header="检查部位" Binding="{Binding InspectionBodyPart}" Width="1.5*"/>
                             <DataGridTextColumn Header="检查医生" Binding="{Binding DoctorName}" Width="*"/>
                             <DataGridTextColumn Header="检查日期" Binding="{Binding VisitDate}" Width="*"/>
                             <DataGridTextColumn Header="检查结果" Binding="{Binding Diagnosis}" Width="1.5*"/>
@@ -197,7 +197,7 @@
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                            <ctrl:ColorButton Content="查看" CornerRadius="5" Width="70" Height="28" BorderBrush="Transparent" Foreground="White" Background="{StaticResource LeftBgColor}" IsMouseOverBackground="{StaticResource LeftBgColor}" FontSize="14"  Margin="5 2" 
+                                            <ctrl:ColorButton Content="检查报告" CornerRadius="5" Width="70" Height="28" BorderBrush="Transparent" Foreground="White" Background="{StaticResource LeftBgColor}" IsMouseOverBackground="{StaticResource LeftBgColor}" FontSize="14"  Margin="5 2" 
                                                               Command="{StaticResource SelectedCaseCommand}" CommandParameter="{Binding }"/>
                                             <ctrl:ColorButton Content="修改" CornerRadius="5" Width="70" Height="28" BorderBrush="Transparent" Foreground="White" Background="{StaticResource LeftBgColor}" IsMouseOverBackground="{StaticResource LeftBgColor}" FontSize="14"  Margin="5 2" 
                                                               Command="{StaticResource EditCaseCommand}" CommandParameter="{Binding }"/>

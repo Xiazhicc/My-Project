@@ -13,6 +13,9 @@ namespace ColposcopeManager.Configs
     }
     public enum DataType
     {
+        /// <summary>
+        /// 检查项目
+        /// </summary>
         JCXM = 1,
     }
     public enum AuthorityType

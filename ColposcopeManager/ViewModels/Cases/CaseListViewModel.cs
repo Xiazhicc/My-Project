@@ -161,8 +161,16 @@ namespace ColposcopeManager.ViewModels.Cases
             //CurrentCase.Value = _caseService.GetCaseModel(caseView.VisitNumber);
 
             //跳转页面 加载模块
-            var parameter = new CaseReportViewModel.Parameter(caseView);
-            _regionManager.RequestNavigate(NavigateViewConfig.MainContext, NavigateViewConfig.CaseReportView, new NavigationParameters() { { "parameter", parameter } });
+            var visitResult = _caseService.GetVisitResult(caseView.VisitNumber);
+            if (visitResult == null)
+            {
+                Core.Dialogs.Dialog.Error("未找到检查记录");
+                return;
+            }
+            var parameter = new VisitReportInfoViewModel.Parameter(caseView, visitResult);
+            _regionManager.RequestNavigate(NavigateViewConfig.MainContext, NavigateViewConfig.VisitReportInfoView, new NavigationParameters() { { "parameter", parameter } });
+            //var parameter = new CaseReportViewModel.Parameter(caseView);
+            //_regionManager.RequestNavigate(NavigateViewConfig.MainContext, NavigateViewConfig.CaseReportView, new NavigationParameters() { { "parameter", parameter } });
             //_eventAggregator.GetEvent<NavigateRequestedEvent>().Publish(ModuleType.CaseReportView);
         }
         private void SelectedDate(string dateType)

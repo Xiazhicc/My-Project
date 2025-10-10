@@ -1,6 +1,8 @@
-﻿using System;
+﻿using ColposcopeManager.Core.Configs;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -13,6 +15,82 @@ namespace ColposcopeManager.Core.Utils
     {
         public static string exeConfigPath = Assembly.GetEntryAssembly()?.Location ?? "";
 
+        public static void InitAppConfig()
+        {
+            SetAppConfig(typeof(AppConfig));
+            if (string.IsNullOrWhiteSpace(AppConfig.HospitalName))
+            {
+                AppConfig.HospitalName = "某某某医院";
+                UpdateAppConfig("HospitalName", AppConfig.HospitalName);
+            }
+            if (string.IsNullOrWhiteSpace(AppConfig.ImageSavePath))
+            {
+                AppConfig.ImageSavePath = Path.Combine(UtilsCommon.BasePath, "Resources/ReportImages/");
+                UpdateAppConfig("ImageSavePath", AppConfig.ImageSavePath);
+            }
+            if (string.IsNullOrWhiteSpace(AppConfig.ImageBackupPath))
+            {
+                AppConfig.ImageBackupPath = Path.Combine(GetAppDocumentsFolder(), "Datas");
+                UpdateAppConfig("ImageBackupPath", AppConfig.ImageBackupPath);
+            }
+            if (string.IsNullOrWhiteSpace(AppConfig.DataBaseBackupPath))
+            {
+                AppConfig.DataBaseBackupPath = Path.Combine(GetAppDocumentsFolder(), "Files");
+                UpdateAppConfig("DataBaseBackupPath", AppConfig.DataBaseBackupPath);
+            }
+            if (string.IsNullOrWhiteSpace(AppConfig.Print_Diagnose_Template))
+            {
+                AppConfig.Print_Diagnose_Template = Path.Combine(UtilsCommon.BasePath, "Resources/PrintTemplates", "Diagnose.frx");
+                UpdateAppConfig("Print_Diagnose_Template", AppConfig.Print_Diagnose_Template);
+            }
+            if (AppConfig.IsAutoBackupDataBase)
+            {
+                if (string.IsNullOrWhiteSpace(AppConfig.NextDataBaseBackupTime))
+                {
+                    AppConfig.NextDataBaseBackupTime = DateTime.Now.Date.AddDays(int.Parse(AppConfig.DataBaseBackupInterval)).ToString();
+                    UpdateAppConfig("NextDataBaseBackupTime", AppConfig.NextDataBaseBackupTime);
+                }
+                else if (DateTime.Compare(DateTime.Now.Date, DateTime.Parse(AppConfig.NextDataBaseBackupTime)) >= 0)
+                {
+                    BackupHelper.BackupDatabase();
+                }
+            }
+        }
+
+        /// <summary>
+        /// 获取应用程序特定的文档子文件夹
+        /// </summary>
+        public static string GetAppDocumentsFolder(string appFolderName = null)
+        {
+            string documentsPath = GetUserDocumentsPath();
+
+            // 如果没有指定文件夹名，使用应用程序名称
+            if (string.IsNullOrEmpty(appFolderName))
+            {
+                appFolderName = GetApplicationName();
+            }
+
+            string appFolderPath = Path.Combine(documentsPath, appFolderName);
+
+            return appFolderPath;
+        }
+        /// <summary>
+        /// 获取当前用户的文档目录路径
+        /// </summary>
+        public static string GetUserDocumentsPath()
+        {
+            // 方法1：使用Environment.GetFolderPath（推荐）
+            string documentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            return documentsPath;
+        }
+
+        private static string GetApplicationName()
+        {
+            // 获取应用程序名称
+            return AppDomain.CurrentDomain.FriendlyName
+                .Replace(".exe", "")
+                .Replace(".dll", "");
+        }
         public static string GetConnectionString(string name)
         {
             Configuration config = ConfigurationManager.OpenExeConfiguration(exeConfigPath);

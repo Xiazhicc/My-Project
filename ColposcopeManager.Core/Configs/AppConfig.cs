@@ -111,6 +111,10 @@ namespace ColposcopeManager.Core.Configs
         /// </summary>
         public static string ImageSavePath { get; set; }
         /// <summary>
+        /// 图片备份路径
+        /// </summary>
+        public static string ImageBackupPath { get; set; }
+        /// <summary>
         /// 是否保存原始图片
         /// </summary>
         public static bool IsSaveOriginalImage { get; set; }
@@ -130,9 +134,10 @@ namespace ColposcopeManager.Core.Configs
         /// </summary>
         public static string DataBaseBackupPath { get; set; }
         /// <summary>
-        /// 备份时间
+        /// 备份时间间隔
         /// </summary>
-        public static string DataBaseBackupTime { get; set; }
+        public static string DataBaseBackupInterval { get; set; }
+        public static string NextDataBaseBackupTime { get; set; }
         #endregion
 
         #region 打印机

@@ -37,6 +37,7 @@ namespace ColposcopeManager.Core.Utils
         /// <param name="datas"></param>
         public static void Print_DiagnoseReport(PrintDiagnoseModel data)
         {
+            data.HospitalName = AppConfig.HospitalName;
             Print_DiagnoseReport(new List<PrintDiagnoseModel> { data });
         }
         /// <summary>
@@ -113,7 +114,6 @@ namespace ColposcopeManager.Core.Utils
 
                 using (var report = new Report())
                 {
-
                     report.Load(templateFile);
                     report.DoublePass = true;
                     report.RegisterData(datas, "Datas");

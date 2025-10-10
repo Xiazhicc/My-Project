@@ -1,0 +1,91 @@
+﻿<UserControl x:Class="ColposcopeManager.Views.Settings.SystemSettngView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ColposcopeManager.Views.Settings"
+             xmlns:ctrl="clr-namespace:ColposcopeManager.Core.CustomerControl;assembly=ColposcopeManager.Core"
+             xmlns:fk="clr-namespace:ColposcopeManager.Core.Utils;assembly=ColposcopeManager.Core"
+             xmlns:config="clr-namespace:ColposcopeManager.Configs"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:prism="http://prismlibrary.com/" 
+             mc:Ignorable="d" 
+             d:DesignHeight="1000" d:DesignWidth="1640">
+    <UserControl.Resources>
+        <fk:CommandProxy x:Key="SelectFolderCommand" Command="{Binding SelectFolderCommand}"/>
+        <fk:CommandProxy x:Key="BackupImagesCommand" Command="{Binding BackupImagesCommand}"/>
+        <fk:CommandProxy x:Key="BackupDatabaseCommand" Command="{Binding BackupDatabaseCommand}"/>
+        <Style x:Key="HCTextBox2" TargetType="{x:Type hc:TextBox}" BasedOn="{StaticResource TextBoxExtend}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
+            <Setter Property="hc:TitleElement.TitleWidth" Value="70"/>
+            <Setter Property="hc:InfoElement.Placeholder" Value="50字以内"/>
+            <Setter Property="Width" Value="300"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="10 0 0 0"/>
+            <Setter Property="MaxLength" Value="50"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+        </Style>
+        <Style x:Key="FormItemHorizontal" BasedOn="{StaticResource GroupBoxOriginal}" TargetType="{x:Type GroupBox}">
+            <Setter Property="hc:TitleElement.TitleWidth" Value="150" />
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+            <Setter Property="FontSize" Value="18" />
+        </Style>
+        <Style x:Key="HCComboBox" TargetType="{x:Type hc:ComboBox}" BasedOn="{StaticResource ComboBoxExtend}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
+            <Setter Property="hc:TitleElement.TitleWidth" Value="150"/>
+            <Setter Property="Margin" Value="0,0,0,6" />
+            <Setter Property="FontSize" Value="18" />
+        </Style>
+    </UserControl.Resources>
+    <Viewbox Stretch="Fill">
+        <Grid Width="1640" Height="1000">
+            <Border Grid.Column="0" BorderBrush="{StaticResource BorderColor1}" Margin="0 0 0 0" Background="White" Padding="5 0">
+                <hc:UniformSpacingPanel Orientation="Vertical" VerticalSpacing="10">
+                    <GroupBox Header="医院名称：" Style="{StaticResource FormItemHorizontal}">
+                        <TextBox Width="303" Text="{Binding HospitalName}" HorizontalAlignment="Left"/>
+                    </GroupBox>
+                    <GroupBox Header="是否保留原图：" Style="{StaticResource FormItemHorizontal}">
+                        <CheckBox IsChecked="{Binding IsSaveOriginalImage}" />
+                    </GroupBox>
+                    <GroupBox Header="图像备份路径：" Style="{StaticResource FormItemHorizontal}">
+                        <hc:ElementGroup Layout="Stack">
+                            <TextBox MinWidth="253" Text="{Binding ImageBackupPath}"/>
+                            <Button Width="50" Command="{StaticResource SelectFolderCommand}" CommandParameter="ImageBackupPath" Content="..." FontSize="16" Height="40"/>
+                        </hc:ElementGroup>
+                    </GroupBox>
+                    <GroupBox Header="图像手动备份：" Style="{StaticResource FormItemHorizontal}">
+                        <hc:UniformSpacingPanel HorizontalSpacing="10" Orientation="Horizontal">
+                            <Button HorizontalAlignment="Left" Command="{StaticResource BackupImagesCommand}" Content="备份图像" FontSize="16" Height="40"/>
+                            <hc:SimplePanel>
+                                <TextBlock d:Text="已备份" Style="{StaticResource TextBlockDefaultWarning}" Text="{Binding ImageBackupMsg}" />
+                            </hc:SimplePanel>
+                        </hc:UniformSpacingPanel>
+                    </GroupBox>
+                    <GroupBox Header="数据库自动备份：" Style="{StaticResource FormItemHorizontal}">
+                        <CheckBox IsChecked="{Binding IsAutoBackupDataBase}" />
+                    </GroupBox>
+                    <GroupBox Header="数据库备份时间：" IsEnabled="{Binding IsAutoBackupDataBase}" Style="{StaticResource FormItemHorizontal}">
+                        <ComboBox ItemsSource="{Binding Source={x:Static config:PopupConfigs.BackupTimeItems}}" SelectedItem="{Binding DataBaseBackupInterval, Mode=TwoWay}" HorizontalAlignment="Left" MinWidth="303"/>
+                    </GroupBox>
+                    <GroupBox Header="数据库备份路径：" Style="{StaticResource FormItemHorizontal}">
+                        <hc:ElementGroup Layout="Stack">
+                            <TextBox MinWidth="253" Text="{Binding DataBaseBackupPath}" />
+                            <Button Width="50" Command="{StaticResource SelectFolderCommand}" CommandParameter="DataBaseBackupPath" Content="..." FontSize="16" Height="40"/>
+                        </hc:ElementGroup>
+                    </GroupBox>
+                    <GroupBox Header="数据库手动备份：" Style="{StaticResource FormItemHorizontal}">
+                        <hc:UniformSpacingPanel HorizontalSpacing="10" Orientation="Horizontal">
+                            <Button HorizontalAlignment="Left" Command="{StaticResource BackupDatabaseCommand}" Content="备份数据库"  FontSize="16" Height="40"/>
+                            <hc:SimplePanel>
+                                <TextBlock d:Text="已备份" Style="{StaticResource TextBlockDefaultWarning}" Text="{Binding DataBaseBackupMsg}" />
+                            </hc:SimplePanel>
+                        </hc:UniformSpacingPanel>
+                    </GroupBox>
+                </hc:UniformSpacingPanel>
+            </Border>
+        </Grid>
+    </Viewbox>
+</UserControl>
