@@ -1,0 +1,245 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Camera\\SPM.Camera.csproj": {}
+  },
+  "projects": {
+    "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Camera\\SPM.Camera.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Camera\\SPM.Camera.csproj",
+        "projectName": "SPM.Camera",
+        "projectPath": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Camera\\SPM.Camera.csproj",
+        "packagesPath": "C:\\Users\\千手\\.nuget\\packages\\",
+        "outputPath": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Camera\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\workspance\\Dermatoscope_Software\\NuGet.Config",
+          "C:\\Users\\千手\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net472"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\workspance\\Dermatoscope_Software\\nuget": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net472": {
+            "targetAlias": "net472",
+            "projectReferences": {
+              "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Framework\\SPM.Framework.csproj": {
+                "projectPath": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Framework\\SPM.Framework.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net472": {
+          "targetAlias": "net472",
+          "dependencies": {
+            "FlashCap": {
+              "target": "Package",
+              "version": "[1.10.0, )"
+            },
+            "SkiaSharp": {
+              "target": "Package",
+              "version": "[2.88.8, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\workspance\\Dermatoscope_Software\\src\\SPM.DB\\SPM.DB.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.DB\\SPM.DB.csproj",
+        "projectName": "SPM.DB",
+        "projectPath": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.DB\\SPM.DB.csproj",
+        "packagesPath": "C:\\Users\\千手\\.nuget\\packages\\",
+        "outputPath": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.DB\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\workspance\\Dermatoscope_Software\\NuGet.Config",
+          "C:\\Users\\千手\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net472"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\workspance\\Dermatoscope_Software\\nuget": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net472": {
+            "targetAlias": "net472",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net472": {
+          "targetAlias": "net472",
+          "dependencies": {
+            "FreeSql": {
+              "target": "Package",
+              "version": "[3.2.802, )"
+            },
+            "FreeSql.Extensions.JsonMap": {
+              "target": "Package",
+              "version": "[3.2.802, )"
+            },
+            "FreeSql.Provider.MySql": {
+              "target": "Package",
+              "version": "[3.2.802, )"
+            },
+            "FreeSql.Provider.Sqlite": {
+              "target": "Package",
+              "version": "[3.2.802, )"
+            },
+            "FreeSql.Repository": {
+              "target": "Package",
+              "version": "[3.2.802, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Framework\\SPM.Framework.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Framework\\SPM.Framework.csproj",
+        "projectName": "SPM.Framework",
+        "projectPath": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Framework\\SPM.Framework.csproj",
+        "packagesPath": "C:\\Users\\千手\\.nuget\\packages\\",
+        "outputPath": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Framework\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\workspance\\Dermatoscope_Software\\NuGet.Config",
+          "C:\\Users\\千手\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net472"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\workspance\\Dermatoscope_Software\\nuget": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net472": {
+            "targetAlias": "net472",
+            "projectReferences": {
+              "C:\\workspance\\Dermatoscope_Software\\src\\SPM.DB\\SPM.DB.csproj": {
+                "projectPath": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.DB\\SPM.DB.csproj"
+              },
+              "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Resources\\SPM.Resources.csproj": {
+                "projectPath": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Resources\\SPM.Resources.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net472": {
+          "targetAlias": "net472",
+          "dependencies": {
+            "FolderBrowserEx": {
+              "target": "Package",
+              "version": "[1.0.1, )"
+            },
+            "MAX.Common": {
+              "target": "Package",
+              "version": "[1.1.14, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Resources\\SPM.Resources.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Resources\\SPM.Resources.csproj",
+        "projectName": "SPM.Resources",
+        "projectPath": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Resources\\SPM.Resources.csproj",
+        "packagesPath": "C:\\Users\\千手\\.nuget\\packages\\",
+        "outputPath": "C:\\workspance\\Dermatoscope_Software\\src\\SPM.Resources\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\workspance\\Dermatoscope_Software\\NuGet.Config",
+          "C:\\Users\\千手\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net472"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\workspance\\Dermatoscope_Software\\nuget": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net472": {
+            "targetAlias": "net472",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net472": {
+          "targetAlias": "net472",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

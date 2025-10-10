@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36221.1 d17.14
+VisualStudioVersion = 17.14.36221.1
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ColposcopeManager", "ColposcopeManager\ColposcopeManager.csproj", "{9E001453-4F88-4EF3-9660-A5D340A52602}"
 EndProject
@@ -12,6 +12,12 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ColposcopeManager.Resources", "ColposcopeManager.Resources\ColposcopeManager.Resources.csproj", "{621C5DF3-519F-48EA-ABB5-A953B6B232E7}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DBBaseLibrary", "DBBaseLibrary\DBBaseLibrary.csproj", "{D4AF2907-7393-4EFD-A56C-4BA6CE140ACA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ColposcopeManager.Camera", "ColposcopeManager.Camera\ColposcopeManager.Camera.csproj", "{97196E76-FB84-C530-9574-CDDC98237FF8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestCamera", "Test\TestCamera\TestCamera.csproj", "{598BB268-4FD4-416C-8700-70B2C2E8EABD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,9 +45,20 @@ Global
 		{D4AF2907-7393-4EFD-A56C-4BA6CE140ACA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D4AF2907-7393-4EFD-A56C-4BA6CE140ACA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D4AF2907-7393-4EFD-A56C-4BA6CE140ACA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{97196E76-FB84-C530-9574-CDDC98237FF8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{97196E76-FB84-C530-9574-CDDC98237FF8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{97196E76-FB84-C530-9574-CDDC98237FF8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{97196E76-FB84-C530-9574-CDDC98237FF8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{598BB268-4FD4-416C-8700-70B2C2E8EABD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{598BB268-4FD4-416C-8700-70B2C2E8EABD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{598BB268-4FD4-416C-8700-70B2C2E8EABD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{598BB268-4FD4-416C-8700-70B2C2E8EABD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{598BB268-4FD4-416C-8700-70B2C2E8EABD} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {50562143-0324-40A7-BB54-C371A9247F20}

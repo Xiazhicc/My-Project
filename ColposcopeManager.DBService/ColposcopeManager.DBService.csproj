@@ -10,4 +10,8 @@
     <ProjectReference Include="..\DBBaseLibrary\DBBaseLibrary.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="DBDals\Visit\" />
+  </ItemGroup>
+
 </Project>

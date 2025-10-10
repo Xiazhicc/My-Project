@@ -66,4 +66,38 @@ namespace ColposcopeManager.Core.Utils
 
         #endregion
     }
+
+
+    public class BindingProxy<T> : Freezable
+    {
+        protected override Freezable CreateInstanceCore()
+        {
+            return new BindingProxy<T>();
+        }
+
+        public T Data
+        {
+            get { return (T)GetValue(DataProperty); }
+            set { SetValue(DataProperty, value); }
+        }
+
+        public static readonly DependencyProperty DataProperty =
+            DependencyProperty.Register("Data", typeof(T), typeof(BindingProxy<T>), new UIPropertyMetadata(default(T), propertyChangedCallback));
+
+        private static void propertyChangedCallback(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+
+        }
+    }
+
+    public class BindingProxy : BindingProxy<object>
+    {
+
+
+    }
+
+
+    public class BindingProxyByBool : BindingProxy<bool>
+    {
+    }
 }

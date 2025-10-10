@@ -7,6 +7,7 @@ using ColposcopeManager.DBService.DBDals.Dictionarys;
 using ColposcopeManager.DBService.DBModels.Case;
 using ColposcopeManager.DBService.DBModels.Patients;
 using ColposcopeManager.ViewModels.PatientManage;
+using ColposcopeManager.ViewModels.Visits;
 using Prism.Commands;
 using Prism.Events;
 using Prism.Regions;
@@ -112,7 +113,11 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
         private void StartVisit()
         {
             //跳转页面 加载模块
-            _regionManager.RequestNavigate(NavigateViewConfig.MainContext, NavigateViewConfig.VisitIndexView);
+           // _regionManager.RequestNavigate(NavigateViewConfig.MainContext, NavigateViewConfig.VisitIndexView);
+            var patientModel = _caseService.GetPatient(CurrentCase.Value.PatientNumber);
+            _regionManager.RequestNavigate(NavigateViewConfig.MainContext, NavigateViewConfig.VisitIndexView,
+                    new NavigationParameters() {{ "parameter", new VisitIndexViewModel.Parameter(CurrentCase.Value) },
+           });
         }
         private void SelectedCase(CaseViewModel caseView)
         {
