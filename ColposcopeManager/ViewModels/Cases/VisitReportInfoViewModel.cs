@@ -162,7 +162,7 @@ namespace ColposcopeManager.ViewModels.Cases
             var VisitImgItems = _caseService.GetVisitImages(CaseModel.Value.VisitNumber);
             if (VisitImgItems != null && VisitImgItems.Count > 0)
             {
-                VisitImgItems.ForEach(c => { c.ImageUrl = UtilsCommon.BasePath + c.ImageUrl; });
+                VisitImgItems.ForEach(c => { c.ImageUrl = AppConfig.ImageSavePath + c.ImageUrl; });
             }
             if (CurrentVisitResult.Value != null)
             {

@@ -14,6 +14,7 @@ using ColposcopeManager.DBService.DBModels.Case;
 using ColposcopeManager.DBService.DBModels.Dictionarys;
 using ColposcopeManager.DBService.DBModels.Patients;
 using ColposcopeManager.Views.Cases;
+using HandyControl.Expression.Media;
 using Prism.Commands;
 using Prism.Events;
 using Prism.Regions;
@@ -150,6 +151,7 @@ namespace ColposcopeManager.ViewModels.Cases
         }
         public BindObject<string> RCIScore { get; } = "";
         public Dictionary<string, FrameworkElement> RegisteredControls { get; } = new Dictionary<string, FrameworkElement>();
+        public BindObject<bool> IsSave { get; } = false;
         #endregion
         #region 定义方法
         public DelegateCommand CloseCommand => new DelegateCommand(BackView);
@@ -159,6 +161,7 @@ namespace ColposcopeManager.ViewModels.Cases
         public ICommand SelectDrawToolCommand { get; }
         public DelegateCommand<FrameworkElement> RegisterControlCommand { get; }
         public DelegateCommand SaveControlCommand { get; }
+        public DelegateCommand PrintReportCommand { get; }
         #endregion
         private readonly ICaseService _caseService;
         private readonly IDictionaryService _dictionaryService;
@@ -173,6 +176,7 @@ namespace ColposcopeManager.ViewModels.Cases
             SelectVisitItemCommand = new DelegateCommand<VisitDictionaryViewModel>(SelectVisitItem);
             RegisterControlCommand = new DelegateCommand<FrameworkElement>(ExecuteRegisterControlCommand);
             SaveControlCommand = new DelegateCommand(ExecuteSaveControlCommand);
+            PrintReportCommand = new DelegateCommand(PrintReport);
             ToolBoxItems = new List<ToolBoxItem>
             {
                     new ToolBoxItem("P0", "","P0=息肉", typeof(TextDrawTool)),
@@ -198,7 +202,7 @@ namespace ColposcopeManager.ViewModels.Cases
             _journal = navigationContext.NavigationService.Journal;
             if (navigationContext.Parameters.TryGetValue("parameter", out Parameter parameter))
             {
-                CaseModel.Value = _caseService.GetCaseModel(CaseModel.Value.PatientNumber);
+                CaseModel.Value = _caseService.GetCaseModel(parameter._visitNumber);
                 InitData();
             }
             //进入页面时加载数据 
@@ -215,13 +219,13 @@ namespace ColposcopeManager.ViewModels.Cases
             VisitDictionaryList.Value = _dictionaryService.GetVisitDictionary();
             if (VisitDictionaryList.Value != null)
             {
-                TermDictionaryList.Value = InitDictionaryData(1);
-                OpinionDictionaryList.Value = InitDictionaryData(2);
+                TermDictionaryList.Value = InitDictionaryData("1");
+                OpinionDictionaryList.Value = InitDictionaryData("2");
             }
         }
-        private List<VisitDictionaryViewModel> InitDictionaryData(int parentId)
+        private List<VisitDictionaryViewModel> InitDictionaryData(string type)
         {
-            var list = VisitDictionaryList.Value.FindAll(c => c.ParentId == parentId);
+            var list = VisitDictionaryList.Value.FindAll(c => c.ParentId == 0 && c.Type == type);
             if (list != null && list.Count > 0)
             {
                 list.ForEach(c => c.Items = VisitDictionaryList.Value.FindAll(c1 => c1.ParentId == c.Id));
@@ -235,7 +239,7 @@ namespace ColposcopeManager.ViewModels.Cases
             VisitImgItems = _caseService.GetVisitImages(CaseModel.Value.VisitNumber);
             if (VisitImgItems != null && VisitImgItems.Count > 0)
             {
-                VisitImgItems.ForEach(c => { c.ImageUrl = UtilsCommon.BasePath + c.ImageUrl; });
+                VisitImgItems.ForEach(c => { c.ImageUrl = AppConfig.ImageSavePath + c.ImageUrl; });
             }
             CurrentVisitResult.Value = new VisitResultModel();
             CurrentReportType = "四幅";
@@ -307,7 +311,7 @@ namespace ColposcopeManager.ViewModels.Cases
                     RegisteredControls[$"{CaseModel.Value.VisitNumber}_RCI1"] = ReportView.VisitReportIndex.VisitReport3.DrawView1;
                     RegisteredControls[$"{CaseModel.Value.VisitNumber}_RCI2"] = ReportView.VisitReportIndex.VisitReport3.DrawView2;
                 }
-                var paths = UtilsCommon.SaveMultipleControlsToImages(RegisteredControls, AppConfig.ImageSavePath + $"{DateTime.Now.ToString("yyyyMMdd")}/");
+                var paths = UtilsCommon.SaveMultipleControlsToImages(RegisteredControls, AppConfig.ImageSavePath + $"{DateTime.Now.ToString("yyyyMM")}/");
                 if (paths != null && paths.Count > 0)
                 {
                     CurrentVisitResult.Value.RCI_ImageUrl = string.Join(";", paths).Replace(AppConfig.ImageSavePath, "");
@@ -317,6 +321,7 @@ namespace ColposcopeManager.ViewModels.Cases
             CurrentVisitResult.Value.ImageIds = string.Join(",", SelectVisitImg.Select(c => c.Id));
             if (_caseService.AddVisitResult(CurrentVisitResult.Value) != null)
             {
+                IsSave.Value = true;
                 Core.Dialogs.Dialog.Info("保存成功", $"{CurrentVisitResult.Value.VisitNumber}检查报告数据添加成功");
             }
         }
@@ -360,7 +365,7 @@ namespace ColposcopeManager.ViewModels.Cases
                     if (model.Type == "1")
                         ObserveAnalysis.Value = ObserveAnalysis.Value.Replace($",{model.DictionaryName}", "").Replace($"{model.DictionaryName},", "").Replace($"{model.DictionaryName}", "");
                     else
-                        Recommend.Value = ObserveAnalysis.Value.Replace($",{model.DictionaryName}", "").Replace($"{model.DictionaryName},", "").Replace($"{model.DictionaryName}", "");
+                        Recommend.Value = Recommend.Value.Replace($",{model.DictionaryName}", "").Replace($"{model.DictionaryName},", "").Replace($"{model.DictionaryName}", "");
                 }
             }
         }
@@ -425,6 +430,7 @@ namespace ColposcopeManager.ViewModels.Cases
         }
         private void PrintReport()
         {
+            AppConfig.Print_Diagnose_Template = PopupConfigs.Print_Diagnose_Templates[PopupConfigs.ReportTypes.FindIndex(c => c == CurrentVisitResult.Value.ReportType)];
             var printDiagnose = Utils.PrinterUtils.VisitResultToPrinterModel(CurrentVisitResult.Value, CaseModel.Value, SelectVisitImg);
             try
             {

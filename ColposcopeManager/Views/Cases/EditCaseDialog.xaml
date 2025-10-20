@@ -134,7 +134,7 @@
                         <TextBlock Style="{StaticResource TextBlock_Style}" Text="末次月经:"/>
                         <DatePicker Style="{StaticResource CaseCustomDatePickerStyle}" SelectedDate="{Binding LmpDate,StringFormat='yyyy/MM/dd',Mode=TwoWay}"/>
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0 25 0 0" HorizontalAlignment="Right">
+                    <StackPanel Orientation="Horizontal" Margin="0 25 0 0" HorizontalAlignment="Right" Visibility="Collapsed">
                         <TextBlock Style="{StaticResource TextBlock_Style}" Text="HCG:"/>
                         <ctrl:SearchableComboBox ItemsSource="{Binding Source={x:Static config:PopupConfigs.HCGTypes}}" SelectedItem="{Binding CaseModel.Value.HCG, Mode=TwoWay}"
                               Style="{StaticResource CaseComboBoxStyle}"/>

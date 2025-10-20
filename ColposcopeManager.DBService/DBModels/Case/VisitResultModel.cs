@@ -102,11 +102,6 @@ namespace ColposcopeManager.DBService.DBModels.Case
         [Column("ObserveAnalysis")]
         public string ObserveAnalysis { get; set; }
         /// <summary>
-        /// 图片诊断
-        /// </summary>
-        [Column("ImageDiagnosis")]
-        public string ImageDiagnosis { get; set; }
-        /// <summary>
         /// 建议
         /// </summary>
         [Column("Recommend")]

@@ -52,11 +52,6 @@ namespace ColposcopeManager.DBService.DBModels.Case
         [Column("LastMenstrualPeriod")]
         public string LastMenstrualPeriod { get; set; }
         /// <summary>
-        /// HCG
-        /// </summary>
-        [Column("HCG")]
-        public string HCG { get; set; }
-        /// <summary>
         /// 婚姻状况
         /// </summary>
         [Column("MaritalStatus")]
@@ -101,11 +96,6 @@ namespace ColposcopeManager.DBService.DBModels.Case
         /// </summary>
         [Column("CreationTime")]
         public string CreationTime { get; set; }
-        /// <summary>
-        /// 拟诊
-        /// </summary>
-        [Column("Diagnosis")]
-        public string Diagnosis { get; set; }
         /// <summary>
         /// 备注
         /// </summary>

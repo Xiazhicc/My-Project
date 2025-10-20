@@ -11,5 +11,9 @@ namespace ColposcopeManager.DBService.DBModels.Case
         public string InspectionBodyPart { get; set; }
         public string PatientName { get; set; }
         public string DoctorName { get; set; }
+        /// <summary>
+        /// 检测结果
+        /// </summary>
+        public string Diagnosis {  get; set; }
     }
 }

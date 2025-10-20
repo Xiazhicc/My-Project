@@ -23,7 +23,7 @@ namespace ColposcopeManager.DBService.DBModels.Dictionarys
         [Column("TypeName")]
         public string TypeName { get; set; }
         /// <summary>
-        /// 字典类别
+        /// 字典类别 1-术语；2-意见
         /// </summary>
         [Column("Type")]
         public string Type { get; set; }
@@ -60,6 +60,7 @@ namespace ColposcopeManager.DBService.DBModels.Dictionarys
 
     public class VisitDictionaryViewModel : VisitDictionaryModel
     {
+        public string ParentDictionaryName { get; set; }
         private bool _isSelected;
         public bool IsSelected
         {

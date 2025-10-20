@@ -26,7 +26,7 @@ namespace ColposcopeManager.Core.Dialogs
         {
             NLogger.Instance.Error(message2);
             if (isShow)
-                new AlertDialog("info", message).ShowDialog();
+                new AlertDialog("error", message).ShowDialog();
             //Application.Current.Dispatcher.Invoke(() =>
             //{
             //    new AlertDialog("info", message).ShowDialog();

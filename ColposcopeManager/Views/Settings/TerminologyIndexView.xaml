@@ -138,7 +138,7 @@
                         <DockPanel LastChildFill="False">
                             <ctrl:ColorButton Content="+添加" Style="{StaticResource MenuItem_Style}" Command="{StaticResource AddCommand}" DockPanel.Dock="Left"/>
                             <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
-                                <ctrl:SearchableComboBox Tag="类型：" Style="{StaticResource CaseComboBoxStyle}" ItemsSource="{Binding TypeItems.Value}" DisplayMemberPath="Name"
+                                <ctrl:SearchableComboBox Tag="类型：" Style="{StaticResource CaseComboBoxStyle}" ItemsSource="{Binding TypeItems.Value}" DisplayMemberPath="DictionaryName"
                                                          SelectedItem="{Binding CurrentType.Value,Mode=TwoWay}"/>
                                 <ctrl:ColorButton Content="搜索" Style="{StaticResource SearchBtn_Style}" Command="{StaticResource SearchCommand}"/>
                             </StackPanel>
@@ -162,8 +162,8 @@
                               CanUserResizeColumns="False" CanUserResizeRows="False" SelectionMode="Single" CanUserReorderColumns="False" AlternationCount="2" RowHeaderWidth="0" 
                               CanUserAddRows="False" Background= "#fefefe" Grid.Row="1" d:ItemsSource="{d:SampleData ItemCount=19}">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="术语名称" Binding="{Binding Name}" Width="2*"/>
-                            <DataGridTextColumn Header="类型" Binding="{Binding TypeName}" Width="*"/>
+                            <DataGridTextColumn Header="术语名称" Binding="{Binding DictionaryName}" Width="2*"/>
+                            <DataGridTextColumn Header="类型" Binding="{Binding ParentDictionaryName}" Width="*"/>
                             <DataGridTextColumn Header="创建者" Binding="{Binding DoctorName}" Width="*"/>
                             <DataGridTextColumn Header="添加时间" Binding="{Binding CreationTime}" Width="*"/>
                             <DataGridTemplateColumn Header="操作"  Width="2*">

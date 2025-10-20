@@ -57,9 +57,10 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
         private readonly IPatientService _patientService;
         private readonly IDictionaryService _dictionaryService;
         private readonly IRegionManager _regionManager;
-        public FollowUpCaseViewModel(IRegionManager _regionManager, IDictionaryService dictionaryService, IUserSessionService userSession, IPatientService patientService, ICaseService caseService, IDialogService dialogService, IEventAggregator eventAggregator)
+        public FollowUpCaseViewModel(IRegionManager regionManager, IDictionaryService dictionaryService, IUserSessionService userSession, IPatientService patientService, ICaseService caseService, IDialogService dialogService, IEventAggregator eventAggregator)
             : base(eventAggregator, userSession)
         {
+            _regionManager = regionManager;
             _dialogService = dialogService;
             _caseService = caseService;
             _patientService = patientService;
@@ -135,7 +136,6 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
         /// </summary>
         private void StartVisit()
         {
-
             _regionManager.RequestNavigate(NavigateViewConfig.MainContext, NavigateViewConfig.VisitIndexView,
                     new NavigationParameters() {{ "parameter", new VisitIndexViewModel.Parameter(CurrentCase.Value) },
            });

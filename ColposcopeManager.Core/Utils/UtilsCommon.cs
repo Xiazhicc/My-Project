@@ -263,13 +263,11 @@ namespace ColposcopeManager.Core.Utils
         {
             if (element == null || element.ActualWidth == 0 || element.ActualHeight == 0)
                 return null;
-
             try
             {
                 // 确保控件已经完成布局和渲染
                 element.UpdateLayout();
                 element.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Render);
-
                 // 计算缩放后的尺寸
                 int renderWidth = (int)(element.ActualWidth * scale);
                 int renderHeight = (int)(element.ActualHeight * scale);
@@ -310,7 +308,7 @@ namespace ColposcopeManager.Core.Utils
         {
             try
             {
-                if (element == null || string.IsNullOrEmpty(filePath) || !element.IsVisible||!element.IsLoaded)
+                if (element == null || string.IsNullOrEmpty(filePath) || !element.IsVisible || !element.IsLoaded)
                     return false;
                 element.UpdateLayout();
                 // 强制更新布局
@@ -321,8 +319,8 @@ namespace ColposcopeManager.Core.Utils
                 // 获取实际尺寸（包括Margin和Padding）
                 // 添加边距确保完整捕获
                 int margin = 1;
-                int renderWidth = (int)actualWidth + margin * 2;
-                int renderHeight = (int)actualHeight + margin * 2;
+                int renderWidth = (int)actualWidth + margin;
+                int renderHeight = (int)actualHeight + margin;
                 int dpi = 96;
                 RenderTargetBitmap rtb = new RenderTargetBitmap((int)renderWidth, (int)renderHeight, dpi, dpi, PixelFormats.Pbgra32);
                 Rect rect;
@@ -374,7 +372,7 @@ namespace ColposcopeManager.Core.Utils
             {
                 try
                 {
-                    string fileName = $"{control.Key}_{DateTime.Now:yyyyMMdd_HHmmss}.png";
+                    string fileName = $"{control.Key}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
                     string filePath = Path.Combine(directoryPath, fileName);
 
                     if (SaveControlToImage(control.Value, filePath, encoder))

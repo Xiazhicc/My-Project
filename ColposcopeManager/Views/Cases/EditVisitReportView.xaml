@@ -21,6 +21,7 @@
         <fk:CommandProxy x:Key="SelectVisitItemCommand" Command="{Binding SelectVisitItemCommand}"/>
         <fk:CommandProxy x:Key="ShowVisitImgListCommand" Command="{Binding ShowVisitImgListCommand}"/>
         <fk:CommandProxy x:Key="SaveControlCommand" Command="{Binding SaveControlCommand}"/>
+        <fk:CommandProxy x:Key="PrintReportCommand" Command="{Binding PrintReportCommand}"/>
         <Style x:Key="HCTextBox" TargetType="{x:Type hc:TextBox}" BasedOn="{StaticResource TextBoxExtend}">
             <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
             <Setter Property="hc:TitleElement.TitleWidth" Value="60"/>
@@ -172,12 +173,12 @@
                         <GroupBox Header="诊断意见" Style="{StaticResource FormItemHorizontal}" hc:TitleElement.TitleWidth="60">
                             <Border Padding="5" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Background="#fefefe">
                                 <hc:UniformSpacingPanel Orientation="Vertical">
-                                    <ComboBox Margin="0 0 0 5" ItemsSource="{Binding OpinionDictionaryList.Value}" SelectedItem="{Binding CurrentOpinionModel.Value, Mode=TwoWay}"/>
+                                    <ComboBox Margin="0 0 0 5" ItemsSource="{Binding OpinionDictionaryList.Value}" DisplayMemberPath="DictionaryName" SelectedItem="{Binding CurrentOpinionModel.Value, Mode=TwoWay}"/>
                                     <hc:ScrollViewer VerticalScrollBarVisibility="Auto" Height="200">
                                         <ItemsControl d:ItemsSource="{d:SampleData ItemCount=20}" ItemsSource="{Binding CurrentOpinionModel.Value.Items}">
                                             <ItemsControl.ItemsPanel>
                                                 <ItemsPanelTemplate>
-                                                    <UniformGrid />
+                                                    <WrapPanel Orientation="Horizontal"/>
                                                 </ItemsPanelTemplate>
                                             </ItemsControl.ItemsPanel>
                                             <ItemsControl.ItemTemplate>
@@ -196,7 +197,7 @@
             <GroupBox Grid.Column="2" Header="操作" Style="{StaticResource DefaultGroupBox}" Margin="5 0">
                 <hc:UniformSpacingPanel Orientation="Vertical" Spacing="10">
                     <Button Content="保存" Command="{StaticResource SaveControlCommand}"/>
-                    <Button Content="打印"/>
+                    <Button Content="打印" Command="{StaticResource PrintReportCommand}" IsEnabled="{Binding IsSave.Value}"/>
                     <Button Content="返回" Command="{StaticResource CloseCommand}"/>
                 </hc:UniformSpacingPanel>
             </GroupBox>

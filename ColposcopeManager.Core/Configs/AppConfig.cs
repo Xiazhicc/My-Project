@@ -109,11 +109,7 @@ namespace ColposcopeManager.Core.Configs
         /// <summary>
         /// 保存图片到本地路径
         /// </summary>
-        public static string ImageSavePath { get; set; } = "C:\\Test";
-        /// <summary>
-        /// 图片备份路径
-        /// </summary>
-        public static string ImageBackupPath { get; set; }
+        public static string ImageSavePath { get; set; }
         /// <summary>
         /// 是否保存原始图片
         /// </summary>
@@ -149,8 +145,7 @@ namespace ColposcopeManager.Core.Configs
         /// <summary>
         /// 打印 诊断模板
         /// </summary>
-        public static string Print_Diagnose_Template { get; set; } = Path.Combine(UtilsCommon.BasePath, "Resources/PrintTemplates", "Diagnose.frx");
-        public static string Print_DiagnoseHair_Template { get; set; } = Path.Combine(UtilsCommon.BasePath, "Resources/PrintTemplates", "DiagnoseHair.frx");
+        public static string Print_Diagnose_Template { get; set; }
         /// <summary>
         /// 是否显示打印预览
         /// </summary>
@@ -170,7 +165,7 @@ namespace ColposcopeManager.Core.Configs
         /// <summary>
         /// 分辨率
         /// </summary>
-        public static string Camera_Resolution { get; set; }= "1920x1080";
+        public static string Camera_Resolution { get; set; } = "1920x1080";
         /// <summary>
         /// 自动曝光
         /// </summary>

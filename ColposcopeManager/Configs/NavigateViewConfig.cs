@@ -81,6 +81,10 @@ namespace ColposcopeManager.Configs
         /// </summary>
         public const string VisitIndexView = "VisitIndexView";
         /// <summary>
+        /// 检查观察视图
+        /// </summary>
+        public const string EditVisitImageDialogView = "EditVisitImageDialog";
+        /// <summary>
         /// 病例管理-列表视图
         /// </summary>
         public const string CaseListView = "CaseListView";
@@ -121,5 +125,9 @@ namespace ColposcopeManager.Configs
         /// 系统设置视图
         /// </summary>
         public const string SystemSettngView = "SystemSettngView";
+        /// <summary>
+        /// 系统设置视图
+        /// </summary>
+        public const string ModifyPasswordView = "ModifyPasswordView";
     }
 }

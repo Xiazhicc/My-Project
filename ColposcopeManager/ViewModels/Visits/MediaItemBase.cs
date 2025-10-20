@@ -27,11 +27,17 @@ namespace ColposcopeManager.ViewModels.Visits
             get => _Name;
             set => SetProperty(ref _Name, value);
         }
+        private bool isSave = false;
+        public bool IsSave
+        {
+            get => isSave;
+            set => SetProperty(ref isSave, value);
+        }
         public string FilePath { get; set; }
         public abstract MediaType MediaType { get; }
         public abstract BitmapSource PreviewImage { get; }
 
-        public PathologyImageVM PathologyImage { get; protected set; }
+        public PathologyImageVM PathologyImage { get; set; }
 
 
         protected MediaItemBase()
@@ -41,7 +47,7 @@ namespace ColposcopeManager.ViewModels.Visits
         protected MediaItemBase(Guid id)
         {
             Id = id;
-        } 
+        }
         protected string GetOriginalImagePath(string filePath)
         {
             return MediaHelper.GetOriginalImagePath(filePath);

@@ -5,21 +5,19 @@ using ColposcopeManager.Camera.Enums;
 using ColposcopeManager.Camera.Models;
 using ColposcopeManager.Camera.Services;
 using ColposcopeManager.Camera.Util;
+using ColposcopeManager.Configs;
 using ColposcopeManager.Core.Configs;
 using ColposcopeManager.Core.Logger;
 using ColposcopeManager.Core.Model;
 using ColposcopeManager.Core.Services;
 using ColposcopeManager.Core.ViewModels;
 using ColposcopeManager.DBService.DBDals.Case;
-
 using ColposcopeManager.DBService.DBModels.Case;
 using ColposcopeManager.DBService.DBModels.Patients;
 using ColposcopeManager.Event;
 using ColposcopeManager.Events;
+using ColposcopeManager.ViewModels.Cases;
 using DirectShowLib;
-using MAX.Core.DependencyInjection;
-using MAX.Core.Logger;
-using Org.BouncyCastle.Tls;
 using Prism.Commands;
 using Prism.Events;
 using Prism.Regions;
@@ -34,7 +32,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
-using System.Windows.Media.Media3D;
 using MessageBox = HandyControl.Controls.MessageBox;
 
 namespace ColposcopeManager.ViewModels.Visits
@@ -43,81 +40,9 @@ namespace ColposcopeManager.ViewModels.Visits
     {
         #region 定义属性
         public BindObject<CaseViewModel> CaseViewModel { get; set; } = new BindObject<CaseViewModel>();
-        #endregion
-        #region 定义方法
-        public DelegateCommand CloseCommand => new DelegateCommand(BackView);
-        public ICommand CloseAndSaveCommand => new AsyncDelegateCommand(CloseAndSave);
-        #endregion
+        public BindObject<PatientModel> CurrentPatient { get; } = new PatientModel();
         private IRegionNavigationJournal _journal;
         private IVisitImagesService _visitImagesService;
-      
-       
-        private void BackView()
-        {
-            _journal.GoBack();
-        }
-        public override void OnNavigatedTo(NavigationContext navigationContext)
-        {
-            base.OnNavigatedTo(navigationContext);
-            _journal = navigationContext.NavigationService.Journal;
-            if (navigationContext.Parameters.TryGetValue("parameter", out Parameter parameter))
-            {
-                CaseViewModel.Value = parameter.CaseViewModel;
-            }
-            TakePhotoEventHandler += LiveVideoViewModel_TakePhotoEventHandler;
-            VideoRecordEventHandler += LiveVideoViewModel_VideoRecordEventHandler;
-        }
-        private void LiveVideoViewModel_VideoRecordEventHandler(object sender, string e)
-        {
-
-            if (Images.Count >= 20)
-            {
-                MessageBox.Show($"导入视频和图片数量不能大于20个", "提示", icon: MessageBoxImage.Error);
-                return;
-            }
-            Images.Add(new VideoItem(e));
-        }
-        public class Parameter
-        {
-            public CaseViewModel CaseViewModel { set; get; } 
-
-            public Parameter(CaseViewModel CaseViewModel)
-            {
-                this.CaseViewModel = CaseViewModel;
-            }
-        }
-
-
-
-        private async Task CloseAndSave()
-        {
-            try
-            {
-                foreach (MediaItemBase item in Images)
-                {
-                    VisitImagesModel visitImagesModel = new VisitImagesModel();
-                    visitImagesModel.VisitNumber = CaseViewModel.Value.VisitNumber;
-                    visitImagesModel.ImageUrl =  await item.Save(CaseViewModel.Value.VisitNumber);
-                    visitImagesModel.Name = item.PathologyImage.ToString();
-                    visitImagesModel.FileType = item.MediaType.ToString();
-                    visitImagesModel.CreationTime = DateTime.Now.ToString();
-                    visitImagesModel.CreatorId = _userSession.CurrentUser.UserName;
-
-
-                    _visitImagesService.AddVisitImages(visitImagesModel);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"写入文件发生错误\n{ex.Message}", "错误", icon: MessageBoxImage.Error);
-                return;
-            }
-
-
-            _journal.GoBack();
-        }
-
-
         #region 串口摄像头相关
         private static SerialPortUtil serialPortUtil = new SerialPortUtil(AppConfig.PortName, AppConfig.BaudRate);
         IAMCameraControl cameraControl;
@@ -166,38 +91,128 @@ namespace ColposcopeManager.ViewModels.Visits
         public BindObject<bool> IsInCameraMode { get; } = false;
 
         public BindObject<bool> HasCamera { get; } = false;
+        #endregion
+        #region 定义方法
+        public DelegateCommand CloseCommand => new DelegateCommand(BackView);
+        public ICommand CloseAndSaveCommand => new AsyncDelegateCommand(CloseAndSave);
+        #endregion
 
-        private IEventAggregator _eventAggregator ;
-        private IDialogService _dialogService => LazyServiceProvider.Instance.LazyGetService<IDialogService>();
+        private readonly IRegionManager _regionManager;
+        private readonly ICaseService _caseService;
+        private readonly IDialogService _dialogService;
 
-       // private CameraService _cameraService => LazyServiceProvider.Instance.LazyGetService<CameraService>();
-        private CameraService _cameraService = new CameraService();
-        public VisitIndexViewModel(IVisitImagesService visitImagesService, IEventAggregator eventAggregator, IUserSessionService userSession) : base(eventAggregator, userSession)
+        public VisitIndexViewModel(IDialogService dialogService, IRegionManager regionManager, IVisitImagesService visitImagesService, ICaseService caseService, IEventAggregator eventAggregator, IUserSessionService userSession) :
+            base(eventAggregator, userSession)
         {
-            _eventAggregator = eventAggregator;
+            _dialogService = dialogService;
+            _caseService = caseService;
+            _regionManager = regionManager;
             _visitImagesService = visitImagesService;
-
             try
             {
-
                 ReloadCamera();
                 _eventAggregator.GetEvent<PedalSwitchEvent>().Subscribe(PedalSwitchTakePhoto);
-                _eventAggregator.GetEvent<AppCloseEvent>().Subscribe(AppClose);
-
                 HasCamera.Value = _cameraService.GetCameraCount() != 0;
             }
             catch (DllNotFoundException ex)
             {
-                MessageBox.Error($"缺少相关库文件，{ex.Message}。", "错误");
+                Core.Dialogs.Dialog.Error($"缺少相关库文件，{ex.Message}。");
             }
             catch (Exception ex)
             {
-                MessageBox.Error(ex.Message, "错误");
+                Core.Dialogs.Dialog.Error(ex.Message);
             }
             Cameras = new ObservableCollection<CameraInfo>();
             GetCameraDevices();
             LEDLevel.Value = AppConfig.Carmera_LEDLevel;
         }
+        private void BackView()
+        {
+            _journal.GoBack();
+        }
+        public override void OnNavigatedTo(NavigationContext navigationContext)
+        {
+            base.OnNavigatedTo(navigationContext);
+            _journal = navigationContext.NavigationService.Journal;
+            if (navigationContext.Parameters.TryGetValue("parameter", out Parameter parameter))
+            {
+                Images.Clear();
+                CaseViewModel.Value = parameter.CaseViewModel;
+                CurrentPatient.Value = _caseService.GetPatient(parameter.CaseViewModel.PatientNumber);
+                var VisitImgItems = _caseService.GetVisitImages(CaseViewModel.Value.VisitNumber);
+                if (VisitImgItems != null && VisitImgItems.Count > 0)
+                {
+                    foreach (var item in VisitImgItems)
+                    {
+                        ImageItem item1 = new ImageItem(item.ImageUrl);
+                        Images.Add(item1);
+                    }
+                }
+            }
+            TakePhotoEventHandler += LiveVideoViewModel_TakePhotoEventHandler;
+            VideoRecordEventHandler += LiveVideoViewModel_VideoRecordEventHandler;
+        }
+        private void LiveVideoViewModel_VideoRecordEventHandler(object sender, string e)
+        {
+
+            if (Images.Count >= 20)
+            {
+                MessageBox.Show($"导入视频和图片数量不能大于20个", "提示", icon: MessageBoxImage.Error);
+                return;
+            }
+            Images.Add(new VideoItem(e));
+        }
+        public class Parameter
+        {
+            public CaseViewModel CaseViewModel { set; get; }
+
+            public Parameter(CaseViewModel CaseViewModel)
+            {
+                this.CaseViewModel = CaseViewModel;
+            }
+        }
+
+        private async Task CloseAndSave()
+        {
+            try
+            {
+                foreach (MediaItemBase item in Images)
+                {
+                    if (!item.IsSave)
+                    {
+                        string imgUrl = await item.Save(AppConfig.ImageSavePath);
+                        VisitImagesModel visitImagesModel = new VisitImagesModel();
+                        visitImagesModel.VisitNumber = CaseViewModel.Value.VisitNumber;
+                        visitImagesModel.ImageUrl = imgUrl.Replace(AppConfig.ImageSavePath, "");
+                        //visitImagesModel.Name = item.PathologyImage.ToString();
+                        visitImagesModel.FileType = item.MediaType.ToString();
+                        _visitImagesService.AddVisitImages(visitImagesModel);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Core.Dialogs.Dialog.Error($"写入文件发生错误\n{ex.Message}", "错误", true);
+                return;
+            }
+            _journal.GoBack();
+            //跳转页面 加载模块
+            var visitResult = _caseService.GetVisitResult(CaseViewModel.Value.VisitNumber);
+            if (visitResult != null)
+            {
+                var parameter = new VisitReportInfoViewModel.Parameter(CaseViewModel.Value, visitResult);
+                _regionManager.RequestNavigate(NavigateViewConfig.MainContext, NavigateViewConfig.VisitReportInfoView, new NavigationParameters() { { "parameter", parameter } });
+            }
+            else
+            {
+                var parameter = new EditVisitReportViewModel.Parameter(CaseViewModel.Value.VisitNumber);
+                _regionManager.RequestNavigate(NavigateViewConfig.MainContext, NavigateViewConfig.EditVisitReportView, new NavigationParameters() { { "parameter", parameter } });
+            }
+        }
+
+        //private IDialogService _dialogService => LazyServiceProvider.Instance.LazyGetService<IDialogService>();
+        // private CameraService _cameraService => LazyServiceProvider.Instance.LazyGetService<CameraService>();
+        private CameraService _cameraService = new CameraService();
         //internal Border LiveVideoBorder { get; set; }
         #region 大体镜调节
         private void CameraInit(string cameraName, string cameraId)
@@ -370,7 +385,8 @@ namespace ColposcopeManager.ViewModels.Visits
         }
         private void DeleteFocus()
         {
-            System.Windows.Application.Current.Dispatcher.Invoke(new Action(() => {
+            System.Windows.Application.Current.Dispatcher.Invoke(new Action(() =>
+            {
                 currentFocus -= 10;
                 currentFocus = Math.Max(minFocus, Math.Min(maxFocus, currentFocus));
                 cameraControl.Set(CameraControlProperty.Focus, currentFocus, CameraControlFlags.Manual);
@@ -378,7 +394,8 @@ namespace ColposcopeManager.ViewModels.Visits
         }
         private void AddFocus()
         {
-            System.Windows.Application.Current.Dispatcher.Invoke(new Action(() => {
+            System.Windows.Application.Current.Dispatcher.Invoke(new Action(() =>
+            {
                 currentFocus += 10;
                 currentFocus = Math.Max(minFocus, Math.Min(maxFocus, currentFocus));
                 cameraControl.Set(CameraControlProperty.Focus, currentFocus, CameraControlFlags.Manual);
@@ -386,7 +403,8 @@ namespace ColposcopeManager.ViewModels.Visits
         }
         private void ZoomOut()
         {
-            System.Windows.Application.Current.Dispatcher.Invoke(new Action(() => {
+            System.Windows.Application.Current.Dispatcher.Invoke(new Action(() =>
+            {
                 currentZoom -= 10;
                 currentZoom = Math.Max(minZoom, Math.Min(maxZoom, currentZoom));
                 cameraControl.Set(CameraControlProperty.Zoom, currentZoom, CameraControlFlags.Manual);
@@ -394,7 +412,8 @@ namespace ColposcopeManager.ViewModels.Visits
         }
         private void ZoomIn()
         {
-            System.Windows.Application.Current.Dispatcher.Invoke(new Action(() => {
+            System.Windows.Application.Current.Dispatcher.Invoke(new Action(() =>
+            {
                 currentZoom += 10;
                 currentZoom = Math.Max(minZoom, Math.Min(maxZoom, currentZoom));
                 cameraControl.Set(CameraControlProperty.Zoom, currentZoom, CameraControlFlags.Manual);
@@ -447,7 +466,7 @@ namespace ColposcopeManager.ViewModels.Visits
 
         private ICameraProvider SelectedCameraProvider;
         public BindObject<int> LEDLevel { get; } = 0;
-     
+
 
         public ICommand EditLEDLevelCommand => new AsyncDelegateCommand(EditLEDLevel);
 
@@ -469,10 +488,6 @@ namespace ColposcopeManager.ViewModels.Visits
             _dinoLiteCamera.DeviceLostEvent += CameraService_DeviceLost;
 
         }
-        private async void AppClose()
-        {
-         
-        }
 
         private async void PedalSwitchTakePhoto()
         {
@@ -491,12 +506,10 @@ namespace ColposcopeManager.ViewModels.Visits
                 if (camera.DeviceId.Contains("pid_2cd1"))
                 {
                     Cameras.Add(camera);
-                     SwitchDinoCamera(camera.DeviceId);
+                    SwitchDinoCamera(camera.DeviceId);
                 }
             }
         }
-
-
 
         private void CameraService_DeviceLost(object esender, EventArgs e)
         {
@@ -547,7 +560,7 @@ namespace ColposcopeManager.ViewModels.Visits
             var videoResolution = _cameraService.GetCameraResolutions(cameraInfo).Where(v => v.Width <= AppConfig.ListCamerasWidth).OrderByDescending(v => v.Width).FirstOrDefault();
             NLogger.Instance.Debug($"videoResolution:{videoResolution.Width.ToString()}");
             //拼接开启参数
-            if ( videoResolution.Width!=0)
+            if (videoResolution.Width != 0)
             {
                 _dinoLiteCameraSettingForId.Resolution = videoResolution;
             }
@@ -566,7 +579,7 @@ namespace ColposcopeManager.ViewModels.Visits
                 return false;
             }
             bool ret = false;
-        
+
             ret = await _dinoLiteCamera.OpenWideAngleCameraForId(_dinoLiteCameraSettingForId);
             CameraInit(null, _dinoLiteCameraSettingForId.DeviceId);
 
@@ -775,7 +788,6 @@ namespace ColposcopeManager.ViewModels.Visits
         public ObservableCollection<MediaItemBase> Images { get; } = new ObservableCollection<MediaItemBase>();
         private void LiveVideoViewModel_TakePhotoEventHandler(object sender, ImageItem e)
         {
-
             if (Images.Count >= 20)
             {
                 MessageBox.Show($"导入视频和图片数量不能大于20个", "提示", icon: MessageBoxImage.Error);
@@ -790,7 +802,6 @@ namespace ColposcopeManager.ViewModels.Visits
             }
         }
         public ICommand RemoveImageCommand => new DelegateCommand<MediaItemBase>(RemoveImage);
-
         private void RemoveImage(MediaItemBase item)
         {
             if (MessageBox.Ask("是否要删除图片?", "警告") == MessageBoxResult.OK)
@@ -800,5 +811,25 @@ namespace ColposcopeManager.ViewModels.Visits
             }
         }
 
+        public ICommand EditImageCommand => new DelegateCommand<MediaItemBase>(EditImage);
+        private void EditImage(MediaItemBase item)
+        {
+            //BitmapSource bitmapSource = UtilsCommon.ToBitmapImage(AppConfig.ImageSavePath + "20250926/5de565a0-1cca-44b0-94a6-47f5655325d9.png");
+            BitmapSource bitmapSource = item.PreviewImage;
+            var parameter = new EditVisitImageDialogViewModel.Parameter(bitmapSource);
+            _dialogService.ShowDialog(NavigateViewConfig.EditVisitImageDialogView, new DialogParameters() { { "parameter", parameter } }, result =>
+            {
+                if (result.Result == ButtonResult.OK)
+                {
+                    if (result.Parameters.TryGetValue("parameter", out BitmapSource bitmap))
+                    {
+                        Images.Remove(item);
+                        ImageItem item1 = new ImageItem(bitmap, _videoResolution, 100);
+                        Images.Add(item1);
+                        //进入页面时加载数据 
+                    }
+                }
+            }, NavigateViewConfig.DialogViewModelBase);
+        }
     }
 }

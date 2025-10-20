@@ -41,15 +41,6 @@ namespace ColposcopeManager.ViewModels.Settings
             get => _ImageSavePath;
             set => SetProperty(ref _ImageSavePath, value, UpdateAppConfig);
         }
-        private string _ImageBackupPath;
-        /// <summary>
-        /// 保存图片到本地路径
-        /// </summary>
-        public string ImageBackupPath
-        {
-            get => _ImageBackupPath;
-            set => SetProperty(ref _ImageBackupPath, value, UpdateAppConfig);
-        }
         private bool _IsSaveOriginalImage;
         /// <summary>
         /// 是否保存原始图片
@@ -120,20 +111,19 @@ namespace ColposcopeManager.ViewModels.Settings
         }
         private void InitConfig()
         {
-            UtilsCommon.CreateDir(AppConfig.ImageBackupPath);
             UtilsCommon.CreateDir(AppConfig.DataBaseBackupPath);
             _HospitalName = AppConfig.HospitalName;
-            _ImageBackupPath = AppConfig.ImageBackupPath;
+            _ImageSavePath = AppConfig.ImageSavePath;
             _IsAutoClearTempFiles = AppConfig.IsAutoClearTempFiles;
             _IsSaveOriginalImage = AppConfig.IsSaveOriginalImage;
             _IsAutoBackupDataBase = AppConfig.IsAutoBackupDataBase;
             _DataBaseBackupPath = AppConfig.DataBaseBackupPath;
-            _DataBaseBackupInterval = AppConfig.DataBaseBackupInterval + "天";
+            _DataBaseBackupInterval = string.IsNullOrWhiteSpace(AppConfig.DataBaseBackupInterval) ? null : AppConfig.DataBaseBackupInterval + "天";
         }
         private void UpdateAppConfig()
         {
             AppConfig.HospitalName = HospitalName;
-            AppConfig.ImageBackupPath = ImageBackupPath;
+            AppConfig.ImageSavePath = ImageSavePath;
             AppConfig.IsAutoClearTempFiles = IsAutoClearTempFiles;
             AppConfig.IsSaveOriginalImage = IsSaveOriginalImage;
             AppConfig.DataBaseBackupPath = DataBaseBackupPath;

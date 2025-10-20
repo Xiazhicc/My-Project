@@ -63,9 +63,9 @@
             <!-- 内容 -->
             <StackPanel Grid.Row="1">
                 <hc:UniformSpacingPanel Margin="0,8" Orientation="Vertical" VerticalSpacing="10">
-                    <hc:ComboBox hc:TitleElement.Title="所属类型：" Style="{StaticResource HCComboBox}" ItemsSource="{Binding TypeItems.Value}" DisplayMemberPath="Name" 
+                    <hc:ComboBox hc:TitleElement.Title="所属类型：" Style="{StaticResource HCComboBox}" ItemsSource="{Binding TypeItems.Value}" DisplayMemberPath="DictionaryName" 
                                  SelectedItem="{Binding CurrentType.Value,Mode=TwoWay}"/>
-                    <hc:TextBox hc:TitleElement.Title="术语名称：" Text="{Binding CurrentModel.Value.Name}" Style="{StaticResource HCTextBox2}"/>
+                    <hc:TextBox hc:TitleElement.Title="术语名称：" Text="{Binding CurrentModel.Value.DictionaryName}" Style="{StaticResource HCTextBox2}"/>
                 </hc:UniformSpacingPanel>
             </StackPanel>
             <!-- 操作按钮 -->

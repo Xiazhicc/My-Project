@@ -35,6 +35,7 @@ namespace ColposcopeManager.DBService.DBDals.User
         AccountModel UpdateUser(AccountModel user);
         string UpdateUserPassword(string username, string password);
         bool DeleteUser(AccountModel model);
+        AccountModel GetUserModel(string userName);
     }
     public class UserService : IUserService
     {
@@ -161,7 +162,12 @@ group by b.UserName,b.Role,b.Name ";
             userModel = (AccountModel)BuildDataSet.BuildGetObject2(typeof(AccountModel), ds);
             return userModel;
         }
-
+        public AccountModel GetUserModel(string userName)
+        {
+            string sql = $"select * from {tableName} where UserName=\"{userName}\"";
+            DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, null);
+            return (AccountModel)BuildDataSet.BuildGetObject2(typeof(AccountModel), ds);
+        }
         public AccountModel UpdateUser(AccountModel user)
         {
             string whereSql = $" where UserName=\"{user.UserName}\"";

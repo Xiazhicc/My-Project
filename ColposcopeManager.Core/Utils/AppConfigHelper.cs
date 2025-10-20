@@ -18,30 +18,15 @@ namespace ColposcopeManager.Core.Utils
         public static void InitAppConfig()
         {
             SetAppConfig(typeof(AppConfig));
-            if (string.IsNullOrWhiteSpace(AppConfig.HospitalName))
-            {
-                AppConfig.HospitalName = "某某某医院";
-                UpdateAppConfig("HospitalName", AppConfig.HospitalName);
-            }
             if (string.IsNullOrWhiteSpace(AppConfig.ImageSavePath))
             {
                 AppConfig.ImageSavePath = Path.Combine(UtilsCommon.BasePath, "Resources/ReportImages/");
                 UpdateAppConfig("ImageSavePath", AppConfig.ImageSavePath);
             }
-            if (string.IsNullOrWhiteSpace(AppConfig.ImageBackupPath))
-            {
-                AppConfig.ImageBackupPath = Path.Combine(GetAppDocumentsFolder(), "Datas");
-                UpdateAppConfig("ImageBackupPath", AppConfig.ImageBackupPath);
-            }
             if (string.IsNullOrWhiteSpace(AppConfig.DataBaseBackupPath))
             {
                 AppConfig.DataBaseBackupPath = Path.Combine(GetAppDocumentsFolder(), "Files");
                 UpdateAppConfig("DataBaseBackupPath", AppConfig.DataBaseBackupPath);
-            }
-            if (string.IsNullOrWhiteSpace(AppConfig.Print_Diagnose_Template))
-            {
-                AppConfig.Print_Diagnose_Template = Path.Combine(UtilsCommon.BasePath, "Resources/PrintTemplates", "Diagnose.frx");
-                UpdateAppConfig("Print_Diagnose_Template", AppConfig.Print_Diagnose_Template);
             }
             if (AppConfig.IsAutoBackupDataBase)
             {

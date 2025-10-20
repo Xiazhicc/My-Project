@@ -40,7 +40,6 @@ namespace ColposcopeManager.ViewModels
         public DelegateCommand CloseCommand { get; }
         public ICommand MenuItemCommand { get; }
         #endregion
-        private readonly IEventAggregator _eventAggregator;
         private readonly IMenuService _menuService;
         private readonly IUserSessionService _userSession;
         private readonly IRegionManager _regionManager;
@@ -48,7 +47,6 @@ namespace ColposcopeManager.ViewModels
         {
             _menuService = menuService;
             _userSession = userSession;
-            _eventAggregator = eventAggregator;
             _regionManager = regionManager;
             CloseCommand = new DelegateCommand(Close);
             MenuItemCommand = new DelegateCommand<SystemMenuModel>(OpenMenuItemView);

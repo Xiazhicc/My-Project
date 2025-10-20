@@ -28,8 +28,7 @@ namespace ColposcopeManager.ViewModels.Cases
     {
         #region 定义属性
         public BindObject<SearchTypes> SearchKeyModel { get; } = new SearchTypes();
-        public BindObject<List<DictionaryModel>> DictionaryList { get; } = new List<DictionaryModel>();
-        public BindObject<DictionaryModel> CurrentType { get; } = new DictionaryModel();
+        public BindObject<string> BodyPart { get; } = "";
         private List<CaseViewModel> _caseList;
         public List<CaseViewModel> CaseList
         {
@@ -59,6 +58,7 @@ namespace ColposcopeManager.ViewModels.Cases
         public ICommand SelectedCaseCommand => new DelegateCommand<CaseViewModel>(SelectedCase);
         public ICommand SelectedDateCommand => new DelegateCommand<string>(SelectedDate);
         public ICommand SearchCommand => new DelegateCommand(Search);
+        public ICommand ClearCommand => new DelegateCommand(Clear);
         #endregion
         private readonly IDialogService _dialogService;
         private readonly ICaseService _caseService;
@@ -75,7 +75,6 @@ namespace ColposcopeManager.ViewModels.Cases
         public override void OnNavigatedTo(NavigationContext navigationContext)
         {
             base.OnNavigatedTo(navigationContext);
-            DictionaryList.Value = _dictionaryService.GetDictionaryList((int)DataType.JCXM);
             //进入页面时加载数据 
             InitDate();
         }
@@ -100,16 +99,21 @@ namespace ColposcopeManager.ViewModels.Cases
                 Core.Dialogs.Dialog.Error("起始时间不能大于结束时间");
                 return;
             }
-            string type = CurrentType.Value == null ? null : CurrentType.Value.Name;
             PageIndex.Value = 1;
-            var total = _caseService.GetCaseListTotal(_startDate, _endDate, 0, SearchKeyModel.Value.PatientName, SearchKeyModel.Value.DoctorName, type);
+            var total = _caseService.GetCaseListTotal(_startDate, _endDate, 0, SearchKeyModel.Value.PatientName, SearchKeyModel.Value.DoctorName, BodyPart.Value);
             MaxPage.Value = (total / PageSize) + (total % PageSize > 0 ? 1 : 0);
-            CaseList = _caseService.GetCaseList(PageIndex.Value, PageSize, _startDate, _endDate, 0, SearchKeyModel.Value.PatientName, SearchKeyModel.Value.DoctorName, type);
+            CaseList = _caseService.GetCaseList(PageIndex.Value, PageSize, _startDate, _endDate, 0, SearchKeyModel.Value.PatientName, SearchKeyModel.Value.DoctorName, BodyPart.Value);
         }
         private void PageIndexChange()
         {
-            string type = CurrentType.Value == null ? null : CurrentType.Value.Name;
-            CaseList = _caseService.GetCaseList(PageIndex.Value, PageSize, _startDate, _endDate, 0, SearchKeyModel.Value.PatientName, SearchKeyModel.Value.DoctorName, type);
+            CaseList = _caseService.GetCaseList(PageIndex.Value, PageSize, _startDate, _endDate, 0, SearchKeyModel.Value.PatientName, SearchKeyModel.Value.DoctorName, BodyPart.Value);
+        }
+        private void Clear()
+        {
+            StartDate = null; EndDate = null;
+            SearchKeyModel.Value.PatientName = null;
+            SearchKeyModel.Value.DoctorName = null;
+            BodyPart.Value = null;
         }
         private void EditCase(CaseViewModel model)
         {

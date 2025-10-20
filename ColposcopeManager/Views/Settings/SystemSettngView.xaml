@@ -50,19 +50,11 @@
                     <GroupBox Header="是否保留原图：" Style="{StaticResource FormItemHorizontal}">
                         <CheckBox IsChecked="{Binding IsSaveOriginalImage}" />
                     </GroupBox>
-                    <GroupBox Header="图像备份路径：" Style="{StaticResource FormItemHorizontal}">
+                    <GroupBox Header="图像保存位置：" Style="{StaticResource FormItemHorizontal}">
                         <hc:ElementGroup Layout="Stack">
-                            <TextBox MinWidth="253" Text="{Binding ImageBackupPath}"/>
-                            <Button Width="50" Command="{StaticResource SelectFolderCommand}" CommandParameter="ImageBackupPath" Content="..." FontSize="16" Height="40"/>
+                            <TextBox MinWidth="253" Text="{Binding ImageSavePath}"/>
+                            <Button Width="50" Command="{StaticResource SelectFolderCommand}" CommandParameter="ImageSavePath" Content="..." FontSize="16" Height="40"/>
                         </hc:ElementGroup>
-                    </GroupBox>
-                    <GroupBox Header="图像手动备份：" Style="{StaticResource FormItemHorizontal}">
-                        <hc:UniformSpacingPanel HorizontalSpacing="10" Orientation="Horizontal">
-                            <Button HorizontalAlignment="Left" Command="{StaticResource BackupImagesCommand}" Content="备份图像" FontSize="16" Height="40"/>
-                            <hc:SimplePanel>
-                                <TextBlock d:Text="已备份" Style="{StaticResource TextBlockDefaultWarning}" Text="{Binding ImageBackupMsg}" />
-                            </hc:SimplePanel>
-                        </hc:UniformSpacingPanel>
                     </GroupBox>
                     <GroupBox Header="数据库自动备份：" Style="{StaticResource FormItemHorizontal}">
                         <CheckBox IsChecked="{Binding IsAutoBackupDataBase}" />

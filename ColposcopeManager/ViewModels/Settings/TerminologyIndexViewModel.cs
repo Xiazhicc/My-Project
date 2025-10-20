@@ -21,9 +21,9 @@ namespace ColposcopeManager.ViewModels.Settings
     public class TerminologyIndexViewModel : DockViewModel
     {
         #region 定义属性
-        public BindObject<List<DictionaryModel>> TypeItems { get; } = new List<DictionaryModel>();
-        public BindObject<List<DictionaryViewModel>> DictionaryList { get; } = new List<DictionaryViewModel>();
-        public BindObject<DictionaryModel> CurrentType { get; } = new DictionaryModel();
+        public BindObject<VisitDictionaryViewModel> CurrentType { get; } = new VisitDictionaryViewModel();
+        public BindObject<List<VisitDictionaryViewModel>> TypeItems { get; } = new List<VisitDictionaryViewModel>();
+        public BindObject<List<VisitDictionaryViewModel>> DictionaryList { get; } = new List<VisitDictionaryViewModel>();
         public BindObject<int> PageIndex { get; } = 1;
         public BindObject<int> MaxPage { get; } = 1;
         private int PageSize = 32;
@@ -31,8 +31,8 @@ namespace ColposcopeManager.ViewModels.Settings
         #region 定义方法
         public ICommand PageUpdatedCommand => new DelegateCommand(PageIndexChange);
         public ICommand AddCommand => new DelegateCommand(AddModel);
-        public ICommand EditCommand => new DelegateCommand<DictionaryViewModel>(EditModel);
-        public ICommand DeleteCommand => new DelegateCommand<DictionaryViewModel>(DeleteModel);
+        public ICommand EditCommand => new DelegateCommand<VisitDictionaryViewModel>(EditModel);
+        public ICommand DeleteCommand => new DelegateCommand<VisitDictionaryViewModel>(DeleteModel);
         public ICommand SearchCommand => new DelegateCommand(Search);
         #endregion
         private readonly IDictionaryService _dictionaryService;
@@ -47,8 +47,8 @@ namespace ColposcopeManager.ViewModels.Settings
         {
             base.OnNavigatedTo(navigationContext);
             //进入页面时加载数据
-            TypeItems.Value = _dictionaryService.GetDictionaryList(0);
-            TypeItems.Value.Insert(0, new DictionaryModel() { Id = 0, Name = "全部", Type = 0 });
+            TypeItems.Value = _dictionaryService.GetVisitDictionary(0);
+            TypeItems.Value.Insert(0, new VisitDictionaryViewModel() { Id = 0, DictionaryName = "全部", Type = "0" });
             InitDate();
         }
         private void Search()
@@ -59,14 +59,18 @@ namespace ColposcopeManager.ViewModels.Settings
         {
             PageIndex.Value = 1;
             int type = CurrentType.Value == null ? 0 : CurrentType.Value.Id;
-            var total = _dictionaryService.GetDictionaryListTotal(type);
+            var total = _dictionaryService.GetVisitDictionaryListTotal(type);
             MaxPage.Value = (total / PageSize) + (total % PageSize > 0 ? 1 : 0);
-            DictionaryList.Value = _dictionaryService.GetDictionaryList(PageIndex.Value, PageSize, type);
+            var list = _dictionaryService.GetVisitDictionaryList(PageIndex.Value, PageSize, type);
+            list.ForEach(c => c.ParentDictionaryName = TypeItems.Value.Find(c1 => c1.Id == c.ParentId).DictionaryName);
+            DictionaryList.Value = list;
         }
         private void PageIndexChange()
         {
             int type = CurrentType.Value == null ? 0 : CurrentType.Value.Id;
-            DictionaryList.Value = _dictionaryService.GetDictionaryList(PageIndex.Value, PageSize, type);
+            var list = _dictionaryService.GetVisitDictionaryList(PageIndex.Value, PageSize, type);
+            list.ForEach(c => c.ParentDictionaryName = TypeItems.Value.Find(c1 => c1.Id == c.ParentId).DictionaryName);
+            DictionaryList.Value = list;
         }
         private void AddModel()
         {
@@ -83,7 +87,7 @@ namespace ColposcopeManager.ViewModels.Settings
                 }
             }, NavigateViewConfig.DialogViewModelBase);
         }
-        private void EditModel(DictionaryViewModel model)
+        private void EditModel(VisitDictionaryViewModel model)
         {
             if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.EditTermAuthority.ToString()))
             {
@@ -99,7 +103,7 @@ namespace ColposcopeManager.ViewModels.Settings
                 }
             }, NavigateViewConfig.DialogViewModelBase);
         }
-        private void DeleteModel(DictionaryViewModel model)
+        private void DeleteModel(VisitDictionaryViewModel model)
         {
             if (!_dictionaryService.UserAuthorityState(_userSession.CurrentUser.UserName, AuthorityType.DeleteTermAuthority.ToString()))
             {
@@ -108,16 +112,16 @@ namespace ColposcopeManager.ViewModels.Settings
             }
             if (model == null)
             {
-                Core.Dialogs.Dialog.Error("请选择要删除的术语");
+                Core.Dialogs.Dialog.Error("请选择要删除的内容");
                 return;
             }
-            if (Core.Dialogs.Dialog.Confirm($"确定要删除{model.Name}?"))
+            if (Core.Dialogs.Dialog.Confirm($"确定要删除{model.DictionaryName}?"))
             {
                 model.State = 0;
                 if (_dictionaryService.DeleteDictionary(model))
                 {
                     InitDate();
-                    Core.Dialogs.Dialog.Info($"{model.Name}术语删除成功", true);
+                    Core.Dialogs.Dialog.Info($"{model.DictionaryName}删除成功", true);
                 }
             }
         }

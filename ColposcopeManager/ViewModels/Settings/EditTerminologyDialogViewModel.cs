@@ -17,11 +17,9 @@ namespace ColposcopeManager.ViewModels.Settings
     public class EditTerminologyDialogViewModel : ConfirmDialogViewModel
     {
         #region 定义属性
-        public BindObject<DictionaryModel> CurrentModel { get; } = new DictionaryModel();
-        public BindObject<List<DictionaryModel>> TypeItems { get; } = new List<DictionaryModel>();
-        public BindObject<DictionaryModel> CurrentType { get; } = new DictionaryModel();
-        public BindObject<int> MaxPage { get; } = 1;
-        private int PageSize = 32;
+        public BindObject<VisitDictionaryViewModel> CurrentModel { get; } = new VisitDictionaryViewModel();
+        public BindObject<List<VisitDictionaryViewModel>> TypeItems { get; } = new List<VisitDictionaryViewModel>();
+        public BindObject<VisitDictionaryViewModel> CurrentType { get; } = new VisitDictionaryViewModel();
         #endregion
         #region 定义方法
         #endregion
@@ -34,20 +32,21 @@ namespace ColposcopeManager.ViewModels.Settings
         {
             if (CurrentType.Value == null || CurrentType.Value.Id <= 0)
             {
-                Core.Dialogs.Dialog.Error("请选择类型");
+                Core.Dialogs.Dialog.Error("请选择所属类型");
                 return;
             }
+            CurrentModel.Value.ParentId = CurrentType.Value.Id;
             CurrentModel.Value.TypeName = CurrentType.Value.TypeName;
-            CurrentModel.Value.Type = CurrentType.Value.Id;
+            CurrentModel.Value.Type = CurrentType.Value.Type;
             if (CurrentModel.Value.Id > 0)
             {
                 _dictionaryService.UpdateDictionary(CurrentModel.Value);
-                Core.Dialogs.Dialog.Info("保存成功", $"术语修改成功");
+                Core.Dialogs.Dialog.Info("保存成功", $"{CurrentModel.Value.DictionaryName}术语修改成功");
             }
             else
             {
-                _dictionaryService.AddDictionary(CurrentModel.Value);
-                Core.Dialogs.Dialog.Info("保存成功", $"术语添加成功");
+                _dictionaryService.AddVisitDictionary(CurrentModel.Value);
+                Core.Dialogs.Dialog.Info("保存成功", $"{CurrentModel.Value.DictionaryName}术语添加成功");
             }
             var result = new DialogResult(ButtonResult.OK);
             OnRequestClose(result);
@@ -55,12 +54,12 @@ namespace ColposcopeManager.ViewModels.Settings
 
         public override void InitData(IDialogParameters parameters)
         {
-            TypeItems.Value = _dictionaryService.GetDictionaryList(0);
+            TypeItems.Value = _dictionaryService.GetVisitDictionary(0);
             if (parameters.TryGetValue("parameter", out Parameter parameter) && parameter != null)
             {
                 DialogTitle = "编辑术语";
                 CurrentModel.Value = parameter._model;
-                CurrentType.Value = TypeItems.Value.Find(c => c.Id == CurrentModel.Value.Type);
+                CurrentType.Value = TypeItems.Value.Find(c => c.Id == CurrentModel.Value.ParentId);
             }
             else
                 DialogTitle = "添加术语";
@@ -68,8 +67,8 @@ namespace ColposcopeManager.ViewModels.Settings
         public class Parameter
         {
             public bool _isEdit = true;
-            public DictionaryViewModel _model;
-            public Parameter(DictionaryViewModel model)
+            public VisitDictionaryViewModel _model;
+            public Parameter(VisitDictionaryViewModel model)
             {
                 _model = model;
             }

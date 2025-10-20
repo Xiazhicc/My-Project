@@ -1,4 +1,5 @@
 ﻿using ColposcopeManager.Camera;
+using ColposcopeManager.Core.Configs;
 using ColposcopeManager.Core.Logger;
 using ColposcopeManager.Core.Utils;
 using System;
@@ -16,11 +17,11 @@ namespace ColposcopeManager.ViewModels.Visits
     public class ImageItem : MediaItemBase
     {
         /// <summary>
-        
+
         public BitmapSource OriginalImage { get; }
         private BitmapSource _EditedImage;
-      
-       
+
+
         /// <summary>
         /// 该图片拍摄的分辨率
         /// </summary>
@@ -39,8 +40,6 @@ namespace ColposcopeManager.ViewModels.Visits
 
         public override MediaType MediaType => MediaType.PNG;
 
-       
-       
         /// <summary>
         /// 拍照图片放大倍数和分辨率
         /// </summary>
@@ -62,12 +61,17 @@ namespace ColposcopeManager.ViewModels.Visits
                 DateToken = DateTime.Now,
                 MediaType = MediaType.PNG,
             };
-            string filePath = Path.Combine(
-                    $"{PathologyImage.Id}.png"
-                );
+            string filePath = Path.Combine($"{DateTime.Now:yyyyMMddHHmmss}.png");
             filePath = GetTempImagePath(filePath);
             bitmapImage.Save(filePath);
             FilePath = filePath;
+        }
+        public ImageItem(string filePath)
+        {
+            OriginalImage = UtilsCommon.ToBitmapImage(AppConfig.ImageSavePath + filePath);
+            EditedImage = OriginalImage.Clone();
+            FilePath = AppConfig.ImageSavePath + filePath;
+            IsSave = true;
         }
         /// <summary>
         /// 保存图片到本地
@@ -76,11 +80,7 @@ namespace ColposcopeManager.ViewModels.Visits
         /// <returns></returns>
         public override async Task<string> Save(string dirPath)
         {
-            string filePath = Path.Combine(
-                    $"{dirPath}",
-                    $"{DateTime.Now:yyyy-MM-dd}",
-                    $"{PathologyImage.Id}.png"
-                );
+            string filePath = $"{dirPath}{DateTime.Now:yyyyMM}/{DateTime.Now:yyyyMMddHHmmss}.png";
 
             string o = base.GetOriginalImagePath(filePath);
             string e = base.GetEditedImagePath(filePath);

@@ -99,33 +99,26 @@ namespace ColposcopeManager
             containerRegistry.RegisterForNavigation<IndexView, IndexViewModel>(NavigateViewConfig.IndexView);
             containerRegistry.RegisterForNavigation<PatientIndexView, PatientIndexViewModel>(NavigateViewConfig.PatientIndexView);
             containerRegistry.RegisterForNavigation<DoctorIndexView, DoctorIndexViewModel>(NavigateViewConfig.DoctorIndexView);
-            containerRegistry.RegisterForNavigation<InspectRecordView, InspectRecordViewModel>(NavigateViewConfig.InspectRecordView);
             containerRegistry.RegisterForNavigation<TodayInspectIndexView, TodayInspectIndexViewModel>(NavigateViewConfig.TodayInspectIndexView);
             containerRegistry.RegisterForNavigation<TodayCaseView, TodayCaseViewModel>(NavigateViewConfig.TodayCaseView);
             containerRegistry.RegisterForNavigation<FollowUpCaseView, FollowUpCaseViewModel>(NavigateViewConfig.FollowUpCaseView);
             containerRegistry.RegisterForNavigation<CaseListView, CaseListViewModel>(NavigateViewConfig.CaseListView);
-            containerRegistry.RegisterForNavigation<CaseReportView, CaseReportViewModel>(NavigateViewConfig.CaseReportView);
             containerRegistry.RegisterForNavigation<EditVisitReportView, EditVisitReportViewModel>(NavigateViewConfig.EditVisitReportView);
             containerRegistry.RegisterForNavigation<VisitReportInfoView, VisitReportInfoViewModel>(NavigateViewConfig.VisitReportInfoView);
             containerRegistry.RegisterForNavigation<TerminologyIndexView, TerminologyIndexViewModel>(NavigateViewConfig.TerminologyIndexView);
             containerRegistry.RegisterForNavigation<UserAuthorityIndexView, UserAuthorityIndexViewModel>(NavigateViewConfig.UserAuthorityIndexView);
             containerRegistry.RegisterForNavigation<VisitIndexView, VisitIndexViewModel>(NavigateViewConfig.VisitIndexView);
             containerRegistry.RegisterForNavigation<SystemSettngView, SystemSettngViewModel>(NavigateViewConfig.SystemSettngView);
+            containerRegistry.RegisterForNavigation<ModifyPasswordView, ModifyPasswordViewModel>(NavigateViewConfig.ModifyPasswordView);
             //注册半透明对话框窗口
             containerRegistry.RegisterDialogWindow<Core.Dialogs.DialogViewModelBase>(NavigateViewConfig.DialogViewModelBase);
             containerRegistry.RegisterDialog<EditCaseDialog, EditCaseDialogViewModel>(NavigateViewConfig.EditCaseDialogView);
             containerRegistry.RegisterDialog<EditFollowUpCaseDialog, EditFollowUpCaseDialogViewModel>(NavigateViewConfig.EditFollowUpCaseDialogView);
             containerRegistry.RegisterDialog<EditPatientDialog, EditPatientDialogViewModel>(NavigateViewConfig.EditPatientDialogView);
             containerRegistry.RegisterDialog<EditDoctorDialog, EditDoctorDialogViewModel>(NavigateViewConfig.EditDoctorDialogView);
-            containerRegistry.RegisterDialog<EditVisitReportDialog, EditVisitReportDialogViewModel>(NavigateViewConfig.EditVisitReportDialogView);
             containerRegistry.RegisterDialog<EditTerminologyDialog, EditTerminologyDialogViewModel>(NavigateViewConfig.EditTerminologyDialogView);
             containerRegistry.RegisterDialog<EditUserAuthorityDialog, EditUserAuthorityDialogViewModel>(NavigateViewConfig.EditUserAuthorityDialogView);
-            //// 注册
-            //containerRegistry.RegisterForNavigation<HomeView>();
-            //// 注册对话框服务
-            //containerRegistry.RegisterDialog<Views.Dialogs.PatientDialog, PatientDialogViewModel>("PatientDialog");
-            //containerRegistry.Register<IModuleLoader, ModuleLoader>();
-            //containerRegistry.RegisterSingleton<Services.IAccountService, Services.AccountService>();
+            containerRegistry.RegisterDialog<EditVisitImageDialog, EditVisitImageDialogViewModel>(NavigateViewConfig.EditVisitImageDialogView);
         }
         protected override void ConfigureModuleCatalog(IModuleCatalog moduleCatalog)
         {

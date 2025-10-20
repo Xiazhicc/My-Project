@@ -69,14 +69,14 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
                     <UniformGrid Columns="2">
-                        <ctrl:DrawingCanvasViewer x:Name="DrawView1" BackgroundImage="{Binding VisitRCIImg1}" Background="White" ClipToBounds="False" Zoom="1" IsZoom="False">
+                        <ctrl:DrawingCanvasViewer x:Name="DrawView1" BackgroundImage="{Binding VisitRCIImg1}" ClipToBounds="False" Zoom="1" IsZoom="False">
                             <ctrl:DrawingCanvas x:Name="DrawCanvas1" Background="Transparent" Brush="{Binding Brush.Value}" Cursor="Arrow" 
                                             DrawingToolType="{Binding SelectedDrawTool.Value.Type}"
                                             FontText="{Binding SelectedDrawTool.Value.Text}" 
                                             StrokeThickness="{Binding StrokeThickness.Value}">
                             </ctrl:DrawingCanvas>
                         </ctrl:DrawingCanvasViewer>
-                        <ctrl:DrawingCanvasViewer x:Name="DrawView2" BackgroundImage="{Binding VisitRCIImg2}" Background="White" ClipToBounds="False" Zoom="1" IsZoom="False">
+                        <ctrl:DrawingCanvasViewer x:Name="DrawView2" BackgroundImage="{Binding VisitRCIImg2}" ClipToBounds="False" Zoom="1" IsZoom="False">
                             <ctrl:DrawingCanvas x:Name="DrawCanvas2" Background="Transparent" Brush="{Binding Brush.Value}" Cursor="Arrow"
                                             DrawingToolType="{Binding SelectedDrawTool.Value.Type}"
                                             FontText="{Binding SelectedDrawTool.Value.Text}"

@@ -15,5 +15,6 @@
         <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/ComboBoxs/SearchableComboBox.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/CustomerCanvas/ColorControl.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/CustomerCanvas/PictureEditor/DrawingCanvasViewer.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/ColposcopeManager.Core;component/CustomerControl/CustomerCanvas/PictureEditor/DrawingCanvasViewer2.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

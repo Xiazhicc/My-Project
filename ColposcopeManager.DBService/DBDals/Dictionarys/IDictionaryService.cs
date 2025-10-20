@@ -19,31 +19,37 @@ namespace ColposcopeManager.DBService.DBDals.Dictionarys
     public interface IDictionaryService
     {
         /// <summary>
-        /// 查询检查术语字典项
-        /// </summary>
-        List<VisitDictionaryViewModel> GetVisitDictionary(int type = -1);
-        /// <summary>
         /// 添加检查术语字典项
         /// </summary>
         VisitDictionaryModel AddVisitDictionary(VisitDictionaryModel model);
         /// <summary>
-        /// 添加字典项
-        /// </summary>
-        DictionaryModel AddDictionary(DictionaryModel model);
-        /// <summary>
         /// 修改对应字典项
         /// </summary>
-        DictionaryModel UpdateDictionary(DictionaryModel model);
+        VisitDictionaryModel UpdateDictionary(VisitDictionaryModel model);
         /// <summary>
         /// 删除对应字典项
         /// </summary>
-        bool DeleteDictionary(DictionaryModel model);
+        bool DeleteDictionary(VisitDictionaryViewModel model);
         /// <summary>
-        /// 查询字典数据
+        /// 获取对应子级的字典集
         /// </summary>
-        List<DictionaryModel> GetDictionaryList(int type);
-        int GetDictionaryListTotal(int type);
-        List<DictionaryViewModel> GetDictionaryList(int pageNumber, int pageSize, int type);
+        /// <param name="parentId"></param>
+        /// <returns></returns>
+        List<VisitDictionaryViewModel> GetVisitDictionary(int parentId = -1);
+        /// <summary>
+        /// 获取对应类别字典数据总数
+        /// </summary>
+        /// <param name="parentId"></param>
+        /// <returns></returns>
+        int GetVisitDictionaryListTotal(int parentId);
+        /// <summary>
+        /// 分页获取对应类别字典数据集
+        /// </summary>
+        /// <param name="pageNumber"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="parentId"></param>
+        /// <returns></returns>
+        List<VisitDictionaryViewModel> GetVisitDictionaryList(int pageNumber, int pageSize, int parentId);
         List<SystemDictionaryModel> GetSystemDictionaries(int type);
         List<RoleDictionaryModel> GetRoleDictionaries(int role);
         List<UserAuthorityViewModel> GetUserAuthorities(int pageNumber, int pageSize);
@@ -54,7 +60,7 @@ namespace ColposcopeManager.DBService.DBDals.Dictionarys
     {
         private readonly string dbType = DBConnectUtil.DBType;
         private readonly string connectionString = DBConnectUtil.DBConnectionString;
-        private string tableName = "user_info_dictionary";
+        private string tableName = "user_info_visitdictionary";
         private readonly IUserSessionService _userSession;
         public DictionaryService(IUserSessionService userSession)
         {
@@ -66,7 +72,7 @@ namespace ColposcopeManager.DBService.DBDals.Dictionarys
             var whereSql = new List<string>() { $"State=1" };
             if (parentId != -1)
                 whereSql.Add($"ParentId={parentId}");
-            string sql = $"select * from user_info_visitdictionary ";
+            string sql = $"select * from {tableName} ";
             DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, whereSql);
             List<VisitDictionaryViewModel> list = BuildDataSet.BuildGetList2(typeof(VisitDictionaryViewModel), ds).Cast<VisitDictionaryViewModel>().ToList();
             return list;
@@ -85,22 +91,7 @@ namespace ColposcopeManager.DBService.DBDals.Dictionarys
                 return null;
             }
         }
-        #endregion
-        public DictionaryModel AddDictionary(DictionaryModel model)
-        {
-            model.CreatorId = _userSession.CurrentUser.UserName;
-            model.CreationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
-            int x = DBUtil.InsertObj(dbType, connectionString, model);
-            if (x > 0)
-            {
-                return model;
-            }
-            else
-            {
-                return null;
-            }
-        }
-        public DictionaryModel UpdateDictionary(DictionaryModel model)
+        public VisitDictionaryModel UpdateDictionary(VisitDictionaryModel model)
         {
             model.LastModifierId = _userSession.CurrentUser.UserName;
             model.LastModificationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
@@ -108,7 +99,7 @@ namespace ColposcopeManager.DBService.DBDals.Dictionarys
             int x = DBUtil.UpdateObj(dbType, connectionString, model, whereSql);
             return model;
         }
-        public bool DeleteDictionary(DictionaryModel model)
+        public bool DeleteDictionary(VisitDictionaryViewModel model)
         {
             model.LastModifierId = _userSession.CurrentUser.UserName;
             model.LastModificationTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
@@ -124,28 +115,12 @@ namespace ColposcopeManager.DBService.DBDals.Dictionarys
             else
                 return false;
         }
-        public List<DictionaryModel> GetDictionaryList(int type = -1)
-        {
-            var whereSql = new List<string>() { $"State=1" };
-            if (type != -1)
-                whereSql.Add($"Type={type}");
-            else
-                whereSql.Add("Type>0");
-            string sql = $"select * from {tableName} ";
-            DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, whereSql);
-            List<DictionaryModel> list = BuildDataSet.BuildGetList2(typeof(DictionaryModel), ds).Cast<DictionaryModel>().ToList();
-            return list;
-        }
-        public int GetDictionaryListTotal(int type)
+        public int GetVisitDictionaryListTotal(int parentId)
         {
             int total = 0;
             try
             {
-                string whereSql = "";
-                if (type > 0)
-                    whereSql = $" and Type={type}";
-                else
-                    whereSql = $" and Type>0";
+                string whereSql = parentId > 0 ? $" and ParentId={parentId}" : "and ParentId>0 ";
                 string sql = $"select count(*) from {tableName} where State=1 {whereSql}";
                 DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, null);
                 if (null != ds && null != ds.Tables && ds.Tables.Count > 0 && ds.Tables[0] != null && ds.Tables[0].Rows.Count > 0)
@@ -158,20 +133,17 @@ namespace ColposcopeManager.DBService.DBDals.Dictionarys
             }
             return total;
         }
-        public List<DictionaryViewModel> GetDictionaryList(int pageNumber, int pageSize, int type)
+        public List<VisitDictionaryViewModel> GetVisitDictionaryList(int pageNumber, int pageSize, int parentId)
         {
             int startNumber = (pageNumber - 1) * pageSize;
             int endNumber = pageNumber * pageSize;
-            string whereSql = "";
-            if (type > 0)
-                whereSql = $" and a.Type={type}";
-            else
-                whereSql = $" and Type>0";
-            string sql = $@"select a.*,u.Name DoctorName from {tableName} a inner join user_info_accounts u on a.CreatorId=u.UserName where a.State=1 {whereSql} order by a.CreationTime desc limit {pageSize} offset {startNumber}";
+            string whereSql = parentId > 0 ? $" and a.ParentId={parentId}" : "and a.ParentId>0 ";
+            string sql = $@"select a.*,u.Name DoctorName from {tableName} a left join user_info_accounts u on a.CreatorId=u.UserName where a.State=1 {whereSql} order by a.CreationTime desc limit {pageSize} offset {startNumber}";
             DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, null);
-            List<DictionaryViewModel> list = BuildDataSet.BuildGetList2(typeof(DictionaryViewModel), ds).Cast<DictionaryViewModel>().ToList();
+            List<VisitDictionaryViewModel> list = BuildDataSet.BuildGetList2(typeof(VisitDictionaryViewModel), ds).Cast<VisitDictionaryViewModel>().ToList();
             return list;
         }
+        #endregion
         public List<SystemDictionaryModel> GetSystemDictionaries(int type)
         {
             var whereSql = new List<string>() { $"State=1" };
