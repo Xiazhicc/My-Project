@@ -57,13 +57,14 @@ namespace ColposcopeManager.Core.Configs
         /// <summary>
         /// 系统版本
         /// </summary>
-        public static string Version
-        {
-            get
-            {
-                return FileVersionInfo.GetVersionInfo(System.Reflection.Assembly.GetEntryAssembly().Location).FileVersion;
-            }
-        }
+        public static string Version { get; set; }
+        //public static string Version
+        //{
+        //    get
+        //    {
+        //        return FileVersionInfo.GetVersionInfo(System.Reflection.Assembly.GetEntryAssembly().Location).FileVersion;
+        //    }
+        //}
         public static string ConnectionString { get; private set; }
         /// <summary>
         /// 远程诊断Url

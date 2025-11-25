@@ -84,7 +84,7 @@
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
-                            <DataTemplate>
+                            <DataTemplate>🎯
                                 <ctrl:IconButton Style="{StaticResource IconButtonItem_Style}" Content="{Binding MenuName}" Command="{StaticResource MenuItemCommand}" CommandParameter="{Binding MenuView}"/>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>

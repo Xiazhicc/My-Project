@@ -99,5 +99,6 @@ namespace ColposcopeManager.Core.Utils
 
     public class BindingProxyByBool : BindingProxy<bool>
     {
+
     }
 }

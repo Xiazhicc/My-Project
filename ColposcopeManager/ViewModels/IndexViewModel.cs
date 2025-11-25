@@ -1,4 +1,5 @@
 ﻿using ColposcopeManager.Configs;
+using ColposcopeManager.Core.Dialogs;
 using ColposcopeManager.Core.Services;
 using ColposcopeManager.DBService.DBDals.Systems;
 using ColposcopeManager.DBService.DBDals.User;
@@ -68,7 +69,8 @@ namespace ColposcopeManager.ViewModels
         }
         private void Close()
         {
-            Application.Current.Shutdown();
+            ConfirmExit confirmExit = new ConfirmExit();
+            confirmExit.ShowDialog();
         }
         private void OpenMenuItemView(SystemMenuModel menuModel)
         {

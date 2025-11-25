@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ColposcopeManager.Camera")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1705e58e4c9f9e6a040704958024b4ec14865ac7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bdcfb1da761b7bbad92ef1b8f558fc75ca496540")]
 [assembly: System.Reflection.AssemblyProductAttribute("ColposcopeManager.Camera")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ColposcopeManager.Camera")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

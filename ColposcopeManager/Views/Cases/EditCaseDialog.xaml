@@ -119,15 +119,24 @@
                         <TextBox Style="{StaticResource Edit_TextBox}" Text="{Binding CaseModel.Value.Age}"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0 25 0 0" HorizontalAlignment="Right">
-                        <TextBlock Style="{StaticResource TextBlock_Style}" Text="联系电话:"/>
+                        <TextBlock Style="{StaticResource TextBlock_Style}">
+                            <Run Text="* " Foreground="Red"/>
+                            <Run Text="联系电话:"/>   
+                        </TextBlock>
                         <TextBox Style="{StaticResource Edit_TextBox}" Text="{Binding CurrentPatient.Value.PhoneNumber}" IsReadOnly="True"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0 25 0 0" HorizontalAlignment="Right">
-                        <TextBlock Style="{StaticResource TextBlock_Style}" Text="证件号码:"/>
+                        <TextBlock Style="{StaticResource TextBlock_Style}">
+                            <Run Text="* " Foreground="Red"/>
+                            <Run Text="证件号码:"/>
+                        </TextBlock>
                         <TextBox Style="{StaticResource Edit_TextBox}" Text="{Binding CurrentPatient.Value.IDCardNumber}" IsReadOnly="True"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0 25 0 0" HorizontalAlignment="Right">
-                        <TextBlock Style="{StaticResource TextBlock_Style}" Text="血型:"/>
+                        <TextBlock Style="{StaticResource TextBlock_Style}">
+                            <Run Text="* " Foreground="Red"/>
+                            <Run Text="血型:"/>
+                        </TextBlock>
                         <TextBox Style="{StaticResource Edit_TextBox}" Text="{Binding CurrentPatient.Value.BloodType}" IsReadOnly="True"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0 25 0 0" HorizontalAlignment="Right">

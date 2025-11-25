@@ -9,12 +9,10 @@ using ColposcopeManager.Core.Utils;
 using ColposcopeManager.Core.ViewModels;
 using ColposcopeManager.DBService.DBDals.Case;
 using ColposcopeManager.DBService.DBDals.Dictionarys;
-using ColposcopeManager.DBService.DBDals.Patients;
 using ColposcopeManager.DBService.DBModels.Case;
 using ColposcopeManager.DBService.DBModels.Dictionarys;
 using ColposcopeManager.DBService.DBModels.Patients;
 using ColposcopeManager.Views.Cases;
-using HandyControl.Expression.Media;
 using Prism.Commands;
 using Prism.Events;
 using Prism.Regions;
@@ -25,6 +23,7 @@ using System.Collections.Generic;
 using System.Drawing.Design;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -41,13 +40,31 @@ namespace ColposcopeManager.ViewModels.Cases
         public BindObject<VisitResultModel> CurrentVisitResult { get; } = new VisitResultModel();
         public BindObject<CaseViewModel> CaseModel { get; } = new CaseViewModel();
         /// <summary>
-        /// 检查项目数据集
+        /// 检查项目总数据集
+        /// </summary>
+        public BindObject<List<VisitDictionaryViewModel>> VisitDictionaryList { get; } = new List<VisitDictionaryViewModel>();
+        /// <summary>
+        /// 检查项目下拉菜单数据集
         /// </summary>
         public BindObject<List<VisitDictionaryViewModel>> TermDictionaryList { get; } = new List<VisitDictionaryViewModel>();
-        public BindObject<List<VisitDictionaryViewModel>> OpinionDictionaryList { get; } = new List<VisitDictionaryViewModel>();
-        public BindObject<List<VisitDictionaryViewModel>> VisitDictionaryList { get; } = new List<VisitDictionaryViewModel>();
-        public BindObject<VisitDictionaryViewModel> CurrentTermModel { get; } = new VisitDictionaryViewModel();
-        public BindObject<VisitDictionaryViewModel> CurrentOpinionModel { get; } = new VisitDictionaryViewModel();
+        public BindObject<List<VisitDictionaryViewModel>> MSCurrentSelectItems { get; } = new List<VisitDictionaryViewModel>();
+        public BindObject<List<VisitDictionaryViewModel>> YJCurrentSelectItems { get; } = new List<VisitDictionaryViewModel>();
+        public BindObject<bool> IsBackPreLevel { get; } = false;
+        private VisitDictionaryViewModel _CurrentSelectModel;
+        public VisitDictionaryViewModel CurrentSelectModel
+        {
+            get => _CurrentSelectModel;
+            set => SetProperty(ref _CurrentSelectModel, value, UpdateVisitDictionary);
+        }
+        private string _HospitalName;
+        /// <summary>
+        /// 医院名称
+        /// </summary>
+        public string HospitalName
+        {
+            get => _HospitalName;
+            set => SetProperty(ref _HospitalName, value);
+        }
         private BitmapSource _VisitRCIImg1;
         public BitmapSource VisitRCIImg1
         {
@@ -162,6 +179,8 @@ namespace ColposcopeManager.ViewModels.Cases
         public DelegateCommand<FrameworkElement> RegisterControlCommand { get; }
         public DelegateCommand SaveControlCommand { get; }
         public DelegateCommand PrintReportCommand { get; }
+        public DelegateCommand ReturnPreLevelCommand { get; }
+        public DelegateCommand<string> ClearCommand { get; }
         #endregion
         private readonly ICaseService _caseService;
         private readonly IDictionaryService _dictionaryService;
@@ -177,6 +196,8 @@ namespace ColposcopeManager.ViewModels.Cases
             RegisterControlCommand = new DelegateCommand<FrameworkElement>(ExecuteRegisterControlCommand);
             SaveControlCommand = new DelegateCommand(ExecuteSaveControlCommand);
             PrintReportCommand = new DelegateCommand(PrintReport);
+            ReturnPreLevelCommand = new DelegateCommand(ReturnPreLevel);
+            ClearCommand = new DelegateCommand<string>(ClearSelectVisit);
             ToolBoxItems = new List<ToolBoxItem>
             {
                     new ToolBoxItem("P0", "","P0=息肉", typeof(TextDrawTool)),
@@ -194,12 +215,13 @@ namespace ColposcopeManager.ViewModels.Cases
                     new ToolBoxItem("M", "","M =镶嵌", typeof(TextDrawTool)),
                     new ToolBoxItem("X", "","X =活检部位（点）", typeof(TextDrawTool)),
             };
-            GetDictionary();
         }
         public override void OnNavigatedTo(NavigationContext navigationContext)
         {
             base.OnNavigatedTo(navigationContext);
             _journal = navigationContext.NavigationService.Journal;
+            HospitalName = AppConfig.HospitalName;
+            new Thread(new ThreadStart(GetDictionary)).Start();
             if (navigationContext.Parameters.TryGetValue("parameter", out Parameter parameter))
             {
                 CaseModel.Value = _caseService.GetCaseModel(parameter._visitNumber);
@@ -219,8 +241,7 @@ namespace ColposcopeManager.ViewModels.Cases
             VisitDictionaryList.Value = _dictionaryService.GetVisitDictionary();
             if (VisitDictionaryList.Value != null)
             {
-                TermDictionaryList.Value = InitDictionaryData("1");
-                OpinionDictionaryList.Value = InitDictionaryData("2");
+                TermDictionaryList.Value = VisitDictionaryList.Value.FindAll(c => c.ParentId == 0).ToList();
             }
         }
         private List<VisitDictionaryViewModel> InitDictionaryData(string type)
@@ -229,6 +250,22 @@ namespace ColposcopeManager.ViewModels.Cases
             if (list != null && list.Count > 0)
             {
                 list.ForEach(c => c.Items = VisitDictionaryList.Value.FindAll(c1 => c1.ParentId == c.Id));
+            }
+            return list;
+        }
+        public List<VisitDictionaryViewModel> GetChildrenDictionarys(List<VisitDictionaryViewModel> parentData)
+        {
+            List<VisitDictionaryViewModel> list = null;
+            if (parentData != null)
+            {
+                list = new List<VisitDictionaryViewModel>();
+                foreach (var item in parentData)
+                {
+                    var menuItems = VisitDictionaryList.Value.FindAll(c => c.ParentId == item.Id);
+                    item.Items = menuItems.Count > 0 ? GetChildrenDictionarys(menuItems) : null;
+                    if (item.Items != null)
+                        list.Add(item);
+                }
             }
             return list;
         }
@@ -348,26 +385,79 @@ namespace ColposcopeManager.ViewModels.Cases
                 //}
             }
         }
+        private void UpdateVisitDictionary()
+        {
+            if (CurrentSelectModel != null)
+            {
+                MSCurrentSelectItems.Value = VisitDictionaryList.Value.FindAll(c => c.Type == "1" && c.ParentId == CurrentSelectModel.Id).ToList();
+                YJCurrentSelectItems.Value = VisitDictionaryList.Value.FindAll(c => c.Type == "2" && c.ParentId == CurrentSelectModel.Id).ToList();
+                IsBackPreLevel.Value = false;
+            }
+        }
+        private void ReturnPreLevel()
+        {
+            var item = VisitDictionaryList.Value.Find(c => c.Id == MSCurrentSelectItems.Value.First().ParentId);
+            MSCurrentSelectItems.Value = VisitDictionaryList.Value.FindAll(c => c.Type == "1" && c.ParentId == item.ParentId).ToList();
+            YJCurrentSelectItems.Value = VisitDictionaryList.Value.FindAll(c => c.Type == "2" && c.ParentId == item.ParentId).ToList();
+            if (item.ParentId == CurrentSelectModel.Id)
+            {
+                IsBackPreLevel.Value = false;
+            }
+        }
         private void SelectVisitItem(VisitDictionaryViewModel model)
         {
             if (model != null)
             {
-                model.IsSelected = !model.IsSelected;
-                if (model.IsSelected)
+                if (model.Type == "1")
                 {
-                    if (model.Type == "1")
-                        ObserveAnalysis.Value += string.IsNullOrWhiteSpace(ObserveAnalysis.Value) ? model.DictionaryName : $",{model.DictionaryName}";
+                    var temp = VisitDictionaryList.Value.FindAll(c => c.Type == "1" && c.ParentId == model.Id).ToList();
+                    if (temp != null && temp.Count > 0)
+                    {
+                        MSCurrentSelectItems.Value = temp;
+                        YJCurrentSelectItems.Value = VisitDictionaryList.Value.FindAll(c => c.Type == "2" && c.ParentId == model.Id).ToList();
+                        IsBackPreLevel.Value = true;
+                    }
                     else
-                        Recommend.Value += string.IsNullOrWhiteSpace(Recommend.Value) ? model.DictionaryName : $",{model.DictionaryName}";
+                    {
+                        model.IsSelected = !model.IsSelected;
+                        if (model.IsSelected)
+                        {
+                            var str1 = string.IsNullOrWhiteSpace(ObserveAnalysis.Value) ? model.DictionaryContent : $"{Environment.NewLine + model.DictionaryContent}";
+                            var str = ObserveAnalysis.Value + str1;
+                            if (str.Length <= 500)
+                                ObserveAnalysis.Value = str;
+                            else
+                                Core.Dialogs.Dialog.Info($"字数不能超过500");
+                        }
+                        else
+                        {
+                            ObserveAnalysis.Value = string.IsNullOrWhiteSpace(ObserveAnalysis.Value) ? "" : ObserveAnalysis.Value.Replace($"{Environment.NewLine + model.DictionaryContent}", "").Replace($"{model.DictionaryContent + Environment.NewLine}", "").Replace($"{model.DictionaryContent}", "");
+                        }
+                    }
                 }
                 else
                 {
-                    if (model.Type == "1")
-                        ObserveAnalysis.Value = ObserveAnalysis.Value.Replace($",{model.DictionaryName}", "").Replace($"{model.DictionaryName},", "").Replace($"{model.DictionaryName}", "");
+                    model.IsSelected = !model.IsSelected;
+                    if (model.IsSelected)
+                    {
+                        var str1 = string.IsNullOrWhiteSpace(Recommend.Value) ? model.DictionaryContent : $"{Environment.NewLine + model.DictionaryContent}";
+                        var str = Recommend.Value + str1;
+                        if (str.Length <= 150)
+                            Recommend.Value = str;
+                        else
+                            Core.Dialogs.Dialog.Info($"字数不能超过150");
+                    }
                     else
-                        Recommend.Value = Recommend.Value.Replace($",{model.DictionaryName}", "").Replace($"{model.DictionaryName},", "").Replace($"{model.DictionaryName}", "");
+                        Recommend.Value = string.IsNullOrWhiteSpace(Recommend.Value) ? "" : Recommend.Value.Replace($"{Environment.NewLine + model.DictionaryContent}", "").Replace($"{model.DictionaryContent + Environment.NewLine}", "").Replace($"{model.DictionaryContent}", "");
                 }
             }
+        }
+        private void ClearSelectVisit(string type)
+        {
+            if (type == "1")
+                ObserveAnalysis.Value = null;
+            else if (type == "2")
+                Recommend.Value = null;
         }
         private void ShowVisitImgList()
         {
@@ -417,15 +507,34 @@ namespace ColposcopeManager.ViewModels.Cases
         }
         private void UpdateScore()
         {
+            if (string.IsNullOrWhiteSpace(RCI_BJF) && string.IsNullOrWhiteSpace(RCI_YSF) && string.IsNullOrWhiteSpace(RCI_XGF) && string.IsNullOrWhiteSpace(RCI_DFYF))
+            {
+                CurrentVisitResult.Value.RCI_TotalScore = null;
+                RCIScore.Value = null;
+                return;
+            }
+            int total = 0;
             if (!string.IsNullOrWhiteSpace(RCI_BJF))
+            {
                 CurrentVisitResult.Value.RCI_BJF = int.Parse(RCI_BJF);
+                total += (int)CurrentVisitResult.Value.RCI_BJF;
+            }
             if (!string.IsNullOrWhiteSpace(RCI_YSF))
+            {
                 CurrentVisitResult.Value.RCI_YSF = int.Parse(RCI_YSF);
+                total += (int)CurrentVisitResult.Value.RCI_YSF;
+            }
             if (!string.IsNullOrWhiteSpace(RCI_XGF))
+            {
                 CurrentVisitResult.Value.RCI_XGF = int.Parse(RCI_XGF);
+                total += (int)CurrentVisitResult.Value.RCI_XGF;
+            }
             if (!string.IsNullOrWhiteSpace(RCI_DFYF))
+            {
                 CurrentVisitResult.Value.RCI_DFYF = int.Parse(RCI_DFYF);
-            CurrentVisitResult.Value.RCI_TotalScore = CurrentVisitResult.Value.RCI_BJF + CurrentVisitResult.Value.RCI_YSF + CurrentVisitResult.Value.RCI_XGF + CurrentVisitResult.Value.RCI_DFYF;
+                total += (int)CurrentVisitResult.Value.RCI_DFYF;
+            }
+            CurrentVisitResult.Value.RCI_TotalScore = total;
             RCIScore.Value = CurrentVisitResult.Value.RCI_TotalScore.ToString();
         }
         private void PrintReport()

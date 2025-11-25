@@ -35,12 +35,14 @@ namespace ColposcopeManager.Views
             _eventAggregator = eventAggregator;
             // 在Window代码中订阅
             _eventAggregator.GetEvent<LoginSuccessEvent>().Subscribe(LoginSuccess);
+#if DEBUG
             Loaded += LoginView_Loaded;
+#endif
         }
 
         private void LoginView_Loaded(object sender, RoutedEventArgs e)
         {
-            var user1 = new UserModel("admin", "123456", 1,0);
+            var user1 = new UserModel("admin", "123456", 1, 0);
             _eventAggregator.GetEvent<LoginSuccessEvent>().Publish(user1);
         }
 
@@ -56,6 +58,20 @@ namespace ColposcopeManager.Views
             {
                 PasswordBoxAttached.SetPassword(pb, pb.Password);
             }
+        }
+
+        private void Register_Click(object sender, RoutedEventArgs e)
+        {
+            RegisterTip.Visibility = Visibility.Collapsed;
+            RegisterWindow rd = new RegisterWindow();
+            rd.Owner = this;
+            rd.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            rd.ShowDialog();
+        }
+
+        private void Window_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            this.DragMove();
         }
     }
 }

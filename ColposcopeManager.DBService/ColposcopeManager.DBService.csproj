@@ -1,17 +1,23 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
     <UseWPF>true</UseWPF>
+    <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ColposcopeManager.Core\ColposcopeManager.Core.csproj" />
-    <ProjectReference Include="..\DBBaseLibrary\DBBaseLibrary.csproj" />
+    <Compile Remove="DBModels\Dictionarys\DictionaryModel.cs" />
+    <Compile Remove="DBModels\Dictionarys\DictionaryViewModel.cs" />
   </ItemGroup>
 
   <ItemGroup>
     <Folder Include="DBDals\Visit\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ColposcopeManager.Core\ColposcopeManager.Core.csproj" />
+    <ProjectReference Include="..\DBBaseLibrary\DBBaseLibrary.csproj" />
   </ItemGroup>
 
 </Project>

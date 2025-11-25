@@ -29,6 +29,15 @@ namespace ColposcopeManager.ViewModels.Cases
         public BindObject<PatientModel> CurrentPatient { get; } = new PatientModel();
         public BindObject<VisitResultModel> CurrentVisitResult { get; } = new VisitResultModel();
         public BindObject<CaseViewModel> CaseModel { get; } = new CaseViewModel();
+        private string _HospitalName;
+        /// <summary>
+        /// 医院名称
+        /// </summary>
+        public string HospitalName
+        {
+            get => _HospitalName;
+            set => SetProperty(ref _HospitalName, value);
+        }
         private BitmapSource _VisitRCIImg1;
         public BitmapSource VisitRCIImg1
         {
@@ -148,6 +157,7 @@ namespace ColposcopeManager.ViewModels.Cases
         {
             base.OnNavigatedTo(navigationContext);
             _journal = navigationContext.NavigationService.Journal;
+            HospitalName = AppConfig.HospitalName;
             if (navigationContext.Parameters.TryGetValue("parameter", out Parameter parameter))
             {
                 CaseModel.Value = parameter._caseModel;

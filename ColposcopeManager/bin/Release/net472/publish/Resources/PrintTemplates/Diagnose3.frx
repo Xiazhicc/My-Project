@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Created="05/27/2024 10:43:07" ReportInfo.Modified="10/09/2025 09:32:42" ReportInfo.CreatorVersion="2013.2.5.0">
+  <Dictionary>
+    <BusinessObjectDataSource Name="Datas" ReferenceName="Datas" DataType="System.Int32" Enabled="true">
+      <Column Name="HospitalName" DataType="System.String" PropName="Title"/>
+      <Column Name="DoctorName" DataType="System.String" PropName="Doctor"/>
+      <Column Name="VisitDate" DataType="System.String" PropName="InspectionDate"/>
+      <Column Name="Patient_Name" DataType="System.String"/>
+      <Column Name="Patient_Sex" DataType="System.String"/>
+      <Column Name="Patient_Age" DataType="System.String"/>
+      <Column Name="Patient_LastMenstrualPeriod" DataType="System.String" PropName="Patient_Code"/>
+      <Column Name="Department" DataType="System.String"/>
+      <Column Name="Diagnosis" DataType="System.String"/>
+      <Column Name="PI_Analysis" DataType="System.String"/>
+      <Column Name="PI_Diagnosis" DataType="System.String"/>
+      <Column Name="PI_Suggestion" DataType="System.String"/>
+      <Column Name="VisitImage1" DataType="System.Byte[]" PropName="Image1" BindableControl="Picture"/>
+      <Column Name="RCI_BJ" DataType="System.String" PropName="Image1_Name"/>
+      <Column Name="VisitImage2" DataType="System.Byte[]" PropName="Image2" BindableControl="Picture"/>
+      <Column Name="RCI_YS" DataType="System.String" PropName="Image2_Name"/>
+      <Column Name="VisitImage3" DataType="System.Byte[]" PropName="Image3" BindableControl="Picture"/>
+      <Column Name="RCI_XG" DataType="System.String" PropName="Image3_Name"/>
+      <Column Name="VisitImage4" DataType="System.Byte[]" PropName="Image4" BindableControl="Picture"/>
+      <Column Name="RCI_DFY" DataType="System.String" PropName="Image4_Name"/>
+    </BusinessObjectDataSource>
+  </Dictionary>
+  <ReportPage Name="Page1" Guides="203.18,515.03,18.9,85.05,519.75,595.35,179.55,689.85,689.85,689.85,689.85">
+    <ReportTitleBand Name="ReportTitle1" Width="718.2" Height="102.06" Guides="14.17,51.97,18.9,28.35,18.9,18.9,28.35,28.35,28.35">
+      <TextObject Name="Text1" Left="184.28" Top="51.97" Width="420.52" Height="37.8" Anchor="Top" Text="电子阴道镜检查报告单" HorzAlign="Center" Font="宋体, 28pt, style=Bold"/>
+      <PictureObject Name="Picture5" Left="103.95" Top="4.72" Width="75.6" Height="75.6" DataColumn="Datas.HospitalLogo"/>
+      <TextObject Name="Text36" Left="184.28" Top="-4.73" Width="420.52" Height="75.6" Anchor="Top" Text="[Datas.HospitalName]" HorzAlign="Center" Font="宋体, 36pt, style=Bold"/>
+    </ReportTitleBand>
+    <PageHeaderBand Name="PageHeader1" Top="106.06" Width="718.2" Height="37.8" Guides="9.449997,47.25">
+      <TextObject Name="Text3" Left="500.85" Top="9.45" Width="207.9" Height="18.9" Text="检查日期:[Datas.VisitDate]" AutoWidth="true" HorzAlign="Right" Font="宋体, 14pt, style=Bold"/>
+      <LineObject Name="Line5" Top="37.8" Width="718.2" Border.Width="2"/>
+      <TextObject Name="Text37" Left="9.45" Top="9.45" Width="278.78" Height="18.9" Text="检查编号:[Datas.VisitNumber]" AutoWidth="true" Font="宋体, 14pt, style=Bold"/>
+    </PageHeaderBand>
+    <DataBand Name="Data1" Top="147.86" Width="718.2" Height="852.39" Guides="491.4,311.85,689.85,727.65" DataSource="Datas">
+      <TextObject Name="Text6" Left="9.45" Top="9.45" Width="184.28" Height="18.9" Text="姓    名:[Datas.Patient_Name]" Font="宋体, 12pt"/>
+      <TextObject Name="Text10" Left="510.3" Top="9.45" Width="198.45" Height="18.9" Text="年    龄:[Datas.Patient_Age]" Font="宋体, 12pt"/>
+      <TextObject Name="Text13" Left="9.45" Top="37.8" Width="184.28" Height="18.9" Text="初 复 诊:[Datas.VisitType]" Font="宋体, 12pt"/>
+      <TextObject Name="Text15" Left="264.6" Top="36.8" Width="179.55" Height="18.9" Text="检查部位:[Datas.InspectionBodyPart]" Font="宋体, 12pt"/>
+      <TextObject Name="Text17" Left="510.3" Top="37.8" Width="198.45" Height="18.9" Text="检查医师:[Datas.DoctorName]" Format="Date" Format.Format="d" Font="宋体, 12pt"/>
+      <TextObject Name="Text20" Left="85.05" Top="141.75" Width="623.7" Height="28.35" Text="[Datas.Diagnosis]" Font="宋体, 10pt"/>
+      <LineObject Name="Line2" Top="179.55" Width="718.2" Border.Width="2"/>
+      <PictureObject Name="Picture1" Left="47.25" Top="444.15" Width="302.4" Height="122.85" DataColumn="Datas.VisitImage1"/>
+      <PictureObject Name="Picture2" Left="9.45" Top="189" Width="132.32" Height="94.5" DataColumn="Datas.RCIImage1" TransparentColor="White"/>
+      <TextObject Name="Text32" Left="28.35" Top="291.06" Width="80.33" Height="13.23" Text="P0= 息肉" Font="宋体, 9pt"/>
+      <TextObject Name="Text2" Left="9.45" Top="738.99" Width="699.3" Height="37.8" Text="[Datas.PI_ObserveAnalysis]" Font="宋体, 10pt"/>
+      <TextObject Name="Text4" Left="9.45" Top="812.7" Width="699.3" Height="37.8" Text="[Datas.PI_Suggestion]" Font="宋体, 10pt"/>
+      <TextObject Name="Text35" Left="264.6" Top="9.45" Width="179.55" Height="18.9" Text="性    别:女" Font="宋体, 12pt"/>
+      <TextObject Name="Text38" Left="9.45" Top="66.15" Width="184.28" Height="18.9" Text="末次月经:[Datas.Patient_LastMenstrualPeriod]" AutoWidth="true" Font="宋体, 12pt"/>
+      <TextObject Name="Text39" Left="264.6" Top="66.15" Width="179.55" Height="18.9" Text="婚    否:[Datas.Patient_MaritalStatus]" Font="宋体, 12pt"/>
+      <TextObject Name="Text40" Left="85.05" Top="103.95" Width="623.7" Height="28.35" Text="[Datas.PatientNarration]" Font="宋体, 10pt"/>
+      <LineObject Name="Line4" Top="94.5" Width="718.2" Border.Width="2"/>
+      <LineObject Name="Line6" Top="434.7" Width="718.2" Border.Width="2"/>
+      <PictureObject Name="Picture6" Left="141.75" Top="189" Width="132.3" Height="94.5" DataColumn="Datas.RCIImage2"/>
+      <TextObject Name="Text41" Left="28.35" Top="349.65" Width="89.78" Height="13.23" Text="PG= 着色病变" Font="宋体, 9pt"/>
+      <TextObject Name="Text42" Left="28.35" Top="406.35" Width="89.78" Height="13.23" Text="B = 活检数量" Font="宋体, 9pt"/>
+      <TextObject Name="Text43" Left="141.75" Top="330.75" Width="89.78" Height="13.23" Text="I = 浸润性癌" Font="宋体, 9pt"/>
+      <TextObject Name="Text44" Left="141.75" Top="387.45" Width="89.78" Height="13.23" Text="M = 镶嵌" Font="宋体, 9pt"/>
+      <TextObject Name="Text45" Left="28.35" Top="309.96" Width="80.33" Height="13.23" Text="C = 湿疣" Font="宋体, 9pt"/>
+      <TextObject Name="Text46" Left="28.35" Top="368.55" Width="99.23" Height="13.23" Text="W = 醋酸白上皮" Font="宋体, 9pt"/>
+      <TextObject Name="Text47" Left="141.75" Top="292.95" Width="108.68" Height="13.23" Text="V = 非典型血管" Font="宋体, 9pt"/>
+      <TextObject Name="Text48" Left="141.75" Top="349.65" Width="108.68" Height="13.23" Text="G0= 腺口" Font="宋体, 9pt"/>
+      <TextObject Name="Text49" Left="141.75" Top="406.35" Width="122.85" Height="13.23" Text="X = 活检部位（点）" Font="宋体, 9pt"/>
+      <TextObject Name="Text50" Left="28.35" Top="328.86" Width="83.92" Height="13.23" Text="L = 粘膜白斑" Font="宋体, 9pt"/>
+      <TextObject Name="Text51" Left="28.35" Top="387.45" Width="84.1" Height="13.23" Text="P = 点状血管" Font="宋体, 9pt"/>
+      <TextObject Name="Text52" Left="141.75" Top="311.85" Width="83.92" Height="13.23" Text="E = 糜烂区" Font="宋体, 9pt"/>
+      <TextObject Name="Text53" Left="141.75" Top="368.55" Width="96.39" Height="13.23" Text="AT= 异常转化区" Font="宋体, 9pt"/>
+      <TextObject Name="Text54" Left="292.95" Top="217.35" Width="340.2" Height="37.8" Text="边界:[Datas.RCI_BJ]" Font="宋体, 12pt"/>
+      <TextObject Name="Text55" Left="292.95" Top="274.05" Width="340.2" Height="37.8" Text="颜色:[Datas.RCI_YS]" Font="宋体, 12pt"/>
+      <TextObject Name="Text56" Left="292.95" Top="330.75" Width="340.2" Height="37.8" Text="血管:[Datas.RCI_XG]" Font="宋体, 12pt"/>
+      <TextObject Name="Text57" Left="292.95" Top="387.45" Width="340.2" Height="37.8" Text="碘反应:[Datas.RCI_DFY]" Font="宋体, 12pt"/>
+      <TextObject Name="Text58" Left="647.33" Top="217.35" Width="61.42" Height="18.9" Text="得分:[Datas.RCI_BJF]" Font="宋体, 12pt"/>
+      <TextObject Name="Text59" Left="647.33" Top="274.05" Width="61.42" Height="18.9" Text="得分:[Datas.RCI_YSF]" Font="宋体, 12pt"/>
+      <TextObject Name="Text60" Left="647.33" Top="330.75" Width="61.42" Height="18.9" Text="得分:[Datas.RCI_XGF]" Font="宋体, 12pt"/>
+      <TextObject Name="Text61" Left="647.33" Top="387.45" Width="61.42" Height="18.9" Text="得分:[Datas.RCI_DFYF]" Font="宋体, 12pt"/>
+      <TextObject Name="Text62" Left="633.15" Top="189" Width="75.6" Height="18.9" Text="总得分:[Datas.RCI_TotalScore]" Font="宋体, 12pt"/>
+      <LineObject Name="Line7" Top="708.75" Width="718.2" Border.Width="2"/>
+      <TextObject Name="Text63" Left="9.45" Top="708.75" Width="103.95" Height="18.9" Text="阴道镜所见" Font="微软雅黑, 12pt, style=Bold" TextFill.Color="23, 73, 160"/>
+      <LineObject Name="Line8" Top="784.35" Width="718.2" Border.Width="2"/>
+      <TextObject Name="Text65" Left="9.45" Top="790.02" Width="103.95" Height="18.9" Text="诊断意见" Font="微软雅黑, 12pt, style=Bold" TextFill.Color="23, 73, 160"/>
+      <TextObject Name="Text66" Left="292.95" Top="189" Width="103.95" Height="18.9" Text="RCI评估：" Font="微软雅黑, 12pt, style=Bold" TextFill.Color="23, 73, 160"/>
+      <PictureObject Name="Picture7" Left="368.55" Top="444.15" Width="302.4" Height="122.85" DataColumn="Datas.VisitImage2"/>
+      <PictureObject Name="Picture8" Left="47.25" Top="576.45" Width="302.4" Height="122.85" DataColumn="Datas.VisitImage3"/>
+      <PictureObject Name="Picture9" Left="368.55" Top="576.45" Width="302.4" Height="122.85" DataColumn="Datas.VisitImage4"/>
+      <TextObject Name="Text67" Left="9.45" Top="103.95" Width="85.05" Height="18.9" Text="患者主诉:" Font="微软雅黑, 12pt, style=Bold" TextFill.Color="23, 73, 160"/>
+      <TextObject Name="Text68" Left="9.45" Top="141.75" Width="85.05" Height="18.9" Text="患者主诉:" Font="微软雅黑, 12pt, style=Bold" TextFill.Color="23, 73, 160"/>
+    </DataBand>
+    <PageFooterBand Name="PageFooter1" Top="1004.25" Width="718.2" Height="37.8">
+      <LineObject Name="Line3" Width="718.2" Border.Width="2"/>
+      <TextObject Name="Text30" Left="519.75" Top="9.45" Width="189" Height="18.9" Text="诊断医生：[Datas.DoctorName]" Format="Date" Format.Format="d" HorzAlign="Right" Font="宋体, 9pt"/>
+      <TextObject Name="Text31" Left="9.45" Top="9.45" Width="349.65" Height="18.9" Text="(本报告单内容仅供参考，如有不符请及时与报告者联系)" Font="宋体, 8pt"/>
+    </PageFooterBand>
+  </ReportPage>
+</Report>

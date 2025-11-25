@@ -54,5 +54,10 @@ namespace ColposcopeManager.Core.Dialogs
             //    new AlertDialog("info", message).ShowDialog();
             //});
         }
+
+        public static void SetHospitalName()
+        {
+            new SetHospitalNameDialog().Show();
+        }
     }
 }

@@ -123,6 +123,12 @@ namespace ColposcopeManager.ViewModels.Settings
         private void UpdateAppConfig()
         {
             AppConfig.HospitalName = HospitalName;
+            if (AppConfig.ImageSavePath != ImageSavePath)
+            {
+                UtilsCommon.CopyDirectory(AppConfig.ImageSavePath, ImageSavePath);
+                if (!IsSaveOriginalImage)
+                    UtilsCommon.DelectDir(AppConfig.ImageSavePath);
+            }
             AppConfig.ImageSavePath = ImageSavePath;
             AppConfig.IsAutoClearTempFiles = IsAutoClearTempFiles;
             AppConfig.IsSaveOriginalImage = IsSaveOriginalImage;

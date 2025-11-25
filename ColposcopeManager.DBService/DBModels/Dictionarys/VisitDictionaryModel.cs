@@ -18,6 +18,11 @@ namespace ColposcopeManager.DBService.DBModels.Dictionarys
         [Column("DictionaryName")]
         public string DictionaryName { get; set; }
         /// <summary>
+        /// 术语内容
+        /// </summary>
+        [Column("DictionaryContent")]
+        public string DictionaryContent { get; set; }
+        /// <summary>
         /// 类型名称
         /// </summary>
         [Column("TypeName")]
@@ -60,6 +65,7 @@ namespace ColposcopeManager.DBService.DBModels.Dictionarys
 
     public class VisitDictionaryViewModel : VisitDictionaryModel
     {
+        public string CreatorName { get; set; }
         public string ParentDictionaryName { get; set; }
         private bool _isSelected;
         public bool IsSelected
@@ -68,5 +74,6 @@ namespace ColposcopeManager.DBService.DBModels.Dictionarys
             set => SetProperty(ref _isSelected, value);
         }
         public List<VisitDictionaryViewModel> Items { get; set; }
+        public List<VisitDictionaryViewModel> ParentItems { get; set; }
     }
 }

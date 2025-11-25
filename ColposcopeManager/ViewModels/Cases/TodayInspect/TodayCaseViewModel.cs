@@ -86,6 +86,7 @@ namespace ColposcopeManager.ViewModels.Cases.TodayInspect
                 Core.Dialogs.Dialog.Error("暂无权限，可联系管理员开通相关权限");
                 return;
             }
+            //_dialogService.ShowDialog("");
             _dialogService.ShowDialog(NavigateViewConfig.EditCaseDialogView, null, result =>
             {
                 if (result.Result == ButtonResult.OK)

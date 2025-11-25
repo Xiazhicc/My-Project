@@ -15,6 +15,8 @@
         <fk:CommandProxy x:Key="CloseDialogCommand" Command="{Binding CancelCommand}"/>
         <fk:CommandProxy x:Key="AddPatientCommand" Command="{Binding AddPatientCommand}"/>
         <fk:CommandProxy x:Key="SelectedCommand" Command="{Binding SelectedCommand}"/>
+        <fk:CommandProxy x:Key="SelectVisitItemCommand" Command="{Binding SelectVisitItemCommand}"/>
+        <fk:CommandProxy x:Key="ReturnPreLevelCommand" Command="{Binding ReturnPreLevelCommand}"/>
         <Style x:Key="HCComboBox" TargetType="{x:Type hc:ComboBox}" BasedOn="{StaticResource ComboBoxExtend}">
             <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
             <Setter Property="hc:TitleElement.TitleWidth" Value="70"/>
@@ -23,15 +25,37 @@
         <Style x:Key="HCTextBox2" TargetType="{x:Type hc:TextBox}" BasedOn="{StaticResource TextBoxExtend}">
             <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
             <Setter Property="hc:TitleElement.TitleWidth" Value="70"/>
-            <Setter Property="hc:InfoElement.Placeholder" Value="50字以内"/>
             <Setter Property="Padding" Value="5"/>
             <Setter Property="Margin" Value="10 0"/>
-            <Setter Property="MaxLength" Value="50"/>
+            <Setter Property="MaxLength" Value="20"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="VerticalContentAlignment" Value="Top"/>
         </Style>
-        <Style x:Key="MenuItem_Style" TargetType="{x:Type ctrl:ColorButton}" BasedOn="{StaticResource MenuItem_Style1}">
-            <Setter Property="Margin" Value="10"/>
+        <Style x:Key="MenuItem_Style" TargetType="{x:Type ctrl:ColorButton}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="IsMouseOverBackground" Value="Transparent"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Margin" Value="8 5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ctrl:ColorButton}">
+                        <Border x:Name="border" CornerRadius="{TemplateBinding CornerRadius}" Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"    SnapsToDevicePixels="true">
+                            <TextBlock  Text="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Foreground" Value="#4d8bec"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Foreground" Value="#4d8bec"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
         <Style x:Key="CaseComboBoxStyle" TargetType="{x:Type ctrl:SearchableComboBox}" BasedOn="{StaticResource ComboBoxStyle1}">
             <Setter Property="ComboBoxWidth" Value="170"/>
@@ -44,6 +68,11 @@
             <Setter Property="Height" Value="35"/>
             <Setter Property="Margin" Value="0 0 15 0"/>
         </Style>
+        <Style x:Key="FormItemHorizontal" BasedOn="{StaticResource GroupBoxOriginal}" TargetType="{x:Type GroupBox}">
+            <Setter Property="hc:TitleElement.TitlePlacement" Value="Left" />
+            <Setter Property="hc:TitleElement.TitleWidth" Value="70"/>
+            <Setter Property="Margin" Value="10 8 10 0"/>
+        </Style>
     </UserControl.Resources>
     <Border Background="White" CornerRadius="15" Width="600" VerticalAlignment="Center" HorizontalAlignment="Center">
         <Border.Effect>
@@ -53,7 +82,6 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="2*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <!-- 标题 -->
@@ -63,9 +91,30 @@
             <!-- 内容 -->
             <StackPanel Grid.Row="1">
                 <hc:UniformSpacingPanel Margin="0,8" Orientation="Vertical" VerticalSpacing="10">
-                    <hc:ComboBox hc:TitleElement.Title="所属类型：" Style="{StaticResource HCComboBox}" ItemsSource="{Binding TypeItems.Value}" DisplayMemberPath="DictionaryName" 
-                                 SelectedItem="{Binding CurrentType.Value,Mode=TwoWay}"/>
+                    <GroupBox Header="所属父级：" Style="{StaticResource FormItemHorizontal}">
+                        <Border Padding="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Background="#fefefe">
+                            <hc:UniformSpacingPanel Orientation="Vertical">
+                                <hc:ScrollViewer VerticalScrollBarVisibility="Auto" Height="120">
+                                    <ItemsControl d:ItemsSource="{d:SampleData ItemCount=20}" ItemsSource="{Binding TypeItems.Value}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <ctrl:ColorButton Style="{StaticResource MenuItem_Style}" Content="{Binding DictionaryName}" IsSelected="{Binding IsSelected}" Command="{StaticResource SelectVisitItemCommand}" CommandParameter="{Binding }"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </hc:ScrollViewer>
+                                <Button Content="上一级" Margin="5 2" Command="{StaticResource ReturnPreLevelCommand}" IsEnabled="{Binding IsBackPreLevel.Value}"/>
+                            </hc:UniformSpacingPanel>
+                        </Border>
+                    </GroupBox>
+                    <hc:ComboBox hc:TitleElement.Title="所属类型：" Style="{StaticResource HCComboBox}" ItemsSource="{Binding Source={x:Static config:PopupConfigs.VisitMenuTypes}}" SelectedItem="{Binding CurrentType.Value,Mode=TwoWay}"/>
                     <hc:TextBox hc:TitleElement.Title="术语名称：" Text="{Binding CurrentModel.Value.DictionaryName}" Style="{StaticResource HCTextBox2}"/>
+                    <hc:TextBox hc:TitleElement.Title="术语内容：" hc:InfoElement.Placeholder="" Margin="10 8 10 0" Text="{Binding CurrentModel.Value.DictionaryContent}" Style="{StaticResource HCTextBox2}" Height="100" MaxLength="500"/>
                 </hc:UniformSpacingPanel>
             </StackPanel>
             <!-- 操作按钮 -->

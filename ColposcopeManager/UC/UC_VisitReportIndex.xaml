@@ -13,6 +13,7 @@
              xmlns:UC="clr-namespace:ColposcopeManager.UC"
              mc:Ignorable="d" >
     <UserControl.Resources>
+        <fk:CommandProxy x:Key="ClearCommand" Command="{Binding ClearCommand}"/>
         <Style x:Key="HCTextBox" TargetType="{x:Type hc:TextBox}" BasedOn="{StaticResource TextBoxExtend}">
             <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
             <Setter Property="hc:TitleElement.TitleWidth" Value="60"/>
@@ -61,7 +62,7 @@
                     </Border.Background>
                 </Border>
                 <StackPanel VerticalAlignment="Center" Margin="10 0 0 0">
-                    <TextBlock Text="某某某医院" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Foreground="#19499d"/>
+                    <TextBlock Text="{Binding HospitalName}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24" Foreground="#19499d"/>
                     <TextBlock Text="电子阴道镜检查报告单" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Foreground="#19499d"/>
                 </StackPanel>
             </StackPanel>
@@ -131,14 +132,22 @@
         <UC:UC_VisitReport3 x:Name="VisitReport3" Visibility="{Binding CurrentReportType,Converter={StaticResource ObjectToVisibilityConverter},ConverterParameter=四幅}"/>
         <Border BorderBrush="#a8a8a8" BorderThickness="0,0,0,1">
             <StackPanel Margin="10,3,10,3">
-                <TextBlock Text="阴道镜所见" Foreground="#1749a0" Margin="0,0,0,0" FontSize="16"/>
-                <TextBox Height="140" Padding="5" Text="{Binding ObserveAnalysis.Value}" VerticalContentAlignment="Top" TextWrapping="Wrap" TextAlignment="Left" VerticalAlignment="Top"/>
+                <DockPanel LastChildFill="False">
+                    <TextBlock Text="阴道镜所见" Foreground="#1749a0" FontSize="16"/>
+                    <Button DockPanel.Dock="Right" Content="清除" Command="{StaticResource ClearCommand}" CommandParameter="1"/>
+                </DockPanel>
+                <hc:TextBox hc:InfoElement.Placeholder="500字以内" Text="{Binding ObserveAnalysis.Value}" Height="140" Padding="5" VerticalContentAlignment="Top" TextWrapping="Wrap" 
+                            TextAlignment="Left" VerticalAlignment="Top" MaxLength="400"/>
             </StackPanel>
         </Border>
         <Border Grid.Row="6" BorderBrush="#a8a8a8" BorderThickness="0,0,0,0" VerticalAlignment="Center">
             <StackPanel Margin="10,3,10,3">
-                <TextBlock Text="诊断意见" Foreground="#1749a0" Margin="0,0,0,0" FontSize="16"/>
-                <TextBox Height="80" Padding="5" Text="{Binding Recommend.Value}" VerticalContentAlignment="Top" TextWrapping="Wrap" TextAlignment="Left" VerticalAlignment="Top"/>
+                <DockPanel LastChildFill="False">
+                    <TextBlock Text="诊断意见" Foreground="#1749a0" FontSize="16"/>
+                    <Button DockPanel.Dock="Right" Content="清除" Command="{StaticResource ClearCommand}" CommandParameter="2"/>
+                </DockPanel>
+                <hc:TextBox hc:InfoElement.Placeholder="150字以内" Text="{Binding Recommend.Value}" Height="80" Padding="5" VerticalContentAlignment="Top" TextWrapping="Wrap" 
+                            TextAlignment="Left" VerticalAlignment="Top" MaxLength="150"/>
             </StackPanel>
         </Border>
         <Border Grid.Row="7" BorderBrush="#a8a8a8" BorderThickness="0 1 0 0" Padding="0 3 0 0">

@@ -28,13 +28,14 @@ namespace ColposcopeManager.ViewModels.PatientManage
             get => DateTime.TryParse(_birthdayString, out var date) ? date : (DateTime?)null;
             set => SetProperty(ref _birthdayString, value.ToString());
         }
-        public BindObject<string> IDType { get; }
+        public BindObject<string> IDType { get; } = new BindObject<string>();
         public bool IsEdit = false;
         #endregion
         #region 定义方法
         #endregion
         private readonly IPatientService _patientService;
         private readonly IUserSessionService _userSession;
+
         public EditPatientDialogViewModel(IPatientService patientService, IUserSessionService userSession)
         {
             _patientService = patientService;
@@ -42,62 +43,177 @@ namespace ColposcopeManager.ViewModels.PatientManage
         }
         public bool ValidatePatient(PatientModel patient, out string errorMessage)
         {
-            if (!Validator.Required(patient.Name, "患者名称", out errorMessage) || !Validator.RegexMatch(patient.Name, Validator.NameRegex, "姓名只能包含汉字,英文,长度在1-10之间", out errorMessage))
+            errorMessage = string.Empty;
+
+            if (patient == null)
             {
+                errorMessage = "患者信息为空，请重新输入。";
                 return false;
             }
-            if (!string.IsNullOrWhiteSpace(patient.PhoneNumber) && !Validator.RegexMatch(patient.PhoneNumber, Validator.Phone, "不是合格的手机号", out errorMessage))
+
+            if (string.IsNullOrWhiteSpace(patient.Name))
             {
+                errorMessage = "患者姓名不能为空。";
                 return false;
             }
-            if (!string.IsNullOrWhiteSpace(patient.IDCardNumber))
+            if (!Validator.RegexMatch(patient.Name, Validator.NameRegex, "姓名只能包含汉字或英文，长度1~10个字符。", out errorMessage))
+                return false;
+
+            if (string.IsNullOrWhiteSpace(patient.PhoneNumber))
             {
-                if (patient.IDCardNumber.Length < 5)
-                {
-                    if (!Validator.ValidateChineseIdNumberLast4(patient.IDCardNumber, out errorMessage))
+                errorMessage = "联系电话不能为空。";
+                return false;
+            }
+            if (!Validator.RegexMatch(patient.PhoneNumber.Trim(), Validator.Phone, "联系电话格式不正确，应为11位手机号。", out errorMessage))
+                return false;
+
+            if (string.IsNullOrWhiteSpace(IDType.Value))
+            {
+                errorMessage = "证件类型不能为空。";
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(patient.IDCardNumber))
+            {
+                errorMessage = "证件号码不能为空。";
+                return false;
+            }
+
+            // ====== 新增生日验证 ======
+            if (string.IsNullOrWhiteSpace(patient.Birthday))
+            {
+                errorMessage = "出生日期不能为空。";
+                return false;
+            }
+
+            if (!DateTime.TryParse(patient.Birthday, out DateTime birthDate))
+            {
+                errorMessage = "出生日期格式不正确。";
+                return false;
+            }
+
+            if (birthDate > DateTime.Today)
+            {
+                errorMessage = "出生日期不能晚于今天。";
+                return false;
+            }
+
+            int age = DateTime.Today.Year - birthDate.Year;
+            if (birthDate > DateTime.Today.AddYears(-age)) age--;
+            if (age < 14)
+            {
+                errorMessage = "患者年龄不能小于14周岁。";
+                return false;
+            }
+            // ====== 生日验证结束 ======
+
+            switch (IDType.Value.Trim())
+            {
+                case "居民身份证":
+                    if (!Validator.ValidateChineseIdNumber(patient.IDCardNumber.Trim(), out errorMessage))
+                    {
+                        if (string.IsNullOrWhiteSpace(errorMessage))
+                            errorMessage = "身份证号码格式或地区码不正确。";
                         return false;
-                }
-                else if (!Validator.ValidateChineseIdNumber(patient.IDCardNumber, out errorMessage))
-                    return false;
+                    }
+                    string idBirthPart = patient.IDCardNumber.Substring(6, 8); // 从身份证取出 yyyyMMdd
+                    if (DateTime.TryParseExact(idBirthPart, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out DateTime idBirth)
+                        && DateTime.TryParse(patient.Birthday, out DateTime formBirth))
+                    {
+                        if (idBirth.Date != formBirth.Date)
+                        {
+                            errorMessage = "身份证号码不合法:出生日期与填写的出生日期不一致。";
+                            return false;
+                        }
+                    }
+                    break;
+
+                case "护照":
+                case "港澳居民来往内地通行证":
+                case "台湾居民来往大陆通行证":
+                    if (!Validator.ValidateInternationalPassportValidator(patient.IDCardNumber.Trim(), out errorMessage))
+                    {
+                        if (string.IsNullOrWhiteSpace(errorMessage))
+                            errorMessage = "护照或通行证号码格式不正确。";
+                        return false;
+                    }
+                    break;
+                default:
+                    break;
             }
+
+            if (string.IsNullOrWhiteSpace(patient.BloodType))
+            {
+                errorMessage = "血型不能为空。";
+                return false;
+            }
+
+            errorMessage = string.Empty;
             return true;
         }
+
+
+
         public override void Confirm()
         {
-            string errorMsg = "";
-            if (CurrentPatient.Value != null)
+            if (CurrentPatient.Value == null)
             {
-                if (Birthday == null)
-                {
-                    Core.Dialogs.Dialog.Error("请选择患者的出生日期");
-                    return;
-                }
-                CurrentPatient.Value.Birthday = Birthday?.ToString("yyyy/MM/dd");
-                if (!ValidatePatient(CurrentPatient.Value, out errorMsg))
-                {
-                    Core.Dialogs.Dialog.Error(errorMsg);
-                    return;
-                }
-                if (string.IsNullOrWhiteSpace(CurrentPatient.Value.PatientNumber))
-                {
-                    var msg = _patientService.AddPatient(CurrentPatient.Value);
-                    if (msg == "ok")
-                        Core.Dialogs.Dialog.Info("保存成功", $"患者{CurrentPatient.Value.Name}添加成功");
-                    else
-                        Core.Dialogs.Dialog.Info("保存失败", $"患者{CurrentPatient.Value.Name}添加失败");
-                }
-                else
-                {
-                    var msg = _patientService.UpdatePatient(CurrentPatient.Value);
-                    if (msg == "ok")
-                        Core.Dialogs.Dialog.Info("保存成功", $"患者{CurrentPatient.Value.Name}修改成功");
-                    else
-                        Core.Dialogs.Dialog.Info("保存失败", $"患者{CurrentPatient.Value.Name}修改失败");
-                }
-                var result = new DialogResult(ButtonResult.OK);
-                OnRequestClose(result);
+                Core.Dialogs.Dialog.Error("患者信息为空，请重新输入");
+                return;
             }
+
+            List<string> missingFields = new List<string>();
+
+            if (Birthday == null)
+                missingFields.Add("出生日期");
+
+            if (string.IsNullOrWhiteSpace(CurrentPatient.Value.PhoneNumber))
+                missingFields.Add("联系电话");
+
+            if (string.IsNullOrEmpty(IDType.Value))
+                missingFields.Add("证件类型");
+
+            if (string.IsNullOrWhiteSpace(CurrentPatient.Value.IDCardNumber))
+                missingFields.Add("证件号码");
+
+            if (string.IsNullOrEmpty(CurrentPatient.Value.BloodType))
+                missingFields.Add("血型");
+
+            if (missingFields.Count > 0)
+            {
+                string message = "以下必填项未填写：\n" + string.Join("\n", missingFields);
+                Core.Dialogs.Dialog.Error(message);
+                return;
+            }
+
+            CurrentPatient.Value.Birthday = Birthday?.ToString("yyyy/MM/dd");
+
+            if (!ValidatePatient(CurrentPatient.Value, out string errorMsg))
+            {
+                Core.Dialogs.Dialog.Error(errorMsg);
+                return;
+            }
+            string msg;
+            if (string.IsNullOrWhiteSpace(CurrentPatient.Value.PatientNumber))
+            {
+                msg = _patientService.AddPatient(CurrentPatient.Value);
+                if (msg == "ok")
+                    Core.Dialogs.Dialog.Info("保存成功", $"患者 {CurrentPatient.Value.Name} 添加成功");
+                else
+                    Core.Dialogs.Dialog.Error("保存失败", $"患者 {CurrentPatient.Value.Name} 添加失败");
+            }
+            else
+            {
+                msg = _patientService.UpdatePatient(CurrentPatient.Value);
+                if (msg == "ok")
+                    Core.Dialogs.Dialog.Info("保存成功", $"患者 {CurrentPatient.Value.Name} 修改成功");
+                else
+                    Core.Dialogs.Dialog.Error("保存失败", $"患者 {CurrentPatient.Value.Name} 修改失败");
+            }
+            var result = new DialogResult(ButtonResult.OK);
+            OnRequestClose(result);
         }
+
 
         public override void InitData(IDialogParameters parameters)
         {

@@ -1,4 +1,5 @@
 ﻿using ColposcopeManager.Configs;
+using ColposcopeManager.Core.Configs;
 using ColposcopeManager.Core.Logger;
 using ColposcopeManager.Core.Services;
 using ColposcopeManager.Core.Utils;
@@ -39,7 +40,6 @@ namespace ColposcopeManager
         protected override Window CreateShell()
         {
             var mainWindow = Container.Resolve<MainWindow>();
-            // 先不创建主窗口，先显示登录窗口
             return mainWindow;
         }
 
@@ -54,35 +54,17 @@ namespace ColposcopeManager
         {
             try
             {
-#if DEBUG && true
+                AppConfigHelper.InitAppConfig();
                 LoginView loginView = Container.Resolve<LoginView>();
                 if (loginView.ShowDialog() is true)
                 {
                     // 登录成功，显示主窗口
                     base.OnInitialized();
                     NLogger.Instance.Info("登录成功");
-                    AppConfigHelper.InitAppConfig();
+                    if (string.IsNullOrWhiteSpace(AppConfig.HospitalName))
+                        Core.Dialogs.Dialog.SetHospitalName();
                 }
-                //if (loginView.ShowDialog() is true)
-                //{
-                //    base.OnInitialized();
-                //    var regionManager = Container.Resolve<IRegionManager>();
-                //    regionManager.RequestNavigate("ContentRegion", "HomeView");
-                //}
-                //else
-                //{
-                //    Current.Shutdown();
-                //}
-#else
-            				Login loginView = IocManager.Resolve<Login>();
-            				if (!(loginView.ShowDialog() is true))
-            				{
-            					return;
-            				}
-            				base.OnInitialized();
-#endif
             }
-
             catch (Exception ex)
             {
                 NLogger.Instance.Error(ex);

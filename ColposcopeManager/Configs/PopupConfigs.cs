@@ -74,7 +74,6 @@ namespace ColposcopeManager.Configs
         /// 检查身体部位
         /// </summary>
         public static List<string> ReportTypes = new List<string> { "单幅", "双幅", "四幅" };
-
         public static List<string> BJTypes = new List<string> { "湿疣状微乳头边界", "模糊醋酸白色上皮", "凝絮状或羽毛状边缘", "成角状,粗糙的病变", "卫星状病变与醋酸白色上皮延伸超过移行带",
             "病变规则伴光滑,挺直的边缘", "成卷的削皮样边缘" , "不同外表的区域间有内部分界" , "溃疡" };
         public static List<string> YSTypes = new List<string> { "发亮的雪白色,醋酸白色化模糊(半透明)", "中等阴暗色(亮灰色)", "阴暗,砺白色或黄色(非透明)" };
@@ -82,6 +81,7 @@ namespace ColposcopeManager.Configs
         public static List<string> DFYTypes = new List<string> { "整个宫颈为暗棕色(阳性染色)", "部分区域染成浅棕色或黄色(阴性染色)", "无染色呈现" };
         public static List<string> ScoreTypes = new List<string> { "0", "1", "2" };
         public static string[] Print_Diagnose_Templates { get; set; } = { $"{UtilsCommon.BasePath}Resources/PrintTemplates/Diagnose1.frx", $"{UtilsCommon.BasePath}Resources/PrintTemplates/Diagnose2.frx", $"{UtilsCommon.BasePath}Resources/PrintTemplates/Diagnose3.frx" };
+        public static List<string> VisitMenuTypes = new List<string> { "描述", "意见" };
     }
     public class AgeCalculator
     {

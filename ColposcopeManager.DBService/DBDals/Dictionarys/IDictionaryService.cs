@@ -41,7 +41,7 @@ namespace ColposcopeManager.DBService.DBDals.Dictionarys
         /// </summary>
         /// <param name="parentId"></param>
         /// <returns></returns>
-        int GetVisitDictionaryListTotal(int parentId);
+        int GetVisitDictionaryListTotal(int parentId, string type);
         /// <summary>
         /// 分页获取对应类别字典数据集
         /// </summary>
@@ -49,7 +49,7 @@ namespace ColposcopeManager.DBService.DBDals.Dictionarys
         /// <param name="pageSize"></param>
         /// <param name="parentId"></param>
         /// <returns></returns>
-        List<VisitDictionaryViewModel> GetVisitDictionaryList(int pageNumber, int pageSize, int parentId);
+        List<VisitDictionaryViewModel> GetVisitDictionaryList(int pageNumber, int pageSize, int parentId, string type);
         List<SystemDictionaryModel> GetSystemDictionaries(int type);
         List<RoleDictionaryModel> GetRoleDictionaries(int role);
         List<UserAuthorityViewModel> GetUserAuthorities(int pageNumber, int pageSize);
@@ -115,12 +115,14 @@ namespace ColposcopeManager.DBService.DBDals.Dictionarys
             else
                 return false;
         }
-        public int GetVisitDictionaryListTotal(int parentId)
+        public int GetVisitDictionaryListTotal(int parentId, string type)
         {
             int total = 0;
             try
             {
-                string whereSql = parentId > 0 ? $" and ParentId={parentId}" : "and ParentId>0 ";
+                string whereSql = parentId > 0 ? $" and ParentId={parentId}" : "";
+                if (!string.IsNullOrWhiteSpace(type))
+                    whereSql += $" and TypeName=\"{type}\"";
                 string sql = $"select count(*) from {tableName} where State=1 {whereSql}";
                 DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, null);
                 if (null != ds && null != ds.Tables && ds.Tables.Count > 0 && ds.Tables[0] != null && ds.Tables[0].Rows.Count > 0)
@@ -133,12 +135,14 @@ namespace ColposcopeManager.DBService.DBDals.Dictionarys
             }
             return total;
         }
-        public List<VisitDictionaryViewModel> GetVisitDictionaryList(int pageNumber, int pageSize, int parentId)
+        public List<VisitDictionaryViewModel> GetVisitDictionaryList(int pageNumber, int pageSize, int parentId, string type)
         {
             int startNumber = (pageNumber - 1) * pageSize;
             int endNumber = pageNumber * pageSize;
-            string whereSql = parentId > 0 ? $" and a.ParentId={parentId}" : "and a.ParentId>0 ";
-            string sql = $@"select a.*,u.Name DoctorName from {tableName} a left join user_info_accounts u on a.CreatorId=u.UserName where a.State=1 {whereSql} order by a.CreationTime desc limit {pageSize} offset {startNumber}";
+            string whereSql = parentId > 0 ? $" and a.ParentId={parentId}" : "";
+            if (!string.IsNullOrWhiteSpace(type))
+                whereSql += $" and a.TypeName=\"{type}\"";
+            string sql = $@"select a.*,u.Name CreatorName,b.DictionaryName ParentDictionaryName from {tableName} a left join user_info_visitdictionary b on a.ParentId=b.Id left join user_info_accounts u on a.CreatorId=u.UserName where a.State=1 {whereSql} order by a.CreationTime desc limit {pageSize} offset {startNumber}";
             DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, null);
             List<VisitDictionaryViewModel> list = BuildDataSet.BuildGetList2(typeof(VisitDictionaryViewModel), ds).Cast<VisitDictionaryViewModel>().ToList();
             return list;

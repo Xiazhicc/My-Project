@@ -9,7 +9,7 @@
         WindowStyle="None"
         AllowsTransparency="True"
         WindowStartupLocation="CenterScreen"
-        Title="ConfirmDialog" Width="430" Height="250" Background="Transparent">
+        Title="提示" Width="430" Height="250" Background="Transparent">
     <Border Height="220" Width="400" Background="#fefefe" BorderThickness="0" CornerRadius="8">
         <Border.Effect>
             <DropShadowEffect Color="#40000000" Direction="320" ShadowDepth="0" Opacity="0.5" BlurRadius="15"/>

@@ -140,7 +140,7 @@ namespace ColposcopeManager.DBService.DBDals.Case
                 if (!string.IsNullOrWhiteSpace(inspection))
                     whereSql += $"and vr.InspectionBodyPart like \"%{inspection}%\"";
                 string sql = $@"select count(*) from user_info_cases a inner join user_info_patients p on a.PatientNumber=p.PatientNumber inner join user_info_accounts u on a.DoctorId=u.UserName 
-left join user_info_visitresult vr on a.VisitNumber=vr.VisitNumber where a.State=1 {whereSql}";
+                left join user_info_visitresult vr on a.VisitNumber=vr.VisitNumber where a.State=1 {whereSql}";
                 DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, null);
                 if (null != ds && null != ds.Tables && ds.Tables.Count > 0 && ds.Tables[0] != null && ds.Tables[0].Rows.Count > 0)
                 {
@@ -177,8 +177,8 @@ left join user_info_visitresult vr on a.VisitNumber=vr.VisitNumber where a.State
             if (!string.IsNullOrWhiteSpace(inspection))
                 whereSql += $"and vr.InspectionBodyPart like \"%{inspection}%\"";
             string sql = $@"select a.*,p.Name PatientName,u.Name DoctorName,vr.InspectionBodyPart,vr.Diagnosis from user_info_cases a inner join user_info_patients p on a.PatientNumber=p.PatientNumber 
-inner join user_info_accounts u on a.DoctorId=u.UserName 
-left join user_info_visitresult vr on a.VisitNumber=vr.VisitNumber where a.State=1 {whereSql} order by a.CreationTime desc limit {pageSize} offset {startNumber}";
+            inner join user_info_accounts u on a.DoctorId=u.UserName 
+            left join user_info_visitresult vr on a.VisitNumber=vr.VisitNumber where a.State=1 {whereSql} order by a.CreationTime desc limit {pageSize} offset {startNumber}";
             DataSet ds = DatabaseAdapter.QueryWithConditions(dbType, connectionString, ref sql, null);
             List<CaseViewModel> list = BuildDataSet.BuildGetList2(typeof(CaseViewModel), ds).Cast<CaseViewModel>().ToList();
             return list;
@@ -206,7 +206,9 @@ left join user_info_visitresult vr on a.VisitNumber=vr.VisitNumber where a.State
                 return list.Last();
             else
                 return new CaseViewModel();
+
         }
+
         public List<VisitImagesViewModel> GetVisitImages(string visitId)
         {
             string sql = $"select * from user_info_visitimages ";

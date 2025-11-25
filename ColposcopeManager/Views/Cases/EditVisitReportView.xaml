@@ -22,6 +22,7 @@
         <fk:CommandProxy x:Key="ShowVisitImgListCommand" Command="{Binding ShowVisitImgListCommand}"/>
         <fk:CommandProxy x:Key="SaveControlCommand" Command="{Binding SaveControlCommand}"/>
         <fk:CommandProxy x:Key="PrintReportCommand" Command="{Binding PrintReportCommand}"/>
+        <fk:CommandProxy x:Key="ReturnPreLevelCommand" Command="{Binding ReturnPreLevelCommand}"/>
         <Style x:Key="HCTextBox" TargetType="{x:Type hc:TextBox}" BasedOn="{StaticResource TextBoxExtend}">
             <Setter Property="hc:TitleElement.TitlePlacement" Value="Left"/>
             <Setter Property="hc:TitleElement.TitleWidth" Value="60"/>
@@ -149,12 +150,15 @@
                                 </hc:ScrollViewer>
                             </Border>
                         </GroupBox>
-                        <GroupBox Header="观察所见" Style="{StaticResource FormItemHorizontal}" hc:TitleElement.TitleWidth="60">
+                        <GroupBox Header="描述模板" Style="{StaticResource FormItemHorizontal}" hc:TitleElement.TitleWidth="60">
                             <Border Padding="5" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Background="#fefefe">
                                 <hc:UniformSpacingPanel Orientation="Vertical">
-                                    <ComboBox Margin="0 0 0 5" ItemsSource="{Binding TermDictionaryList.Value}" DisplayMemberPath="DictionaryName" SelectedItem="{Binding CurrentTermModel.Value, Mode=TwoWay}"/>
-                                    <hc:ScrollViewer VerticalScrollBarVisibility="Auto" Height="200">
-                                        <ItemsControl d:ItemsSource="{d:SampleData ItemCount=20}" ItemsSource="{Binding CurrentTermModel.Value.Items}">
+                                    <DockPanel Margin="0 0 0 5">
+                                        <Button DockPanel.Dock="Right" Content="上一级" Command="{StaticResource ReturnPreLevelCommand}" Margin="10 0 0 0" IsEnabled="{Binding IsBackPreLevel.Value}"/>
+                                        <ComboBox ItemsSource="{Binding TermDictionaryList.Value}" DisplayMemberPath="DictionaryName" SelectedItem="{Binding CurrentSelectModel, Mode=TwoWay}"/>
+                                    </DockPanel>
+                                    <hc:ScrollViewer VerticalScrollBarVisibility="Auto" Height="300">
+                                        <ItemsControl d:ItemsSource="{d:SampleData ItemCount=20}" ItemsSource="{Binding MSCurrentSelectItems.Value}">
                                             <ItemsControl.ItemsPanel>
                                                 <ItemsPanelTemplate>
                                                     <WrapPanel Orientation="Horizontal"/>
@@ -170,25 +174,22 @@
                                 </hc:UniformSpacingPanel>
                             </Border>
                         </GroupBox>
-                        <GroupBox Header="诊断意见" Style="{StaticResource FormItemHorizontal}" hc:TitleElement.TitleWidth="60">
+                        <GroupBox Header="意见模板" Style="{StaticResource FormItemHorizontal}" hc:TitleElement.TitleWidth="60">
                             <Border Padding="5" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="4" Background="#fefefe">
-                                <hc:UniformSpacingPanel Orientation="Vertical">
-                                    <ComboBox Margin="0 0 0 5" ItemsSource="{Binding OpinionDictionaryList.Value}" DisplayMemberPath="DictionaryName" SelectedItem="{Binding CurrentOpinionModel.Value, Mode=TwoWay}"/>
-                                    <hc:ScrollViewer VerticalScrollBarVisibility="Auto" Height="200">
-                                        <ItemsControl d:ItemsSource="{d:SampleData ItemCount=20}" ItemsSource="{Binding CurrentOpinionModel.Value.Items}">
-                                            <ItemsControl.ItemsPanel>
-                                                <ItemsPanelTemplate>
-                                                    <WrapPanel Orientation="Horizontal"/>
-                                                </ItemsPanelTemplate>
-                                            </ItemsControl.ItemsPanel>
-                                            <ItemsControl.ItemTemplate>
-                                                <DataTemplate>
-                                                    <ctrl:ColorButton Style="{StaticResource MenuItem_Style}" Content="{Binding DictionaryName}" IsSelected="{Binding IsSelected}" Command="{StaticResource SelectVisitItemCommand}" CommandParameter="{Binding }"/>
-                                                </DataTemplate>
-                                            </ItemsControl.ItemTemplate>
-                                        </ItemsControl>
-                                    </hc:ScrollViewer>
-                                </hc:UniformSpacingPanel>
+                                <hc:ScrollViewer VerticalScrollBarVisibility="Auto" Height="200">
+                                    <ItemsControl d:ItemsSource="{d:SampleData ItemCount=20}" ItemsSource="{Binding YJCurrentSelectItems.Value}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <ctrl:ColorButton Style="{StaticResource MenuItem_Style}" Content="{Binding DictionaryName}" IsSelected="{Binding IsSelected}" Command="{StaticResource SelectVisitItemCommand}" CommandParameter="{Binding }"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </hc:ScrollViewer>
                             </Border>
                         </GroupBox>
                     </hc:UniformSpacingPanel>

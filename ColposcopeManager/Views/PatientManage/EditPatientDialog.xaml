@@ -82,20 +82,32 @@
                     <DatePicker Style="{StaticResource CaseCustomDatePickerStyle}" SelectedDate="{Binding Birthday,StringFormat='yyyy/MM/dd'}"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0 25 0 0" HorizontalAlignment="Right">
-                    <TextBlock Style="{StaticResource TextBlock_Style}" Text="联系电话:"/>
+                    <TextBlock Style="{StaticResource TextBlock_Style}">
+                        <Run Text="* " Foreground="Red"/>
+                        <Run Text="联系电话:"/>
+                    </TextBlock>
                     <TextBox Style="{StaticResource Edit_TextBox}" Text="{Binding CurrentPatient.Value.PhoneNumber}"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0 25 0 0" HorizontalAlignment="Right">
-                    <TextBlock Style="{StaticResource TextBlock_Style}" Text="证件类型:"/>
+                    <TextBlock Style="{StaticResource TextBlock_Style}">
+                        <Run Text="* " Foreground="Red"/>
+                        <Run Text="证件类型:"/> 
+                    </TextBlock>
                     <ctrl:SearchableComboBox  ItemsSource="{Binding Source={x:Static config:PopupConfigs.IDTypes}}" SelectedItem="{Binding IDType.Value, Mode=TwoWay}"
                               Style="{StaticResource CaseComboBoxStyle}"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0 25 0 0" HorizontalAlignment="Right">
-                    <TextBlock Style="{StaticResource TextBlock_Style}" Text="证件号码:"/>
+                    <TextBlock Style="{StaticResource TextBlock_Style}">
+                        <Run Text="* " Foreground="Red"/>
+                        <Run Text="证件号码:"/>     
+                    </TextBlock>
                     <TextBox Style="{StaticResource Edit_TextBox}" Text="{Binding CurrentPatient.Value.IDCardNumber}"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0 25 0 0" HorizontalAlignment="Right">
-                    <TextBlock Style="{StaticResource TextBlock_Style}" Text="血型:"/>
+                    <TextBlock Style="{StaticResource TextBlock_Style}">
+                        <Run Text="* " Foreground="Red"/>
+                        <Run Text="血型:"/>     
+                    </TextBlock>
                     <ctrl:SearchableComboBox  ItemsSource="{Binding Source={x:Static config:PopupConfigs.BloodTypes}}" SelectedItem="{Binding CurrentPatient.Value.BloodType}"
                               Style="{StaticResource CaseComboBoxStyle}"/>
                 </StackPanel>

@@ -3,6 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
     <UseWPF>true</UseWPF>
+    <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
 
   <ItemGroup>
@@ -11,12 +12,18 @@
     <None Remove="Images\hospital.png" />
     <None Remove="Images\hospital1.png" />
     <None Remove="Images\loginbg.png" />
+    <None Remove="Images\logo.png" />
     <None Remove="Images\show.png" />
     <None Remove="Images\医生.png" />
     <None Remove="Images\医生_2.png" />
     <None Remove="Images\对号.png" />
+    <None Remove="Images\气泡窗.png" />
     <None Remove="Images\治疗师.png" />
     <None Remove="Images\治疗师_2.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\logo.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -32,6 +39,7 @@
     <Resource Include="Images\医生.png" />
     <Resource Include="Images\医生_2.png" />
     <Resource Include="Images\对号.png" />
+    <Resource Include="Images\气泡窗.png" />
     <Resource Include="Images\治疗师.png" />
     <Resource Include="Images\治疗师_2.png" />
   </ItemGroup>

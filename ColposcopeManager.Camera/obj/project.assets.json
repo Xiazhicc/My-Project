@@ -53,6 +53,15 @@
           }
         }
       },
+      "FolderBrowserEx/1.0.1": {
+        "type": "package",
+        "compile": {
+          "lib/net47/FolderBrowserEx.dll": {}
+        },
+        "runtime": {
+          "lib/net47/FolderBrowserEx.dll": {}
+        }
+      },
       "HandyControl/3.5.1": {
         "type": "package",
         "compile": {
@@ -307,6 +316,7 @@
         "type": "project",
         "framework": ".NETFramework,Version=v4.7.2",
         "dependencies": {
+          "FolderBrowserEx": "1.0.1",
           "HandyControl": "3.5.1",
           "NLog": "6.0.2",
           "Newtonsoft.Json": "13.0.3",
@@ -457,6 +467,24 @@
         "lib/netstandard2.0/FlashCap.Core.xml",
         "lib/netstandard2.1/FlashCap.Core.dll",
         "lib/netstandard2.1/FlashCap.Core.xml"
+      ]
+    },
+    "FolderBrowserEx/1.0.1": {
+      "sha512": "B6RP/fktbxmTD6UYG0/+eo4k37e6w4TZgxb1kPNLJ3rikKYprBo7mE6WriLRbbFL9WRAKlGj8I82znMVaOaPwg==",
+      "type": "package",
+      "path": "folderbrowserex/1.0.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "folderbrowserex.1.0.1.nupkg.sha512",
+        "folderbrowserex.nuspec",
+        "lib/net452/FolderBrowserEx.dll",
+        "lib/net46/FolderBrowserEx.dll",
+        "lib/net47/FolderBrowserEx.dll",
+        "lib/net48/FolderBrowserEx.dll",
+        "lib/netcoreapp3.0/FolderBrowserEx.dll",
+        "lib/netcoreapp3.1/FolderBrowserEx.dll",
+        "logo.png"
       ]
     },
     "HandyControl/3.5.1": {
@@ -938,23 +966,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\qsyl\\.nuget\\packages\\": {},
-    "D:\\VS\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\陈浩东\\.nuget\\packages\\": {},
+    "E:\\VS组件\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\ws\\vms\\ColposcopeManager.Camera\\ColposcopeManager.Camera.csproj",
+      "projectUniqueName": "E:\\工作\\阴道镜\\阴道镜源码最新修订\\ColposcopeManager\\ColposcopeManager\\ColposcopeManager.Camera\\ColposcopeManager.Camera.csproj",
       "projectName": "ColposcopeManager.Camera",
-      "projectPath": "D:\\ws\\vms\\ColposcopeManager.Camera\\ColposcopeManager.Camera.csproj",
-      "packagesPath": "C:\\Users\\qsyl\\.nuget\\packages\\",
-      "outputPath": "D:\\ws\\vms\\ColposcopeManager.Camera\\obj\\",
+      "projectPath": "E:\\工作\\阴道镜\\阴道镜源码最新修订\\ColposcopeManager\\ColposcopeManager\\ColposcopeManager.Camera\\ColposcopeManager.Camera.csproj",
+      "packagesPath": "C:\\Users\\陈浩东\\.nuget\\packages\\",
+      "outputPath": "E:\\工作\\阴道镜\\阴道镜源码最新修订\\ColposcopeManager\\ColposcopeManager\\ColposcopeManager.Camera\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "D:\\VS\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        "E:\\VS组件\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\qsyl\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\陈浩东\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -963,15 +991,14 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net472": {
           "targetAlias": "net472",
           "projectReferences": {
-            "D:\\ws\\vms\\ColposcopeManager.Core\\ColposcopeManager.Core.csproj": {
-              "projectPath": "D:\\ws\\vms\\ColposcopeManager.Core\\ColposcopeManager.Core.csproj"
+            "E:\\工作\\阴道镜\\阴道镜源码最新修订\\ColposcopeManager\\ColposcopeManager\\ColposcopeManager.Core\\ColposcopeManager.Core.csproj": {
+              "projectPath": "E:\\工作\\阴道镜\\阴道镜源码最新修订\\ColposcopeManager\\ColposcopeManager\\ColposcopeManager.Core\\ColposcopeManager.Core.csproj"
             }
           }
         }

@@ -21,8 +21,8 @@ namespace ColposcopeManager.ViewModels.Settings
     public class TerminologyIndexViewModel : DockViewModel
     {
         #region 定义属性
-        public BindObject<VisitDictionaryViewModel> CurrentType { get; } = new VisitDictionaryViewModel();
-        public BindObject<List<VisitDictionaryViewModel>> TypeItems { get; } = new List<VisitDictionaryViewModel>();
+        public BindObject<string> CurrentType { get; } = "";
+        public BindObject<List<string>> TypeItems { get; } = new List<string>();
         public BindObject<List<VisitDictionaryViewModel>> DictionaryList { get; } = new List<VisitDictionaryViewModel>();
         public BindObject<int> PageIndex { get; } = 1;
         public BindObject<int> MaxPage { get; } = 1;
@@ -47,8 +47,10 @@ namespace ColposcopeManager.ViewModels.Settings
         {
             base.OnNavigatedTo(navigationContext);
             //进入页面时加载数据
-            TypeItems.Value = _dictionaryService.GetVisitDictionary(0);
-            TypeItems.Value.Insert(0, new VisitDictionaryViewModel() { Id = 0, DictionaryName = "全部", Type = "0" });
+            TypeItems.Value.Clear();
+            TypeItems.Value.Add("全部");
+            TypeItems.Value.Add("描述");
+            TypeItems.Value.Add("意见");
             InitDate();
         }
         private void Search()
@@ -58,19 +60,22 @@ namespace ColposcopeManager.ViewModels.Settings
         private void InitDate()
         {
             PageIndex.Value = 1;
-            int type = CurrentType.Value == null ? 0 : CurrentType.Value.Id;
-            var total = _dictionaryService.GetVisitDictionaryListTotal(type);
+            string type = "";
+            if (CurrentType.Value != "全部")
+                type = CurrentType.Value;
+            var total = _dictionaryService.GetVisitDictionaryListTotal(0, type);
             MaxPage.Value = (total / PageSize) + (total % PageSize > 0 ? 1 : 0);
-            var list = _dictionaryService.GetVisitDictionaryList(PageIndex.Value, PageSize, type);
-            list.ForEach(c => c.ParentDictionaryName = TypeItems.Value.Find(c1 => c1.Id == c.ParentId).DictionaryName);
-            DictionaryList.Value = list;
+            DictionaryList.Value = _dictionaryService.GetVisitDictionaryList(PageIndex.Value, PageSize, 0, type);
+            //list.ForEach(c => c.ParentDictionaryName = TypeItems.Value.Find(c1 => c1.Id == c.ParentId).DictionaryName);
         }
         private void PageIndexChange()
         {
-            int type = CurrentType.Value == null ? 0 : CurrentType.Value.Id;
-            var list = _dictionaryService.GetVisitDictionaryList(PageIndex.Value, PageSize, type);
-            list.ForEach(c => c.ParentDictionaryName = TypeItems.Value.Find(c1 => c1.Id == c.ParentId).DictionaryName);
-            DictionaryList.Value = list;
+            string type = "";
+            if (CurrentType.Value != "全部")
+                type = CurrentType.Value;
+            DictionaryList.Value = _dictionaryService.GetVisitDictionaryList(PageIndex.Value, PageSize, 0, type);
+            //list.ForEach(c => c.ParentDictionaryName = TypeItems.Value.Find(c1 => c1.Id == c.ParentId).DictionaryName);
+            //DictionaryList.Value = list;
         }
         private void AddModel()
         {

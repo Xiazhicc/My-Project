@@ -9,14 +9,31 @@
         xmlns:prism="http://prismlibrary.com/"
         prism:ViewModelLocator.AutoWireViewModel="True"
         WindowStartupLocation="CenterScreen"
-        mc:Ignorable="d" Background="Transparent" Height="505" Width="894" AllowsTransparency="True" WindowStyle="None">
+        mc:Ignorable="d" Background="Transparent" Height="525" Width="915" AllowsTransparency="True" WindowStyle="None" MouseDown="Window_MouseDown">
     <Window.Resources>
         <fk:CommandProxy x:Key="CloseCommand" Command="{Binding CloseCommand}"/>
         <fk:CommandProxy x:Key="LoginCommand" Command="{Binding LoginCommand}"/>
+        <fk:CommandProxy x:Key="RegisterCommand" Command="{Binding RegisterCommand}"/>
         <Style x:Key="LoginOut_Btn" TargetType="{x:Type ctrl:SvgButton}" BasedOn="{StaticResource {x:Type ctrl:SvgButton}}">
             <Setter Property="PathWidth" Value="25"/>
             <Setter Property="PathHeight" Value="25"/>
             <Setter Property="PathData" Value="M581.632 697.344l126.976 0 0 194.56q0 33.792-10.24 58.88t-27.136 40.96-39.424 23.552-48.128 7.68l-452.608 0q-24.576 0-48.128-9.728t-41.472-27.136-29.184-40.96-11.264-52.224l0-706.56q0-24.576 11.776-47.104t30.208-39.936 40.96-28.16 45.056-10.752l449.536 0q26.624 0 50.176 11.776t41.472 29.696 28.16 40.448 10.24 44.032l0 188.416-126.976 0 1.024-195.584-452.608 0-1.024 713.728 452.608 0 0-195.584zM1021.952 505.856q37.888 30.72 2.048 60.416-20.48 15.36-44.544 37.888t-50.176 46.592-51.712 47.616-47.104 40.96q-23.552 18.432-40.448 18.432t-16.896-24.576q2.048-14.336 0.512-35.84t-1.536-36.864q0-17.408-12.288-21.504t-29.696-4.096l-40.96 0-62.464 0q-34.816 0-73.216-0.512t-73.216-0.512l-62.464 0-41.984 0q-8.192 0-17.92-1.536t-17.408-6.656-12.288-14.336-4.608-23.552q0-19.456-0.512-46.08t0.512-47.104q0-27.648 13.312-37.888t43.008-9.216l33.792 0 59.392 0q32.768 0 70.144 0.512t71.168 0.512l61.44 0 38.912 0q25.6 1.024 43.52-4.096t17.92-22.528q0-14.336 1.024-32.256t1.024-32.256q0-23.552 12.8-29.696t32.256 9.216q19.456 16.384 45.568 38.4t52.736 45.056 52.736 45.568 47.616 39.936z"/>
+            <Setter Property="PathFill" Value="#ffffff"/>
+            <Setter Property="Width" Value="25"/>
+            <Setter Property="Height" Value="25"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="PathFillIsMouseOver" Value="#ffffff"/>
+        </Style>
+        <Style x:Key="Register_Btn" TargetType="{x:Type ctrl:SvgButton}" BasedOn="{StaticResource {x:Type ctrl:SvgButton}}">
+            <Setter Property="PathWidth" Value="25"/>
+            <Setter Property="PathHeight" Value="25"/>
+            <Setter Property="PathData" Value="M153.6 902.656a32.256 32.256 0 0 1 0-64h716.8a32.256 32.256 0 0 1 0 64zM743.936 151.04l72.192 72.192a51.2 51.2 0 0 1 0 72.192L358.4 751.616a51.2 51.2 0 0 1-36.352 14.848H226.816a25.6 25.6 0 0 1-25.6-25.6v-97.792a51.2 51.2 0 0 1 14.848-36.352l455.68-455.68a51.2 51.2 0 0 1 72.192 0z m-478.72 497.152v54.272h54.272l442.88-442.88L708.096 204.8z"/>
             <Setter Property="PathFill" Value="#ffffff"/>
             <Setter Property="Width" Value="25"/>
             <Setter Property="Height" Value="25"/>
@@ -144,27 +161,40 @@
             <Setter Property="Foreground" Value="#929292"/>
         </Style>
     </Window.Resources>
-    <Viewbox Stretch="Fill">
-        <Grid Height="505" Width="894">
-            <Grid.Background>
-                <ImageBrush ImageSource="{StaticResource loginBackgroung}"/>
-            </Grid.Background>
-            <ctrl:SvgButton Style="{StaticResource LoginOut_Btn}" Command="{StaticResource CloseCommand}" Margin="0 10 10 0"/>
-            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="120 0 0 5" Width="276" Height="290">
-                <TextBlock Text="千手医疗" VerticalAlignment="Center" Margin="0 15" HorizontalAlignment="Center" FontSize="22" />
-                <Border Style="{StaticResource Edit_Border}">
-                    <TextBox Text="{Binding UserName}" Foreground="Black" FontSize="14" VerticalContentAlignment="Center" Margin="10 1" BorderThickness="0" 
+    <Border BorderThickness="0" CornerRadius="10" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect Color="#40000000" Direction="320" ShadowDepth="0" Opacity="0.5" BlurRadius="15"/>
+        </Border.Effect>
+        <Border.Background>
+            <ImageBrush ImageSource="{StaticResource loginBackgroung}"/>
+        </Border.Background>
+        <Viewbox Stretch="Fill">
+            <Grid Height="505" Width="895">
+                <ctrl:SvgButton Style="{StaticResource LoginOut_Btn}" Command="{StaticResource CloseCommand}" Margin="0 10 10 0"/>
+                <ctrl:SvgButton Style="{StaticResource Register_Btn}" Click="Register_Click" Margin="0 10 50 0" Visibility="{Binding IsRegister.Value,Converter={StaticResource Boolean2VisibilityConverter}}"/>
+                <Border x:Name="RegisterTip" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0 38 40 0" Width="125" Height="47" Visibility="{Binding IsRegister.Value,Converter={StaticResource Boolean2VisibilityConverter}}">
+                    <Border.Background>
+                        <ImageBrush ImageSource="{StaticResource icon-tipbg}"/>
+                    </Border.Background>
+                    <TextBlock Foreground="#ee0000" Text="注册机器码" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0 10 0 0"/>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="120 0 0 5" Width="276" Height="290">
+                    <TextBlock Text="阴道镜系统" VerticalAlignment="Center" Margin="0 15" HorizontalAlignment="Center" FontSize="22" />
+                    <Border Style="{StaticResource Edit_Border}">
+                        <TextBox Text="{Binding UserName}" Foreground="Black" FontSize="14" VerticalContentAlignment="Center" Margin="8 1" BorderThickness="0" 
                                  ctrl:TextBoxHelper.Hint="请输入登录账号" ctrl:TextBoxHelper.HintColor="#77a1a1a1" ctrl:TextBoxHelper.BackgroundColor="Transparent">
-                    </TextBox>
-                </Border>
-                <Border Style="{StaticResource Edit_Border}">
-                    <PasswordBox Style="{StaticResource PasW_PasswordBox}" Tag="请输入密码" ctrl:PasswordBoxAttached.Password="{Binding Password,Mode=TwoWay}" Margin="10 1" 
+                        </TextBox>
+                    </Border>
+                    <Border Style="{StaticResource Edit_Border}">
+                        <PasswordBox Style="{StaticResource PasW_PasswordBox}" Tag="请输入密码" ctrl:PasswordBoxAttached.Password="{Binding Password,Mode=TwoWay}" Margin="10 1" 
                                      PasswordChanged="input_PasW_PasswordChanged"/>
-                </Border>
-                <TextBlock x:Name="LogionTip" Text="{Binding Msg}" Margin="13,3,0,0" Foreground="Red"/>
-                <ctrl:ColorButton Command="{StaticResource LoginCommand}" Foreground="White" Background="#7A86EC" IsMouseOverBackground="#7A86EC" Content="登录" 
+                    </Border>
+                    <TextBlock x:Name="LogionTip" Text="{Binding Msg}" Margin="13,3,0,0" Foreground="Red"/>
+                    <ctrl:ColorButton Command="{StaticResource LoginCommand}" Foreground="White" Background="#7A86EC" IsMouseOverBackground="#7A86EC" Content="登录" 
                                       Height="40" Margin="20 10" CornerRadius="15" FontSize="{StaticResource FontSize2}"/>
-            </StackPanel>
-        </Grid>
-    </Viewbox>
+                </StackPanel>
+                <TextBlock Text="{Binding version}" VerticalAlignment="Bottom" HorizontalAlignment="Left" Foreground="White" Margin="20 0 0 10" FontSize="16"/>
+            </Grid>
+        </Viewbox>
+    </Border>
 </Window>
